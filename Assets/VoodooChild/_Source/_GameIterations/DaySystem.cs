@@ -1,0 +1,21 @@
+﻿using UnityEngine;
+
+namespace VoodooChild._Source._GameIterations
+{
+    public class DaySystem : MonoBehaviour
+    {
+        [SerializeField] private NewsPaper newsPaper;
+
+        public void ResetDay()
+        {
+            var cleanup =
+                FindObjectsByType<DailyCleanupTag>(FindObjectsInactive.Include, FindObjectsSortMode.InstanceID);
+            foreach (var clean in cleanup)
+            {
+                Destroy(clean.gameObject);
+            }
+            
+            newsPaper.GenerateNewsPaper();
+        }
+    }
+}
