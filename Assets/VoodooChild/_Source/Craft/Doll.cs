@@ -1,25 +1,21 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
-using VoodooChild._Source.ItemView;
-using VoodooChild._Source.PlayerInteractions;
+using VoodooChild._Source.AbstractClasses;
 
 namespace VoodooChild._Source.Craft
 {
-    public class Doll : MonoBehaviour, IInteractable
+    public class Doll : ObjectProvider
     {
         [SerializeField] private GameObject[] actions;
-        
-        private CameraFocus _cameraFocus;
         public Dictionary<BuffCategory, Buff> Buffs { get; private set; } = new Dictionary<BuffCategory, Buff>();
 
-        private void Awake()
-        {
-            _cameraFocus = FindAnyObjectByType<CameraFocus>();
-        }
+        public event Action OnBuffAdded; 
 
         public void Add(Buff buff)
         {
             Buffs.Add(buff.Category, buff);
+            OnBuffAdded?.Invoke();
         }
 
         public void Dispose()
@@ -27,22 +23,22 @@ namespace VoodooChild._Source.Craft
             Buffs.Clear();
         }
 
-        public void Interact()
+        public override void Interact()
         {
             foreach (var action in actions)
             {
                 action.SetActive(true);
             }
-            _cameraFocus.Place(transform);
+            base.Interact();
         }
 
-        public void Cancel()
+        public override void Cancel()
         {
             foreach (var action in actions)
             {
                 action.SetActive(false);
             }
-            _cameraFocus.Remove();
+            base.Cancel();
         }
     }
 }

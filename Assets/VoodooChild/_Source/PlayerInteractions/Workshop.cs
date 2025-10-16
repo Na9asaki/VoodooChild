@@ -1,14 +1,15 @@
 ﻿using Unity.Cinemachine;
 using UnityEngine;
+using VoodooChild._Source.AbstractClasses;
 
 namespace VoodooChild._Source.PlayerInteractions
 {
-    public class Workshop : MonoBehaviour, IInteractable
+    public class Workshop : ObjectProvider
     {
         [SerializeField] private CinemachineVirtualCameraBase vCamera;
         [SerializeField] private Collider dollCollider;
-
-        public void Activate()
+        
+        public void ActivateShop()
         {
             dollCollider.enabled = false;
             vCamera.enabled = true;
@@ -16,7 +17,7 @@ namespace VoodooChild._Source.PlayerInteractions
             Cursor.visible = true;
         }
 
-        public void Deactivate()
+        public void DeactivateShop()
         {
             dollCollider.enabled = true;
             vCamera.enabled = false;
@@ -24,14 +25,15 @@ namespace VoodooChild._Source.PlayerInteractions
             Cursor.visible = false;
         }
 
-        public void Interact()
+        public override void Interact()
         {
-            Activate();
+            InteractTriggered();
+            ActivateShop();
         }
 
-        public void Cancel()
+        public override void Cancel()
         {
-            Deactivate();
+            DeactivateShop();
         }
     }
 }

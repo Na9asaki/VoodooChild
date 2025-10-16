@@ -1,17 +1,14 @@
-﻿using UnityEngine;
-using VoodooChild._Source.ItemView;
-using VoodooChild._Source.PlayerInteractions;
+﻿using VoodooChild._Source.AbstractClasses;
 
 namespace VoodooChild._Source._GameIterations
 {
-    public class Watch : MonoBehaviour, IInteractable
+    public class Watch : ObjectProvider
     {
-        private CameraFocus _cameraFocus;
         private DaySystem _daySystem;
 
-        private void Awake()
+        protected override void Awake()
         {
-            _cameraFocus = FindAnyObjectByType<CameraFocus>();
+            base.Awake();
             _daySystem = FindAnyObjectByType<DaySystem>();
         }
 
@@ -19,15 +16,6 @@ namespace VoodooChild._Source._GameIterations
         {
             _daySystem.ResetDay();
         }
-
-        public void Interact()
-        {
-            _cameraFocus.Place(transform);
-        }
-
-        public void Cancel()
-        {
-            _cameraFocus.Remove();
-        }
+        
     }
 }

@@ -6,8 +6,16 @@ namespace VoodooChild._Source.Orders
     public class OrderFactory : MonoBehaviour
     {
         [SerializeField] private List<OrderSO> orders;
+        [SerializeField] private OrderSO testOrder;
         [SerializeField] private OrderProvider orderProviderPrefab;
         [SerializeField] private Transform spawnPoint;
+
+        public Order MakeTest()
+        {
+            var orderSo = testOrder;
+            var order = new Order(orderSo);
+            return order;
+        }
         
         public Order Make()
         {

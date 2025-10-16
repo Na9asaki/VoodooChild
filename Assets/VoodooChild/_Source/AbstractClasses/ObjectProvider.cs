@@ -1,0 +1,47 @@
+﻿using System;
+using UnityEngine;
+using VoodooChild._Source.ItemView;
+using VoodooChild._Source.PlayerInteractions;
+
+namespace VoodooChild._Source.AbstractClasses
+{
+    public abstract class ObjectProvider : MonoBehaviour, IInteractable
+    {
+        private CameraFocus _cameraFocus;
+        private Collider _collider;
+        
+        public event Action OnInteract;
+
+        protected virtual void Awake()
+        {
+            _cameraFocus = FindAnyObjectByType<CameraFocus>();
+            _collider = GetComponent<Collider>();
+        }
+
+        public virtual void Deactivate()
+        {
+            _collider.enabled = false;
+        }
+
+        public virtual void Activate()
+        {
+            _collider.enabled = true;
+        }
+
+        protected void InteractTriggered()
+        {
+            OnInteract?.Invoke();
+        }
+
+        public virtual void Interact()
+        {
+            InteractTriggered();
+            _cameraFocus?.Place(transform);
+        }
+
+        public virtual void Cancel()
+        {
+            _cameraFocus?.Remove();
+        }
+    }
+}

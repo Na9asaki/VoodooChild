@@ -9,11 +9,12 @@ namespace VoodooChild._Source.Orders
         
         public Order Current { get; private set; }
 
-        private void Start()
+        public void GiveTestOrder()
         {
-            GiveOrder();
+            Current = factory.MakeTest();
+            Current.Condition.OnComplete += Complete;
         }
-
+        
         public void GiveOrder()
         {
             if (Current == null)

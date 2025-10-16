@@ -6,6 +6,8 @@ namespace VoodooChild._Source.Craft
 {
     public class DollView : MonoBehaviour
     {
+        private List<GameObject> _views = new List<GameObject>();
+        
         [Serializable]
         public struct DollPart
         {
@@ -29,6 +31,16 @@ namespace VoodooChild._Source.Craft
         {
             obj.transform.position = _categories[category].position;
             obj.transform.rotation = _categories[category].rotation;
+            Destroy(obj.GetComponent<BuffProvider>());
+            _views.Add(obj.gameObject);
+        }
+
+        public void Clear()
+        {
+            foreach (var obj in _views)
+            {
+                Destroy(obj);
+            }
         }
     }
 }

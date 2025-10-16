@@ -11,8 +11,8 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private float maximalModifier;
         
         [SerializeField] private Doll doll;
+        [SerializeField] private DollView dollView;
         [SerializeField] private OrderSystem orderSystem;
-
         public static event Action<OrderResultSO> OnComplete;
 
         private void Calculate(ActionModifier modifier)
@@ -33,6 +33,7 @@ namespace VoodooChild._Source.Orders
             Debug.Log($"OrderResult: {orderResult} | {orderSystem.Current.Results.Count}");
             OnComplete?.Invoke(orderSystem.Current.Results[orderResult]);
             doll.Dispose();
+            dollView.Clear();
         }
 
         private void OnEnable()

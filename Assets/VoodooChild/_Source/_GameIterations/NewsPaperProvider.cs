@@ -1,19 +1,17 @@
 ﻿using TMPro;
 using UnityEngine;
+using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.ItemView;
-using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source._GameIterations
 {
-    public class NewsPaperProvider : MonoBehaviour, IInteractable
+    public class NewsPaperProvider : ObjectProvider
     {
         [SerializeField] private TMP_Text[] texts;
-        
-        private CameraFocus  _cameraFocus;
 
-        private void Awake()
+        protected override void Awake()
         {
-            _cameraFocus = FindAnyObjectByType<CameraFocus>();
+            base.Awake();
             gameObject.AddComponent<DailyCleanupTag>();
         }
 
@@ -24,16 +22,6 @@ namespace VoodooChild._Source._GameIterations
                 if (i >= info.Length) break;
                 texts[i].text = info[i]; 
             }
-        }
-
-        public void Interact()
-        {
-            _cameraFocus.Place(transform);
-        }
-
-        public void Cancel()
-        {
-            _cameraFocus.Remove();
         }
     }
 }

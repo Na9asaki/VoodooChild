@@ -10,7 +10,7 @@ namespace VoodooChild._Source.PlayerInteractions
         [SerializeField] private GameObject playerModel;
         
         private InputActions _inputActions;
-        private bool isBusy = false;
+        private IInteractable _currentInteractable;
 
         private void Awake()
         {
@@ -20,17 +20,17 @@ namespace VoodooChild._Source.PlayerInteractions
 
         private void OnInteract(InputAction.CallbackContext ctx)
         {
-            if (playerInteract.EnteredInteractable == null) return;
-            if (!isBusy)
+            if (_currentInteractable == null)
             {
-                isBusy = true;
-                playerInteract.EnteredInteractable.Interact();
+                if (playerInteract.EnteredInteractable == null) return;
+                _currentInteractable = playerInteract.EnteredInteractable;
+                _currentInteractable.Interact();
                 playerModel.SetActive(false);
             }
             else
             {
-                isBusy = false;
-                playerInteract.EnteredInteractable.Cancel();
+                _currentInteractable.Cancel();
+                _currentInteractable = null;
                 playerModel.SetActive(true);
             }
         }

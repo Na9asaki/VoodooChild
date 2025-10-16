@@ -5,6 +5,7 @@ namespace VoodooChild._Source._GameIterations
     public class DaySystem : MonoBehaviour
     {
         [SerializeField] private NewsPaper newsPaper;
+        [SerializeField] private Animator blackScreen;
 
         public void ResetDay()
         {
@@ -16,6 +17,7 @@ namespace VoodooChild._Source._GameIterations
             }
             
             newsPaper.GenerateNewsPaper();
+            blackScreen.SetTrigger("Activate");
         }
     }
 }

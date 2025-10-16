@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace VoodooChild._Source.Craft
 {
@@ -8,6 +9,9 @@ namespace VoodooChild._Source.Craft
         [field: SerializeField] public BuffCategory Category { get; private set; }
         [field: SerializeField] public BuffSO BuffSo { get; private set; }
 
+        public UnityEvent OnEntered;
+        public UnityEvent OnExited;
+        
         public static event Action<BuffProvider> OnClick;
         private Collider _collider;
 
@@ -33,12 +37,12 @@ namespace VoodooChild._Source.Craft
 
         private void OnMouseEnter()
         {
-            // для обводки
+            OnEntered?.Invoke();
         }
 
         private void OnMouseExit()
         {
-            
+            OnExited?.Invoke();
         }
     }
 }
