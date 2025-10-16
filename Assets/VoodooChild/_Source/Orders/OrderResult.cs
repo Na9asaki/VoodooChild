@@ -1,20 +1,33 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.Craft;
+using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.Orders
 {
     public class OrderResult : MonoBehaviour
     {
+        [SerializeField] private float timeToCalculateResult = 1.5f;
+        
         [SerializeField] private float minimalModifier;
         [SerializeField] private float maximalModifier;
         
         [SerializeField] private Doll doll;
         [SerializeField] private DollView dollView;
         [SerializeField] private OrderSystem orderSystem;
+        [SerializeField] private Workshop workshop;
         public static event Action<OrderResultSO> OnComplete;
+        public static event Action OnEffectStarted;
 
+        private IEnumerator EffectRoutine(ActionModifier modifier)
+        {
+            OnEffectStarted?.Invoke();
+            yield return new WaitForSeconds(timeToCalculateResult);
+            Calculate(modifier);
+        }
+        
         private void Calculate(ActionModifier modifier)
         {
             var result = new Dictionary<BuffCategory, float>();
@@ -34,16 +47,22 @@ namespace VoodooChild._Source.Orders
             OnComplete?.Invoke(orderSystem.Current.Results[orderResult]);
             doll.Dispose();
             dollView.Clear();
+            workshop.Deactivate();
+        }
+
+        private void StartCalculate(ActionModifier modifier)
+        {
+            StartCoroutine(EffectRoutine(modifier));
         }
 
         private void OnEnable()
         {
-            OrderAction.OnAction += Calculate;
+            OrderAction.OnAction += StartCalculate;
         }
 
         private void OnDisable()
         {
-            OrderAction.OnAction -= Calculate;
+            OrderAction.OnAction -= StartCalculate;
         }
     }
 }

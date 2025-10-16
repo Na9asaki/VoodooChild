@@ -38,6 +38,13 @@ namespace VoodooChild._Source.PlayerInteractions
         private void OnEnable()
         {
             _inputActions.Controlls.Interaction.started += OnInteract;
+            _inputActions.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _inputActions.Controlls.Interaction.started -= OnInteract;
+            _inputActions.Disable();
         }
 
         private void OnDestroy()

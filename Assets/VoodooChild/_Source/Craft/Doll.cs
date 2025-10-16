@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.Orders;
 
 namespace VoodooChild._Source.Craft
 {
@@ -10,7 +11,20 @@ namespace VoodooChild._Source.Craft
         [SerializeField] private GameObject[] actions;
         public Dictionary<BuffCategory, Buff> Buffs { get; private set; } = new Dictionary<BuffCategory, Buff>();
 
-        public event Action OnBuffAdded; 
+        public event Action OnBuffAdded;
+
+        private void OnEnable()
+        {
+            OrderAction.OnAction += DeactivateActions;
+        }
+
+        private void DeactivateActions(ActionModifier modifier)
+        {
+            foreach (var action in actions)
+            {
+                action.GetComponent<Collider>().enabled = false;
+            }
+        }
 
         public void Add(Buff buff)
         {
@@ -20,6 +34,7 @@ namespace VoodooChild._Source.Craft
 
         public void Dispose()
         {
+            Deactivate();
             Buffs.Clear();
         }
 
@@ -28,6 +43,7 @@ namespace VoodooChild._Source.Craft
             foreach (var action in actions)
             {
                 action.SetActive(true);
+                action.GetComponent<Collider>().enabled = true;
             }
             base.Interact();
         }

@@ -1,11 +1,13 @@
 ﻿using System;
 using UnityEngine;
+using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.Orders
 {
     public class OrderSystem : MonoBehaviour
     {
         [SerializeField] private OrderFactory factory;
+        [SerializeField] private Workshop workshop;
         
         public Order Current { get; private set; }
 
@@ -20,6 +22,7 @@ namespace VoodooChild._Source.Orders
             if (Current == null)
             {
                 Current = factory.Make();
+                workshop.Activate();
                 Current.Condition.OnComplete += Complete;
             }
         }

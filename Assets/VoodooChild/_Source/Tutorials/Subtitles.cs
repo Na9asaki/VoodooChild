@@ -17,18 +17,18 @@ namespace VoodooChild._Source.Tutorials
         
         private IEnumerator TypingRoutine()
         {
-            StringBuilder sbPhrase = new StringBuilder(_phrases.Dequeue());
             StringBuilder sbTypingPhrase = new StringBuilder();
-
-            int symbolIndex = 0;
 
             while (_phrases.Count > 0)
             {
+                StringBuilder sbPhrase = new StringBuilder(_phrases.Dequeue());
+                int symbolIndex = 0;
                 sbTypingPhrase.Clear();
                 while (symbolIndex < sbPhrase.Length)
                 {
                     sbTypingPhrase.Append(sbPhrase[symbolIndex]);
                     symbolIndex++;
+                    subtitle.text = sbTypingPhrase.ToString();
                     yield return new WaitForSeconds(timeToNextSymbol);
                 }
                 yield return new WaitForSeconds(durationToNextPhrase);

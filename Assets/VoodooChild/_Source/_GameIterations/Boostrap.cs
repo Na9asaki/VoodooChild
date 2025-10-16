@@ -12,6 +12,7 @@ namespace VoodooChild._Source._GameIterations
         private void Start()
         {
             tutorial.Launch();
+            //orderSystem.GiveOrder();
         }
     }
 }

@@ -2,6 +2,7 @@
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Craft;
 using VoodooChild._Source.Orders;
+using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.Tutorials
 {
@@ -9,6 +10,7 @@ namespace VoodooChild._Source.Tutorials
     {
         [SerializeField] private Subtitles subtitles;
         [SerializeField] private string[] phrases;
+        [SerializeField] private PlayerController player;
 
         [SerializeField] private GameObject[] negativeBuffs;
         [SerializeField] private ObjectProvider order;
@@ -24,19 +26,31 @@ namespace VoodooChild._Source.Tutorials
         private int _phraseIndex = 0;
         private int _currentBuff = 0;
 
-        private void Start()
+        private void Subscribe()
         {
             order.OnInteract += ActivateOrder;
             workshop.OnInteract += ActivateWorkshop;
             BuffProvider.OnClick += ActivateBuff;
-            doll.OnInteract += ActivateDoll;
+            OrderResult.OnComplete += ActivateDoll;
             importantOrder.OnInteract += ActivateImportantOrder;
             watch.OnInteract += ActivateWatch;
             paper.OnInteract += ActivateNewsPaper;
         }
 
+        private void Unsubscribe()
+        {
+            order.OnInteract -= ActivateOrder;
+            workshop.OnInteract -= ActivateWorkshop;
+            BuffProvider.OnClick -= ActivateBuff;
+            OrderResult.OnComplete -= ActivateDoll;
+            importantOrder.OnInteract -= ActivateImportantOrder;
+            watch.OnInteract -= ActivateWatch;
+            paper.OnInteract -= ActivateNewsPaper;
+        }
+
         public void Launch()
         {
+            Subscribe();
             orderSystem.GiveTestOrder();
             foreach (var negativeBuff in negativeBuffs)
             {
@@ -52,55 +66,61 @@ namespace VoodooChild._Source.Tutorials
             doll.Deactivate();
             importantOrder.gameObject.SetActive(false);
             watch.Deactivate();
+            Next(0);
         }
 
         public void ActivateOrder()
         {
+            order.Deactivate();
             workshop.Activate();
-            Next();
+            Next(1);
         }
 
         public void ActivateWorkshop()
         {
-            ActivateBuff();
+            player.enabled = false;
+            foreach (var buff in buffs)
+            {
+                buff.Activate();
+            }
+            Next(2);
         }
 
         public void ActivateBuff(BuffProvider buffProvider = null)
         {
-            Debug.Log($"Activate buff {_currentBuff} | {buffs.Length}");
+            _currentBuff++;
             if (_currentBuff >= buffs.Length)
             {
                 foreach (var buff in buffs)
                 {
                     buff.Deactivate();
                 }
+                player.enabled = true;
+                workshop.Deactivate();
                 doll.Activate();
-            }
-            else
-            {
-                if (_currentBuff - 1 >= 0)
-                {
-                    buffs[_currentBuff - 1].Deactivate();
-                }
-                buffs[_currentBuff].Activate();
-                Debug.Log(buffs[_currentBuff].name);
-                _currentBuff++;
+                Next(3);
             }
         }
 
-        public void ActivateDoll()
+        public void ActivateDoll(OrderResultSO orderResult)
         {
+            doll.Deactivate();
             paper.gameObject.SetActive(true);
+            Next(4);
         }
 
         public void ActivateNewsPaper()
         {
+            paper.Deactivate();
             importantOrder.gameObject.SetActive(true);
+            Next(5);
         }
 
         public void ActivateImportantOrder()
         {
+            importantOrder.Deactivate();
             watch.Activate();
+            Next(6);
         }
 
         public void ActivateWatch()
@@ -114,12 +134,13 @@ namespace VoodooChild._Source.Tutorials
             doll.Activate();
             Destroy(importantOrder.gameObject);
             watch.Activate();
+            Next(7);
+            Unsubscribe();
         }
 
-        public void Next()
+        public void Next(int index)
         {
-            //subtitles.Show(phrases[_phraseIndex]);
-            _phraseIndex++;
+            subtitles.Show(phrases[index]);
         }
     }
 }
