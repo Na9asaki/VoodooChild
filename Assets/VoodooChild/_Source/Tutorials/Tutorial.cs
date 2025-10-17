@@ -52,8 +52,18 @@ namespace VoodooChild._Source.Tutorials
             paper.OnInteract -= ActivateNewsPaper;
         }
 
+        public void Complete()
+        {
+            Destroy(order.gameObject);
+            Destroy(importantOrder.gameObject);
+            Destroy(paper.gameObject);
+        }
+
         public void Launch()
         {
+            PlayerPrefs.SetInt("Tutorial", 1);
+            PlayerPrefs.Save();
+            
             Subscribe();
             orderSystem.GiveTestOrder();
             foreach (var negativeBuff in negativeBuffs)
