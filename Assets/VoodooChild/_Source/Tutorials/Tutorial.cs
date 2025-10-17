@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using VoodooChild._Source._GameIterations;
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Craft;
 using VoodooChild._Source.Orders;
@@ -104,6 +105,7 @@ namespace VoodooChild._Source.Tutorials
         public void ActivateDoll(OrderResultSO orderResult)
         {
             doll.Deactivate();
+            (paper as NewsPaperProvider)?.Set(new string[] {orderResult.Description});
             paper.gameObject.SetActive(true);
             Next(4);
         }

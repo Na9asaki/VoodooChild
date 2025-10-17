@@ -16,6 +16,8 @@ namespace VoodooChild._Source.Orders
         
         private List<OrderSO> _orders;
         private int _currentOrder;
+
+        private OrderProvider _previousOrderList;
         
         private void GenerateQueue()
         {
@@ -36,6 +38,11 @@ namespace VoodooChild._Source.Orders
         
         public Order Make()
         {
+            if (_previousOrderList != null)
+            {
+                Destroy(_previousOrderList);
+                _previousOrderList = null;
+            }
             if (_orders == null) GenerateQueue();
             if (_currentOrder >= _orders.Count)
             {
@@ -45,8 +52,8 @@ namespace VoodooChild._Source.Orders
             var orderSo = _orders[_currentOrder];
             _currentOrder++;
             var order = new Order(orderSo);
-            var orderProvider = Instantiate(orderProviderPrefab, spawnPoint.position, spawnPoint.rotation);
-            orderProvider.Set(order);
+            _previousOrderList = Instantiate(orderProviderPrefab, spawnPoint.position, spawnPoint.rotation);
+            _previousOrderList.Set(order);
             return order;
         }
     }

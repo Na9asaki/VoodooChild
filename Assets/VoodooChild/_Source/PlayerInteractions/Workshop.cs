@@ -33,6 +33,7 @@ namespace VoodooChild._Source.PlayerInteractions
 
         public override void Cancel()
         {
+            CancelTriggered();
             DeactivateShop();
         }
     }

@@ -12,7 +12,7 @@ namespace VoodooChild._Source._GameIterations
         private void Start()
         {
             Debug.Log("ORDER SYSTEM STARTED");
-            //tutorial.Launch();
+            tutorial.Launch();
             orderSystem.GiveOrder();
         }
     }

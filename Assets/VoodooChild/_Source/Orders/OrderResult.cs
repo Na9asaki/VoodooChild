@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using VoodooChild._Source.Craft;
 using VoodooChild._Source.PlayerInteractions;
 
@@ -19,11 +20,13 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private OrderSystem orderSystem;
         [SerializeField] private Workshop workshop;
         public static event Action<OrderResultSO> OnComplete;
+        public UnityEvent OnEffectStartedUnityEvent;
         public static event Action OnEffectStarted;
 
         private IEnumerator EffectRoutine(ActionModifier modifier)
         {
             OnEffectStarted?.Invoke();
+            OnEffectStartedUnityEvent?.Invoke();
             yield return new WaitForSeconds(timeToCalculateResult);
             Calculate(modifier);
         }

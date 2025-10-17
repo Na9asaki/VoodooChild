@@ -18,11 +18,12 @@ namespace VoodooChild._Source.Orders
         
         public Order Current { get; private set; }
         private int _currentOrderInDay = 0;
+        private Order _testOrder;
 
         public void GiveTestOrder()
         {
-            Current = factory.MakeTest();
-            Current.Condition.OnComplete += Complete;
+            _testOrder = factory.MakeTest();
+            Current = _testOrder;
         }
         
         public void GiveOrder()
@@ -47,6 +48,11 @@ namespace VoodooChild._Source.Orders
 
         public void Complete()
         {
+            if (Current == _testOrder)
+            {
+                Current = null;
+                return;
+            }
             Current = null;
             if (_currentOrderInDay == orderInDay)
             {

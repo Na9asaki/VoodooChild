@@ -32,15 +32,30 @@ namespace VoodooChild._Source.Craft
             }
 
             _workshop.OnInteract += ActivateBuffs;
+            _workshop.OnCancel += DeactivateBuffs;
+        }
+
+        private void DeactivateBuffs()
+        { 
+            foreach (var buffProvider in _buffProviders)
+            {
+                foreach (var buff in buffProvider.Value)
+                {
+                    buff.Deactivate();
+                }
+            }
         }
 
         private void ActivateBuffs()
         {
             foreach (var buffProvider in _buffProviders)
             {
-                foreach (var buff in buffProvider.Value)
+                if (!doll.Buffs.ContainsKey(buffProvider.Key))
                 {
-                    buff.Activate();
+                    foreach (var buff in buffProvider.Value)
+                    {
+                        buff.Activate();
+                    }
                 }
             }
         }

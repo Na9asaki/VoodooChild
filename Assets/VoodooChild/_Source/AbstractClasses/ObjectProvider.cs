@@ -11,6 +11,7 @@ namespace VoodooChild._Source.AbstractClasses
         private Collider _collider;
         
         public event Action OnInteract;
+        public event Action OnCancel;
 
         protected virtual void Awake()
         {
@@ -33,6 +34,11 @@ namespace VoodooChild._Source.AbstractClasses
             OnInteract?.Invoke();
         }
 
+        protected void CancelTriggered()
+        {
+            OnCancel?.Invoke();
+        }
+
         public virtual void Interact()
         {
             InteractTriggered();
@@ -42,6 +48,7 @@ namespace VoodooChild._Source.AbstractClasses
         public virtual void Cancel()
         {
             _cameraFocus?.Remove();
+            CancelTriggered();
         }
     }
 }
