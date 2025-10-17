@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Events;
 using VoodooChild._Source._GameIterations;
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Craft;
@@ -25,6 +26,9 @@ namespace VoodooChild._Source.Tutorials
         [SerializeField] private OrderSystem orderSystem;
 
         private int _currentBuff = 0;
+        
+        public UnityEvent OnOrdersCompleted;
+        public UnityEvent OnTutorialCompleted;
 
         private void Subscribe()
         {
@@ -105,6 +109,7 @@ namespace VoodooChild._Source.Tutorials
         public void ActivateDoll(OrderResultSO orderResult)
         {
             doll.Deactivate();
+            OnOrdersCompleted?.Invoke();
             (paper as NewsPaperProvider)?.Set(new string[] {orderResult.Description});
             paper.gameObject.SetActive(true);
             Next(4);
@@ -126,6 +131,7 @@ namespace VoodooChild._Source.Tutorials
 
         public void ActivateWatch()
         {
+            OnTutorialCompleted?.Invoke();
             foreach (var negativeBuff in negativeBuffs)
             {
                 negativeBuff.SetActive(true);

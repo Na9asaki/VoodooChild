@@ -32,6 +32,7 @@ namespace VoodooChild._Source._GameIterations
         {
             var newsPaper = Instantiate(providerPrefab, spawnPoint.position, spawnPoint.rotation);
             newsPaper.Set(results.ToArray());
+            results.Clear();
         }
     }
 }
