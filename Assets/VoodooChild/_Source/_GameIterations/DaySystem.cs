@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using VoodooChild._Source.Orders;
 
 namespace VoodooChild._Source._GameIterations
@@ -8,6 +9,8 @@ namespace VoodooChild._Source._GameIterations
         [SerializeField] private OrderSystem orderSystem;
         [SerializeField] private NewsPaper newsPaper;
         [SerializeField] private Animator blackScreen;
+
+        public static event Action OnDayReseted;
 
         public void ResetDay()
         {
@@ -21,6 +24,7 @@ namespace VoodooChild._Source._GameIterations
             newsPaper.GenerateNewsPaper();
             blackScreen.SetTrigger("Activate");
             orderSystem.GiveOrder();
+            OnDayReseted?.Invoke();
         }
     }
 }

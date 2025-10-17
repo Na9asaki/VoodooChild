@@ -9,6 +9,7 @@ namespace VoodooChild._Source._GameIterations
     {
        [SerializeField] private float karmaValue;
        [SerializeField] private float reputationValue;
+       [SerializeField] private float maxValue = 60;
        
         public UnityEvent OnKarmaHigh;
         public UnityEvent OnKarmaNeutral;
@@ -79,10 +80,10 @@ namespace VoodooChild._Source._GameIterations
 
         private void OnComplete(OrderResultSO resultSo)
         {
-            karmaValue = Mathf.Clamp(karmaValue + resultSo.KarmaModifier, 0, 100);
-            reputationValue = Mathf.Clamp(reputationValue + resultSo.ReputationModifier, 0, 100);
-            InvokeValueStatus(karmaValue, true);
-            InvokeValueStatus(reputationValue, false);
+            karmaValue = Mathf.Clamp(karmaValue + resultSo.KarmaModifier, 0, maxValue);
+            reputationValue = Mathf.Clamp(reputationValue + resultSo.ReputationModifier, 0, maxValue);
+            InvokeValueStatus(karmaValue / maxValue * 100, true);
+            InvokeValueStatus(reputationValue / maxValue * 100, false);
         }
     }
 }

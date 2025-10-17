@@ -1,4 +1,5 @@
-﻿using UnityEngine.Events;
+﻿using System;
+using UnityEngine.Events;
 
 namespace VoodooChild._Source._GameIterations.Final
 {
@@ -8,12 +9,27 @@ namespace VoodooChild._Source._GameIterations.Final
 
         private void OnEnable()
         {
-            karmaSystem.OnKarmaCritical.AddListener(Release);
+            karmaSystem.OnKarmaCritical.AddListener(Activate);
+            DaySystem.OnDayReseted += Show;
+        }
+
+        private void OnDisable()
+        {
+            DaySystem.OnDayReseted -= Show;
+        }
+
+        private void Activate()
+        {
+            _canActivated = true;
         }
 
         protected override void Show()
         {
-            OnKarmaLoss.Invoke();
+            if(!_canActivated) return;
+            Release();
+            resultText.text =
+                "Владелец Лавки-Вуду был найден мертвым! Причину смерти установить не удалось, подозрение на инсульт";
+            
         }
     }
 }

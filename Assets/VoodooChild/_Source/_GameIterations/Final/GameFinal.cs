@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source._GameIterations.Final
@@ -7,12 +8,18 @@ namespace VoodooChild._Source._GameIterations.Final
     {
         [SerializeField] private PlayerController playerController;
         [SerializeField] protected KarmaSystem karmaSystem;
+        [SerializeField] private Animator newsPaper;
+        [SerializeField] protected TMP_Text resultText;
+        [SerializeField] protected GameObject BlackScreen;
+
+        protected bool _canActivated;
 
         public void Release()
         {
+            BlackScreen.SetActive(false);
             playerController.Set();
             playerController.enabled = false;
-            Show();
+            newsPaper.SetTrigger("Show");
         }
 
         protected abstract void Show();

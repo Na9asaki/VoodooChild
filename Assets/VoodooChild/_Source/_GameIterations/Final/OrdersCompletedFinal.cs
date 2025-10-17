@@ -10,17 +10,27 @@ namespace VoodooChild._Source._GameIterations.Final
 
         private void OnEnable()
         {
-            OrderSystem.OnOrdersCompleted += Show;
+            OrderSystem.OnOrdersCompleted += Activate;
+            DaySystem.OnDayReseted += Show;
         }
 
         private void OnDisable()
         {
-            OrderSystem.OnOrdersCompleted -= Show;
+            OrderSystem.OnOrdersCompleted -= Activate;
+            DaySystem.OnDayReseted -= Show;
+        }
+        
+        private void Activate()
+        {
+            _canActivated = true;
         }
 
         protected override void Show()
         {
-            OnOrdersCompleted.Invoke();
+            if (!_canActivated) return;
+            Release();
+            resultText.text =
+                "Популярная лавка-вуду закрывается! Со слов владельца он хочет бросить бизнес и наслаждаться жизнью!";
         }
     }
 }
