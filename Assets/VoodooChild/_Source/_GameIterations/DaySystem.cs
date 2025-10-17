@@ -1,9 +1,11 @@
 ﻿using UnityEngine;
+using VoodooChild._Source.Orders;
 
 namespace VoodooChild._Source._GameIterations
 {
     public class DaySystem : MonoBehaviour
     {
+        [SerializeField] private OrderSystem orderSystem;
         [SerializeField] private NewsPaper newsPaper;
         [SerializeField] private Animator blackScreen;
 
@@ -18,6 +20,7 @@ namespace VoodooChild._Source._GameIterations
             
             newsPaper.GenerateNewsPaper();
             blackScreen.SetTrigger("Activate");
+            orderSystem.GiveOrder();
         }
     }
 }

@@ -23,7 +23,6 @@ namespace VoodooChild._Source.Tutorials
         
         [SerializeField] private OrderSystem orderSystem;
 
-        private int _phraseIndex = 0;
         private int _currentBuff = 0;
 
         private void Subscribe()

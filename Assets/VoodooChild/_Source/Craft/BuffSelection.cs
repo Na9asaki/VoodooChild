@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.Craft
 {
@@ -11,9 +12,12 @@ namespace VoodooChild._Source.Craft
         private Dictionary<BuffCategory, BuffProvider[]> _buffProviders = 
             new Dictionary<BuffCategory, BuffProvider[]>();
         
+        private Workshop _workshop;
+        
 
         private void Awake()
         {
+            _workshop = FindAnyObjectByType<Workshop>();
             var providers = FindObjectsByType<BuffProvider>(FindObjectsSortMode.InstanceID);
             foreach (var provider in providers)
             {
@@ -24,6 +28,19 @@ namespace VoodooChild._Source.Craft
                 else
                 {
                     _buffProviders[provider.Category][1] =  provider;
+                }
+            }
+
+            _workshop.OnInteract += ActivateBuffs;
+        }
+
+        private void ActivateBuffs()
+        {
+            foreach (var buffProvider in _buffProviders)
+            {
+                foreach (var buff in buffProvider.Value)
+                {
+                    buff.Activate();
                 }
             }
         }

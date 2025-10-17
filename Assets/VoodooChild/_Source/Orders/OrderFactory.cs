@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace VoodooChild._Source.Orders
 {
@@ -10,6 +12,21 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private OrderProvider orderProviderPrefab;
         [SerializeField] private Transform spawnPoint;
 
+        public event Action OnOrdersCompleted;
+        
+        private List<OrderSO> _orders;
+        private int _currentOrder;
+        
+        private void GenerateQueue()
+        {
+            _orders = new List<OrderSO>(orders);
+            for (int i = orders.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (_orders[i], _orders[j]) = (_orders[j], _orders[i]);
+            }
+        }
+
         public Order MakeTest()
         {
             var orderSo = testOrder;
@@ -19,7 +36,14 @@ namespace VoodooChild._Source.Orders
         
         public Order Make()
         {
-            var orderSo = orders[Random.Range(0, orders.Count)];
+            if (_orders == null) GenerateQueue();
+            if (_currentOrder >= _orders.Count)
+            {
+                OnOrdersCompleted?.Invoke();
+                return null;
+            }
+            var orderSo = _orders[_currentOrder];
+            _currentOrder++;
             var order = new Order(orderSo);
             var orderProvider = Instantiate(orderProviderPrefab, spawnPoint.position, spawnPoint.rotation);
             orderProvider.Set(order);

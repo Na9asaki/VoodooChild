@@ -56,7 +56,7 @@ namespace VoodooChild._Source.Orders
 
                 sum++;
             }
-
+            OnComplete?.Invoke();
             return (float)success / sum;
         }
     }

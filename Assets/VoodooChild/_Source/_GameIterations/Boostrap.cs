@@ -11,8 +11,9 @@ namespace VoodooChild._Source._GameIterations
         
         private void Start()
         {
-            tutorial.Launch();
-            //orderSystem.GiveOrder();
+            Debug.Log("ORDER SYSTEM STARTED");
+            //tutorial.Launch();
+            orderSystem.GiveOrder();
         }
     }
 }

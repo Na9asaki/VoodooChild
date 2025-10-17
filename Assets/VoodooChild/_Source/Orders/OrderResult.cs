@@ -40,6 +40,7 @@ namespace VoodooChild._Source.Orders
             }
             var number = orderSystem.Current.Condition.Complete(result);
             Debug.Log($"Number: {number}");
+            Debug.Log($"Results: {orderSystem.Current}");
             var orderResult = 
                 Mathf.Clamp(Mathf.FloorToInt(orderSystem.Current.Results.Count * number), 0, 
                     orderSystem.Current.Results.Count - 1);
@@ -48,6 +49,7 @@ namespace VoodooChild._Source.Orders
             doll.Dispose();
             dollView.Clear();
             workshop.Deactivate();
+            orderSystem.Complete();
         }
 
         private void StartCalculate(ActionModifier modifier)
