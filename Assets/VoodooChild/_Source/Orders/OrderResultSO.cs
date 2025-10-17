@@ -7,5 +7,6 @@ namespace VoodooChild._Source.Orders
     {
         [field: SerializeField] public string Description { get; private set; }
         [field: SerializeField] public float KarmaModifier { get; private set; }
+        [field: SerializeField] public float ReputationModifier { get; private set; }
     }
 }

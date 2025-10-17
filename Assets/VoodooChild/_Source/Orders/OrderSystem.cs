@@ -1,8 +1,11 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using VoodooChild._Source._GameIterations;
+using VoodooChild._Source.Craft;
 using VoodooChild._Source.PlayerInteractions;
+using Random = UnityEngine.Random;
 
 namespace VoodooChild._Source.Orders
 {
@@ -10,11 +13,13 @@ namespace VoodooChild._Source.Orders
     {
         [SerializeField] private OrderFactory factory;
         [SerializeField] private Workshop workshop;
+        [SerializeField] private Doll doll;
         [SerializeField] private Watch watch;
         [SerializeField] private int orderInDay = 3;
         [SerializeField] private Vector2 timeToGiveNextOrder;
 
         public UnityEvent OnOrderGived;
+        public static event Action OnOrdersCompleted;
         
         public Order Current { get; private set; }
         private int _currentOrderInDay = 0;
@@ -35,7 +40,12 @@ namespace VoodooChild._Source.Orders
                 if (Current != null)
                 {
                     workshop.Activate();
+                    doll.Activate();
                     _currentOrderInDay++;
+                }
+                else
+                {
+                    OnOrdersCompleted?.Invoke();
                 }
             }
         }

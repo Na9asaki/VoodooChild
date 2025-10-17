@@ -21,6 +21,7 @@ namespace VoodooChild._Source.Tutorials
 
             while (_phrases.Count > 0)
             {
+                Debug.Log(_phrases.Count);
                 StringBuilder sbPhrase = new StringBuilder(_phrases.Dequeue());
                 int symbolIndex = 0;
                 sbTypingPhrase.Clear();
@@ -33,6 +34,7 @@ namespace VoodooChild._Source.Tutorials
                 }
                 yield return new WaitForSeconds(durationToNextPhrase);
             }
+            Hide();
         }
         
         
@@ -49,7 +51,9 @@ namespace VoodooChild._Source.Tutorials
         {
             if (_typing != null)
             {
+                subtitle.text = string.Empty;
                 StopCoroutine(_typing);
+                _typing = null;
             }
         }
     }

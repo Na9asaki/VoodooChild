@@ -22,17 +22,27 @@ namespace VoodooChild._Source.PlayerInteractions
         {
             if (_currentInteractable == null)
             {
-                if (playerInteract.EnteredInteractable == null) return;
-                _currentInteractable = playerInteract.EnteredInteractable;
-                _currentInteractable.Interact();
-                playerModel.SetActive(false);
+                Get();
             }
             else
             {
-                _currentInteractable.Cancel();
-                _currentInteractable = null;
-                playerModel.SetActive(true);
+                Set();
             }
+        }
+
+        public void Get()
+        {
+            if (playerInteract.EnteredInteractable == null) return;
+            _currentInteractable = playerInteract.EnteredInteractable;
+            _currentInteractable.Interact();
+            playerModel.SetActive(false);
+        }
+
+        public void Set()
+        {
+            _currentInteractable?.Cancel();
+            _currentInteractable = null;
+            playerModel.SetActive(true);
         }
 
         private void OnEnable()

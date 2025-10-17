@@ -131,8 +131,8 @@ namespace VoodooChild._Source.Tutorials
                 negativeBuff.SetActive(true);
             }
             Destroy(order.gameObject);
-            workshop.Activate();
-            doll.Activate();
+            workshop.Deactivate();
+            doll.Deactivate();
             Destroy(importantOrder.gameObject);
             watch.Activate();
             Next(7);

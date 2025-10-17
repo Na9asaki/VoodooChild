@@ -14,6 +14,7 @@ namespace VoodooChild._Source._GameIterations
 
         private void OnMouseDown()
         {
+            Deactivate();
             _daySystem.ResetDay();
         }
         

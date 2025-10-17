@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -11,8 +10,6 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private OrderSO testOrder;
         [SerializeField] private OrderProvider orderProviderPrefab;
         [SerializeField] private Transform spawnPoint;
-
-        public event Action OnOrdersCompleted;
         
         private List<OrderSO> _orders;
         private int _currentOrder;
@@ -40,13 +37,12 @@ namespace VoodooChild._Source.Orders
         {
             if (_previousOrderList != null)
             {
-                Destroy(_previousOrderList);
+                Destroy(_previousOrderList.gameObject);
                 _previousOrderList = null;
             }
             if (_orders == null) GenerateQueue();
             if (_currentOrder >= _orders.Count)
             {
-                OnOrdersCompleted?.Invoke();
                 return null;
             }
             var orderSo = _orders[_currentOrder];
