@@ -13,6 +13,13 @@ namespace VoodooChild._Source.AbstractClasses
         public event Action OnInteract;
         public event Action OnCancel;
 
+        public event Action OnDestroyed;
+
+        private void OnDestroy()
+        {
+            OnDestroyed?.Invoke();
+        }
+
         protected virtual void Awake()
         {
             _cameraFocus = FindAnyObjectByType<CameraFocus>();

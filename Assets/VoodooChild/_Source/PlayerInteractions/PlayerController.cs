@@ -1,4 +1,5 @@
 ﻿using System;
+using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,8 @@ namespace VoodooChild._Source.PlayerInteractions
     {
         [SerializeField] private PlayerInteract playerInteract;
         [SerializeField] private GameObject playerModel;
+        [SerializeField] private PlayerInput playerInput;
+        [SerializeField] private StarterAssetsInputs starterAssets;
         
         private InputActions _inputActions;
         private IInteractable _currentInteractable;
@@ -33,16 +36,27 @@ namespace VoodooChild._Source.PlayerInteractions
         public void Get()
         {
             if (playerInteract.EnteredInteractable == null) return;
+            playerInput.enabled = false;
+            starterAssets.move = Vector2.zero;
+            starterAssets.look = Vector2.zero;
             _currentInteractable = playerInteract.EnteredInteractable;
             _currentInteractable.Interact();
             playerModel.SetActive(false);
+            _currentInteractable.OnDestroyed += Set;
         }
 
         public void Set()
         {
-            _currentInteractable?.Cancel();
+            if (_currentInteractable != null)
+            {
+                _currentInteractable.OnDestroyed -= Set;
+                _currentInteractable.Cancel();
+            }
+            starterAssets.move = Vector2.zero;
+            starterAssets.look = Vector2.zero;
             _currentInteractable = null;
             playerModel.SetActive(true);
+            playerInput.enabled = true;
         }
 
         private void OnEnable()

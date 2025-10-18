@@ -16,6 +16,8 @@ namespace VoodooChild._Source._GameIterations.Final
 
         public void Release()
         {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             BlackScreen.SetActive(false);
             playerController.Set();
             playerController.enabled = false;
