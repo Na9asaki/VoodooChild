@@ -25,8 +25,6 @@ namespace VoodooChild._Source.Orders
             int sum = 0;
             int success = 0;
             
-            // А НУЖНО СРАВНИВАТЬ РЕЗУЛЬТАТ И ЗАКАЗ КАК БОЛЬШЕ ИЛИ МЕНЬШЕ?!?
-            
             foreach (var key in _categories.Keys)
             {
                 if (completed.TryGetValue(key.Item1, out var value))
@@ -34,7 +32,7 @@ namespace VoodooChild._Source.Orders
                     switch (key.Item2)
                     {
                         case OrderSO.ComparisonMode.Closest:
-                            if (Mathf.Abs(value - _categories[key]) <= 0.1f)
+                            if (Mathf.Abs(value - _categories[key]) <= 0.3f)
                             {
                                 success++;
                             }
