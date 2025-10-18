@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Events;
 using VoodooChild._Source.ItemView;
 using VoodooChild._Source.PlayerInteractions;
 
@@ -9,6 +10,8 @@ namespace VoodooChild._Source.AbstractClasses
     {
         private CameraFocus _cameraFocus;
         private Collider _collider;
+
+        public UnityEvent OnActivate;
         
         public event Action OnInteract;
         public event Action OnCancel;
@@ -33,6 +36,7 @@ namespace VoodooChild._Source.AbstractClasses
 
         public virtual void Activate()
         {
+            OnActivate.Invoke();
             _collider.enabled = true;
         }
 
