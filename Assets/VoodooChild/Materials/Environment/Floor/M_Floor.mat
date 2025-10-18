@@ -25,7 +25,6 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _METALLICSPECGLOSSMAP
   - _NORMALMAP
   - _OCCLUSIONMAP
   - _PARALLAXMAP
@@ -43,11 +42,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: e958e2f5e20a07a4fb895d894e07669a, type: 3}
+        m_Texture: {fileID: 2800000, guid: a33b46067dd1c6a41a0dfacdb6f8185d, type: 3}
         m_Scale: {x: 1.51, y: 3.06}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: b795891e20566ec428fd52d53d9e619c, type: 3}
+        m_Texture: {fileID: 2800000, guid: c35de581cf14c104d9a1266cf0bc2237, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -67,19 +66,19 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: e958e2f5e20a07a4fb895d894e07669a, type: 3}
+        m_Texture: {fileID: 2800000, guid: a33b46067dd1c6a41a0dfacdb6f8185d, type: 3}
         m_Scale: {x: 1.51, y: 3.06}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 6e084fddb0f1349469051eb8b5930926, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
-        m_Texture: {fileID: 2800000, guid: 8f7580c475ddefa4b96291865cc9593e, type: 3}
+        m_Texture: {fileID: 2800000, guid: a60aa75170467a042b6db823bba75fd4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
-        m_Texture: {fileID: 2800000, guid: 87e4a08fbf7e82e49b04d5bc202956f5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 5dd8b05e4709e4b4fa0a0a86792814ae, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -105,7 +104,7 @@ Material:
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BumpScale: 3
+    - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2

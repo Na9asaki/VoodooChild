@@ -10,6 +10,7 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private OrderSO testOrder;
         [SerializeField] private OrderProvider orderProviderPrefab;
         [SerializeField] private Transform spawnPoint;
+        [SerializeField] private Animator spawnPointAnimator;
         
         private List<OrderSO> _orders;
         private int _currentOrder;
@@ -48,8 +49,10 @@ namespace VoodooChild._Source.Orders
             var orderSo = _orders[_currentOrder];
             _currentOrder++;
             var order = new Order(orderSo);
-            _previousOrderList = Instantiate(orderProviderPrefab, spawnPoint.position, spawnPoint.rotation);
+            spawnPointAnimator.SetTrigger("Spawn");
+            _previousOrderList = Instantiate(orderProviderPrefab, spawnPointAnimator.transform.position, spawnPointAnimator.transform.rotation);
             _previousOrderList.Set(order);
+            _previousOrderList.transform.SetParent(spawnPointAnimator.transform);
             return order;
         }
     }
