@@ -2,6 +2,7 @@
 using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace VoodooChild._Source.PlayerInteractions
 {
@@ -11,6 +12,7 @@ namespace VoodooChild._Source.PlayerInteractions
         [SerializeField] private GameObject playerModel;
         [SerializeField] private PlayerInput playerInput;
         [SerializeField] private StarterAssetsInputs starterAssets;
+        [SerializeField] private Image crosshair;
         
         private InputActions _inputActions;
         private IInteractable _currentInteractable;
@@ -19,6 +21,25 @@ namespace VoodooChild._Source.PlayerInteractions
         {
             _inputActions = new InputActions();
             _inputActions.Enable();
+        }
+
+        private void FixedUpdate()
+        {
+            if (_currentInteractable != null)
+            {
+                crosshair.enabled = false;
+            }
+            else
+            {
+                if (playerInteract.EnteredInteractable != null)
+                {
+                    crosshair.enabled = true;
+                }
+                else
+                {
+                    crosshair.enabled = false;
+                }
+            }
         }
 
         private void OnInteract(InputAction.CallbackContext ctx)

@@ -150,6 +150,7 @@ namespace VoodooChild._Source.Tutorials
             workshop.Deactivate();
             doll.Deactivate();
             Destroy(importantOrder.gameObject);
+            Destroy(paper.gameObject);
             watch.Activate();
             Next(7);
             Unsubscribe();
