@@ -13,6 +13,13 @@ namespace VoodooChild._Source.Orders
             AtMost,    
             Closest   
         }
+
+        public enum OrderType
+        {
+            Evil,
+            Peaceful
+        }
+        
         [Serializable]
         public struct CategoryTarget
         {
@@ -24,5 +31,6 @@ namespace VoodooChild._Source.Orders
         
         [field: SerializeField] public List<CategoryTarget> CategoryTargets { get; private set; }
         [field: SerializeField] public List<OrderResultSO> OrderResults { get; private set; }
+        [field: SerializeField] public OrderType Type { get; private set; }
     }
 }

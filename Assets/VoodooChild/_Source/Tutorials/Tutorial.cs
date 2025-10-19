@@ -29,6 +29,7 @@ namespace VoodooChild._Source.Tutorials
         
         public UnityEvent OnOrdersCompleted;
         public UnityEvent OnTutorialCompleted;
+        public UnityEvent OnNewsPaperShowed;
 
         private void Subscribe()
         {
@@ -129,6 +130,7 @@ namespace VoodooChild._Source.Tutorials
         {
             paper.Deactivate();
             importantOrder.gameObject.SetActive(true);
+            OnNewsPaperShowed?.Invoke();
             Next(5);
         }
 
@@ -153,6 +155,7 @@ namespace VoodooChild._Source.Tutorials
             Destroy(paper.gameObject);
             watch.Activate();
             Next(7);
+            Next(8);
             Unsubscribe();
         }
 

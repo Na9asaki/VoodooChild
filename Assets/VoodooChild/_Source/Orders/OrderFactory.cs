@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -11,6 +12,9 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private OrderProvider orderProviderPrefab;
         [SerializeField] private Transform spawnPoint;
         [SerializeField] private Animator spawnPointAnimator;
+        
+        [SerializeField] private Color[] orderColors;
+        [SerializeField] private Color[] textColors;
         
         private List<OrderSO> _orders;
         private int _currentOrder;
@@ -53,6 +57,8 @@ namespace VoodooChild._Source.Orders
             _previousOrderList = Instantiate(orderProviderPrefab, spawnPointAnimator.transform.position, spawnPointAnimator.transform.rotation);
             _previousOrderList.Set(order);
             _previousOrderList.transform.SetParent(spawnPointAnimator.transform);
+            _previousOrderList.GetComponentInChildren<MeshRenderer>().material.color = orderColors[(int)orderSo.Type];
+            _previousOrderList.GetComponentInChildren<TMP_Text>().color = textColors[(int)orderSo.Type];
             return order;
         }
     }
