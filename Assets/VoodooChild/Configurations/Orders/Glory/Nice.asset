@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 137cec96a74c4bef957ae67b41b70e0f, type: 3}
   m_Name: Nice
   m_EditorClassIdentifier: 
-  <Description>k__BackingField: "\u041C\u0430\u0433\u0438\u044F \u043D\u0435 \u0441\u0440\u0430\u0431\u0430\u0442\u044B\u0432\u0430\u0435\u0442,
-    \u043F\u0440\u0435\u043C\u044C\u0435\u0440\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0430"
+  <Description>k__BackingField: "\u041F\u0440\u0435\u043C\u044C\u0435\u0440\u0430
+    \u043D\u043E\u0432\u043E\u0433\u043E \u0444\u0438\u043B\u044C\u043C\u0430 \u043F\u0440\u043E\u0448\u043B\u0430
+    \u0443\u0441\u043F\u0435\u0448\u043D\u043E"
   <KarmaModifier>k__BackingField: 0
   <ReputationModifier>k__BackingField: -12

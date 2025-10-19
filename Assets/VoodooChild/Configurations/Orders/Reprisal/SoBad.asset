@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 137cec96a74c4bef957ae67b41b70e0f, type: 3}
   m_Name: SoBad
   m_EditorClassIdentifier: 
-  <Description>k__BackingField: "\u041F\u043E\u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F
-    \u0442\u0440\u0435\u0449\u0438\u043D\u0430 \u0432 \u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u044F\u0445,
-    \u043D\u043E \u0431\u0435\u0437 \u0440\u0430\u0437\u0432\u0430\u043B\u0430"
+  <Description>k__BackingField: "\u0412 \u0441\u0435\u043C\u044C\u0435 \u041C. \u0420\u0435\u0433\u0438\u043D\u044B
+    \u0440\u0430\u0437\u0434\u043E\u0440"
   <KarmaModifier>k__BackingField: -5
   <ReputationModifier>k__BackingField: -6
