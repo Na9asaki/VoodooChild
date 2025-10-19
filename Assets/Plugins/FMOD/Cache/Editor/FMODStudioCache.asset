@@ -460,6 +460,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 31594
+--- !u!114 &-507786442305742177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/amb/3D/music
+  m_EditorClassIdentifier: 
+  Path: event:/amb/3D/music
+  Guid:
+    Data1: 489834175
+    Data2: 1324070242
+    Data3: -1385756763
+    Data4: -841125000
+  Banks:
+  - {fileID: 8619404164229989795}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 127013
 --- !u!114 &-239714287604263398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -533,13 +560,14 @@ MonoBehaviour:
   - {fileID: -3504148265862969761}
   - {fileID: 5355221475304505585}
   - {fileID: -4613729431738541748}
+  - {fileID: -507786442305742177}
   EditorParameters: []
   MasterBanks:
   - {fileID: 8619404164229989795}
   StringsBanks:
   - {fileID: 8399662130312962701}
   cacheVersion: 131847
-  cacheTime: 638964273900000000
+  cacheTime: 638965078820000000
   SerializableEventsDict:
   - key: event:/Computer_on
     index: 0
@@ -937,10 +965,10 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638964273900000000
+  lastModified: 638965078820000000
   FileSizes:
   - Name: 
-    Value: 2298
+    Value: 2334
   Exists: 1
 --- !u!114 &8619404164229989795
 MonoBehaviour:
@@ -957,7 +985,7 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638964273900000000
+  lastModified: 638965078820000000
   FileSizes: []
   Exists: 1
 --- !u!114 &8730875481111562751

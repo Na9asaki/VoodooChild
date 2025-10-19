@@ -16,8 +16,8 @@ namespace VoodooChild._Source.Orders
 
         public enum OrderType
         {
-            Evil,
-            Peaceful
+            Evil = 0,
+            Peaceful = 1
         }
         
         [Serializable]

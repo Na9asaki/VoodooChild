@@ -11,7 +11,8 @@ namespace VoodooChild._Source._GameIterations
         
         private void Start()
         {
-            Debug.Log("ORDER SYSTEM STARTED");
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
             if (PlayerPrefs.GetInt("Tutorial", 0) == 1)
             {
                 tutorial.Complete();

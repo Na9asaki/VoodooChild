@@ -5,23 +5,18 @@ namespace VoodooChild._Source._GameIterations
 {
     public class Totem : MonoBehaviour
     {
-        [SerializeField] private MeshRenderer[] reputationEyes;
-        [SerializeField] private MeshRenderer[] karmaEyes;
-        [SerializeField] private Color lowReputation;
-        [SerializeField] private Color lowKarma;
+        [SerializeField] private MeshRenderer reputationEyes;
+        [SerializeField] private MeshRenderer karmaEyes;
+        [SerializeField] private Vector2 limitKarma;
+        [SerializeField] private Vector2 limitReputation;
         
         private Material reputationEyesMaterial;
         private Material karmaEyesMaterial;
-        
-        private Color baseReputationEyesColor;
-        private Color baseKarmaEyesColor;
 
         private void Awake()
         {
-            reputationEyesMaterial = reputationEyes[0].material;
-            karmaEyesMaterial = karmaEyes[0].material;
-            baseReputationEyesColor = reputationEyes[0].material.color;
-            baseKarmaEyesColor = karmaEyes[0].material.color;
+            reputationEyesMaterial = reputationEyes.material;
+            karmaEyesMaterial = karmaEyes.material;
         }
 
         private void OnEnable()
@@ -38,15 +33,15 @@ namespace VoodooChild._Source._GameIterations
 
         private void ChangeReputationEyesColor(float value)
         {
-            float t = value / 100;
-            Color tColor = Color.Lerp(baseReputationEyesColor, lowReputation, t);
-            reputationEyesMaterial.color = tColor;
+            float temp = Mathf.Lerp(limitReputation.x, limitReputation.y, 1 - value);
+            Debug.Log($"Rep {value} | {temp}");
+            reputationEyesMaterial.SetFloat("_Temperature", temp);
         }
         private void ChangeKarmaEyesColor(float value)
         {
-            float t = value / 100;
-            Color tColor = Color.Lerp(baseKarmaEyesColor, lowKarma, t);
-            karmaEyesMaterial.color = tColor;
+            float temp = Mathf.Lerp(limitKarma.y, limitKarma.x, 1 - value);
+            Debug.Log($"Karma {value} | {temp}");
+            karmaEyesMaterial.SetFloat("_Temperature", temp);
         }
     }
 }

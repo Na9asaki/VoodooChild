@@ -36,17 +36,18 @@ namespace VoodooChild._Source._GameIterations
 
         private void InvokeValueStatus(float value, bool isKarma)
         {
+            float t = value / maxValue * 100;
             if (isKarma)
             {
-                if (value >= 75)
+                if (t >= 75)
                 {
                     OnKarmaHigh.Invoke();
                 }
-                else if (value >= 50)
+                else if (t >= 50)
                 {
                     OnKarmaNeutral.Invoke();
                 }
-                else if (value >= 25)
+                else if (t >= 25)
                 {
                     OnKarmaLow.Invoke();
                 }
@@ -58,15 +59,15 @@ namespace VoodooChild._Source._GameIterations
             }
             else
             {
-                if (value >= 75)
+                if (t >= 75)
                 {
                     OnReputationHigh.Invoke();
                 }
-                else if (value >= 50)
+                else if (t >= 50)
                 {
                     OnReputationNeutral.Invoke();
                 }
-                else if (value >= 25)
+                else if (t >= 25)
                 {
                     OnReputationLow.Invoke();
                 }
@@ -76,14 +77,15 @@ namespace VoodooChild._Source._GameIterations
                 }
                 OnreputationValueChanged?.Invoke(value);
             }
+            Debug.Log($"Karma : Rep | {karmaValue} : {reputationValue}");
         }
 
         private void OnComplete(OrderResultSO resultSo)
         {
             karmaValue = Mathf.Clamp(karmaValue + resultSo.KarmaModifier, 0, maxValue);
             reputationValue = Mathf.Clamp(reputationValue + resultSo.ReputationModifier, 0, maxValue);
-            InvokeValueStatus(karmaValue / maxValue * 100, true);
-            InvokeValueStatus(reputationValue / maxValue * 100, false);
+            InvokeValueStatus(karmaValue / maxValue, true);
+            InvokeValueStatus(reputationValue / maxValue, false);
         }
     }
 }

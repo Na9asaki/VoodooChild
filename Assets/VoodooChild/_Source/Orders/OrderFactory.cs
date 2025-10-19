@@ -57,7 +57,9 @@ namespace VoodooChild._Source.Orders
             _previousOrderList = Instantiate(orderProviderPrefab, spawnPointAnimator.transform.position, spawnPointAnimator.transform.rotation);
             _previousOrderList.Set(order);
             _previousOrderList.transform.SetParent(spawnPointAnimator.transform);
-            _previousOrderList.GetComponentInChildren<MeshRenderer>().material.color = orderColors[(int)orderSo.Type];
+            var mesh = _previousOrderList.GetComponentInChildren<MeshRenderer>();
+            Debug.Log($"{mesh.name} | {orderSo.Type}");
+            mesh.material.color = orderColors[(int)orderSo.Type];
             _previousOrderList.GetComponentInChildren<TMP_Text>().color = textColors[(int)orderSo.Type];
             return order;
         }
