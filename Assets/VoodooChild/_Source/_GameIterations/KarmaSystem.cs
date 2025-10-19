@@ -36,7 +36,7 @@ namespace VoodooChild._Source._GameIterations
 
         private void InvokeValueStatus(float value, bool isKarma)
         {
-            float t = value / maxValue * 100;
+            float t = value * 100;
             if (isKarma)
             {
                 if (t >= 75)
@@ -84,6 +84,8 @@ namespace VoodooChild._Source._GameIterations
         {
             karmaValue = Mathf.Clamp(karmaValue + resultSo.KarmaModifier, 0, maxValue);
             reputationValue = Mathf.Clamp(reputationValue + resultSo.ReputationModifier, 0, maxValue);
+            Debug.Log(karmaValue);
+            Debug.Log(reputationValue);
             InvokeValueStatus(karmaValue / maxValue, true);
             InvokeValueStatus(reputationValue / maxValue, false);
         }

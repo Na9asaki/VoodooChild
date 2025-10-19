@@ -66,7 +66,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCancelEvent:
+    m_PersistentCalls:
+      m_Calls: []
   text: {fileID: 8291540665756509965}
+  meshRenderer: {fileID: 6611044831238320271}
 --- !u!65 &1682586149977663667
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -148,7 +152,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 3038355028418127076, guid: 960b1993adfbe9c49b29bda1dfb32882, type: 2}
+  - {fileID: 8754003935030811287, guid: 9a26ac9e8b53cec4fa956b938be815a4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -190,10 +194,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sample text
+  m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 960b1993adfbe9c49b29bda1dfb32882, type: 2}
-  m_sharedMaterial: {fileID: 3038355028418127076, guid: 960b1993adfbe9c49b29bda1dfb32882, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9a26ac9e8b53cec4fa956b938be815a4, type: 2}
+  m_sharedMaterial: {fileID: 8754003935030811287, guid: 9a26ac9e8b53cec4fa956b938be815a4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -340,6 +344,11 @@ PrefabInstance:
 --- !u!4 &5473011421064956896 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 266217db570c1ce418dca66baa6d35a0, type: 3}
+  m_PrefabInstance: {fileID: 5512040487726803979}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6611044831238320271 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 266217db570c1ce418dca66baa6d35a0, type: 3}
   m_PrefabInstance: {fileID: 5512040487726803979}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6725229902751894867
