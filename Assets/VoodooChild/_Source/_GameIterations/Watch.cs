@@ -9,7 +9,7 @@ namespace VoodooChild._Source._GameIterations
         private DaySystem _daySystem;
         
         [SerializeField]
-        private EventReference activationEvent;  // FMOD событие при активации
+        private EventReference watchSignalEvent;
 
         protected override void Awake()
         {
@@ -19,17 +19,10 @@ namespace VoodooChild._Source._GameIterations
 
         private void OnMouseDown()
         {
-            PlayActivationSound();
+            RuntimeManager.PlayOneShot(watchSignalEvent, transform.position);
             Deactivate();
             _daySystem.ResetDay();
         }
         
-        private void PlayActivationSound()
-        {
-            if (!activationEvent.IsNull)
-            {
-                RuntimeManager.PlayOneShot(activationEvent, transform.position);
-            }
-        }
     }
 }

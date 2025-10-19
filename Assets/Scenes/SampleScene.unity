@@ -8469,7 +8469,7 @@ MonoBehaviour:
   OnActivate:
     m_PersistentCalls:
       m_Calls: []
-  activationEvent:
+  watchSignalEvent:
     Guid:
       Data1: 0
       Data2: 0
@@ -11924,7 +11924,8 @@ PrefabInstance:
       propertyPath: DefaultBlend.Time
       value: 0.1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 9005220659476430820, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
@@ -23725,6 +23726,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 2654740732449182370, guid: 34fc101f24b2fdc49b7ab1d16cbdb5c0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 206098691249829100, guid: 34fc101f24b2fdc49b7ab1d16cbdb5c0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 34fc101f24b2fdc49b7ab1d16cbdb5c0, type: 3}
