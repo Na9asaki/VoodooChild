@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Events;
 using VoodooChild._Source.Craft;
 
 namespace VoodooChild._Source.Orders
@@ -28,9 +29,11 @@ namespace VoodooChild._Source.Orders
         }
 
         public static event Action<ActionModifier> OnAction;
+        public UnityEvent OnActionDownEvent;
 
         private void OnMouseDown()
         {
+            OnActionDownEvent?.Invoke();
             dollView.PlaceAction(Modifier, transform);
             OnAction?.Invoke(Modifier);
         }

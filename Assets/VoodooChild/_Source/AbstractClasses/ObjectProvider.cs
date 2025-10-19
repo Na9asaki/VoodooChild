@@ -13,6 +13,7 @@ namespace VoodooChild._Source.AbstractClasses
 
         public UnityEvent OnActivate;
         
+        public UnityEvent OnInteractEvent;
         public event Action OnInteract;
         public event Action OnCancel;
 
@@ -42,6 +43,7 @@ namespace VoodooChild._Source.AbstractClasses
 
         protected void InteractTriggered()
         {
+            OnInteractEvent?.Invoke();
             OnInteract?.Invoke();
         }
 

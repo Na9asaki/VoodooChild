@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8893527467716676514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/amb/2D/snd_voodoo
+  m_EditorClassIdentifier: 
+  Path: event:/amb/2D/snd_voodoo
+  Guid:
+    Data1: -1515324873
+    Data2: 1084715093
+    Data3: 90904461
+    Data4: 1094232368
+  Banks:
+  - {fileID: 8619404164229989795}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 517
 --- !u!114 &-7805689595327557164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163,6 +190,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 7793
+--- !u!114 &-4613729431738541748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/amb/2D/snd_watch_ signal
+  m_EditorClassIdentifier: 
+  Path: event:/amb/2D/snd_watch_ signal
+  Guid:
+    Data1: -1266841166
+    Data2: 1123984416
+    Data3: 2076833203
+    Data4: 1055961912
+  Banks:
+  - {fileID: 8619404164229989795}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9000
 --- !u!114 &-3774395491940304806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,6 +244,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 156
+--- !u!114 &-3504148265862969761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/amb/2D/snd_voodoo_bantik
+  m_EditorClassIdentifier: 
+  Path: event:/amb/2D/snd_voodoo_bantik
+  Guid:
+    Data1: 1380703411
+    Data2: 1116723999
+    Data3: -44898113
+    Data4: 751598940
+  Banks:
+  - {fileID: 8619404164229989795}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 400
 --- !u!114 &-2467769847650300487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -446,13 +527,19 @@ MonoBehaviour:
   - {fileID: -1000021932932509467}
   - {fileID: -3774395491940304806}
   - {fileID: 2689664207465332250}
+  - {fileID: -8893527467716676514}
+  - {fileID: 8730875481111562751}
+  - {fileID: 593201025211625848}
+  - {fileID: -3504148265862969761}
+  - {fileID: 5355221475304505585}
+  - {fileID: -4613729431738541748}
   EditorParameters: []
   MasterBanks:
   - {fileID: 8619404164229989795}
   StringsBanks:
   - {fileID: 8399662130312962701}
   cacheVersion: 131847
-  cacheTime: 638964665817459652
+  cacheTime: 638964273900000000
   SerializableEventsDict:
   - key: event:/Computer_on
     index: 0
@@ -502,6 +589,18 @@ MonoBehaviour:
     index: 22
   - key: event:/amb/2D/snd_paper
     index: 23
+  - key: event:/amb/2D/snd_voodoo
+    index: 24
+  - key: event:/amb/2D/UI/snd_pick_items
+    index: 25
+  - key: event:/amb/2D/snd_voodoo_stab
+    index: 26
+  - key: event:/amb/2D/snd_voodoo_bantik
+    index: 27
+  - key: event:/amb/2D/snd_watch_interaction
+    index: 28
+  - key: event:/amb/2D/snd_watch_ signal
+    index: 29
 --- !u!114 &248690598399498147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,6 +628,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 7972
+--- !u!114 &593201025211625848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/amb/2D/snd_voodoo_stab
+  m_EditorClassIdentifier: 
+  Path: event:/amb/2D/snd_voodoo_stab
+  Guid:
+    Data1: -1509940318
+    Data2: 1149901987
+    Data3: 718999999
+    Data4: -2076240135
+  Banks:
+  - {fileID: 8619404164229989795}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1034
 --- !u!114 &1289347324425827200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -664,6 +790,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 211
+--- !u!114 &5355221475304505585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/amb/2D/snd_watch_interaction
+  m_EditorClassIdentifier: 
+  Path: event:/amb/2D/snd_watch_interaction
+  Guid:
+    Data1: -1040667283
+    Data2: 1182803595
+    Data3: 1945992835
+    Data4: 867065202
+  Banks:
+  - {fileID: 8619404164229989795}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 432
 --- !u!114 &5812624036358751633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -784,10 +937,10 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638964665817459652
+  lastModified: 638964273900000000
   FileSizes:
   - Name: 
-    Value: 2018
+    Value: 2298
   Exists: 1
 --- !u!114 &8619404164229989795
 MonoBehaviour:
@@ -804,6 +957,33 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638964665817449648
+  lastModified: 638964273900000000
   FileSizes: []
   Exists: 1
+--- !u!114 &8730875481111562751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/amb/2D/UI/snd_pick_items
+  m_EditorClassIdentifier: 
+  Path: event:/amb/2D/UI/snd_pick_items
+  Guid:
+    Data1: 2090753272
+    Data2: 1232441751
+    Data3: -1118818941
+    Data4: -498575528
+  Banks:
+  - {fileID: 8619404164229989795}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 125
