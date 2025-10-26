@@ -35,7 +35,7 @@ namespace VoodooChild._Source.Tutorials
         {
             order.OnInteract += ActivateOrder;
             workshop.OnInteract += ActivateWorkshop;
-            BuffProvider.OnClick += ActivateBuff;
+            BuffProvider.OnClickEvent += ActivateBuff;
             OrderResult.OnComplete += ActivateDoll;
             importantOrder.OnInteract += ActivateImportantOrder;
             watch.OnInteract += ActivateWatch;
@@ -46,7 +46,7 @@ namespace VoodooChild._Source.Tutorials
         {
             order.OnInteract -= ActivateOrder;
             workshop.OnInteract -= ActivateWorkshop;
-            BuffProvider.OnClick -= ActivateBuff;
+            BuffProvider.OnClickEvent -= ActivateBuff;
             OrderResult.OnComplete -= ActivateDoll;
             importantOrder.OnInteract -= ActivateImportantOrder;
             watch.OnInteract -= ActivateWatch;
@@ -81,6 +81,7 @@ namespace VoodooChild._Source.Tutorials
             doll.Deactivate();
             importantOrder.gameObject.SetActive(false);
             watch.Deactivate();
+            paper.Deactivate();
             Next(0);
         }
 
@@ -123,6 +124,7 @@ namespace VoodooChild._Source.Tutorials
             OnOrdersCompleted?.Invoke();
             (paper as NewsPaperProvider)?.Set(new string[] {orderResult.Description});
             paper.gameObject.SetActive(true);
+            paper.Activate();
             Next(4);
         }
 

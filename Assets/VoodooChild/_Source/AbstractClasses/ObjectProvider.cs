@@ -1,69 +1,45 @@
 ﻿using System;
-using UnityEngine;
-using UnityEngine.Events;
 using VoodooChild._Source.ItemView;
 using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.AbstractClasses
 {
-    public abstract class ObjectProvider : MonoBehaviour, IInteractable
+    public abstract class ObjectProvider : AbstractObjectProvider, IFocusable
     {
         private CameraFocus _cameraFocus;
-        private Collider _collider;
 
-        public UnityEvent OnActivate;
-        
-        public UnityEvent OnInteractEvent;
-        public UnityEvent OnCancelEvent;
-        public event Action OnInteract;
-        public event Action OnCancel;
-
-        public event Action OnDestroyed;
-
-        private void OnDestroy()
+        protected override void Awake()
         {
-            OnDestroyed?.Invoke();
-        }
-
-        protected virtual void Awake()
-        {
+            base.Awake();
             _cameraFocus = FindAnyObjectByType<CameraFocus>();
-            _collider = GetComponent<Collider>();
         }
 
-        public virtual void Deactivate()
+        protected override void OnDestroy()
         {
-            _collider.enabled = false;
+            _cameraFocus.Remove();
+            base.OnDestroy();
         }
 
-        public virtual void Activate()
+        public override void Interact()
         {
-            OnActivate.Invoke();
-            _collider.enabled = true;
+            base.Interact();
+            _cameraFocus.Place(transform);
         }
 
-        protected void InteractTriggered()
+        public override void Cancel()
         {
-            OnInteractEvent?.Invoke();
-            OnInteract?.Invoke();
+            base.Cancel();
+            _cameraFocus.Remove();
+        }
+        
+        public void OnFocusEnter()
+        {
+            
         }
 
-        protected void CancelTriggered()
+        public void OnFocusExit()
         {
-            OnCancelEvent.Invoke();
-            OnCancel?.Invoke();
-        }
-
-        public virtual void Interact()
-        {
-            InteractTriggered();
-            _cameraFocus?.Place(transform);
-        }
-
-        public virtual void Cancel()
-        {
-            _cameraFocus?.Remove();
-            CancelTriggered();
+            
         }
     }
 }

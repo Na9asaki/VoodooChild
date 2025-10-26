@@ -1,7 +1,6 @@
 ﻿using TMPro;
 using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
-using VoodooChild._Source.ItemView;
 
 namespace VoodooChild._Source._GameIterations
 {

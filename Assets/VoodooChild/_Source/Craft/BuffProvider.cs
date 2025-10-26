@@ -1,48 +1,35 @@
 ﻿using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
+using VoodooChild._Source.AbstractClasses;
 
 namespace VoodooChild._Source.Craft
 {
-    public class BuffProvider : MonoBehaviour
+    public class BuffProvider : ItemProvider
     {
         [field: SerializeField] public BuffCategory Category { get; private set; }
         [field: SerializeField] public BuffSO BuffSo { get; private set; }
 
-        public UnityEvent OnEntered;
-        public UnityEvent OnExited;
+        public UnityEvent onEntered;
+        public UnityEvent onExited;
         
-        public static event Action<BuffProvider> OnClick;
-        private Collider _collider;
+        public static event Action<BuffProvider> OnClickEvent;
 
-        private void Awake()
+        public override void OnHoverEnter()
         {
-            _collider = GetComponent<Collider>();
+            onEntered?.Invoke();
         }
 
-        private void OnMouseDown()
+        public override void OnHoverExit()
         {
-            OnClick?.Invoke(this);
+            onExited?.Invoke();
         }
 
-        public void Deactivate()
+        public override void OnClick()
         {
-            _collider.enabled = false;
-        }
-
-        public void Activate()
-        {
-            _collider.enabled = true;
-        }
-
-        private void OnMouseEnter()
-        {
-            OnEntered?.Invoke();
-        }
-
-        private void OnMouseExit()
-        {
-            OnExited?.Invoke();
+            Debug.Log(Category);
+            OnClickEvent?.Invoke(this);
         }
     }
 }

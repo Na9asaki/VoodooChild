@@ -74,12 +74,12 @@ namespace VoodooChild._Source.Craft
 
         private void OnEnable()
         {
-            BuffProvider.OnClick += Select;
+            BuffProvider.OnClickEvent += Select;
         }
 
         private void OnDisable()
         {
-            BuffProvider.OnClick -= Select;
+            BuffProvider.OnClickEvent -= Select;
         }
     }
 }

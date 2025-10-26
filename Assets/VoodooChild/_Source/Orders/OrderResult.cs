@@ -39,15 +39,11 @@ namespace VoodooChild._Source.Orders
             {
                 float k = (pair.Value.Points + ((float)modifier) - minimalModifier) / (maximalModifier - minimalModifier);
                 result[pair.Key] = k;
-                Debug.Log($"Category: {pair.Key} | Points: {pair.Value.Points} |  Modifier: {k}");
             }
             var number = orderSystem.Current.Condition.Complete(result);
-            Debug.Log($"Number: {number}");
-            Debug.Log($"Results: {orderSystem.Current}");
             var orderResult = 
                 Mathf.Clamp(Mathf.FloorToInt(orderSystem.Current.Results.Count * number), 0, 
                     orderSystem.Current.Results.Count - 1);
-            Debug.Log($"OrderResult: {orderResult} | {orderSystem.Current.Results.Count}");
             OnComplete?.Invoke(orderSystem.Current.Results[orderResult]);
             doll.Dispose();
             dollView.Clear();

@@ -10,12 +10,12 @@ namespace VoodooChild._Source.Craft
 
         private void OnEnable()
         {
-            BuffProvider.OnClick += Play;
+            BuffProvider.OnClickEvent += Play;
         }
 
         private void OnDisable()
         {
-            BuffProvider.OnClick += Play;
+            BuffProvider.OnClickEvent += Play;
         }
 
         private void Play(BuffProvider obj)

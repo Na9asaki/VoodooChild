@@ -1,7 +1,7 @@
-﻿using System;
-using StarterAssets;
+﻿using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace VoodooChild._Source.PlayerInteractions
@@ -21,6 +21,7 @@ namespace VoodooChild._Source.PlayerInteractions
         {
             _inputActions = new InputActions();
             _inputActions.Enable();
+            playerInteract.SetFocus();
         }
 
         private void FixedUpdate()
@@ -54,30 +55,42 @@ namespace VoodooChild._Source.PlayerInteractions
             }
         }
 
+        private void OnClick(InputAction.CallbackContext context)
+        {
+            playerInteract.EnteredInteractable?.Interact();
+        }
+
         public void Get()
         {
             if (playerInteract.EnteredInteractable == null) return;
-            playerInput.enabled = false;
-            starterAssets.move = Vector2.zero;
-            starterAssets.look = Vector2.zero;
-            _currentInteractable = playerInteract.EnteredInteractable;
+            if (playerInteract.EnteredInteractable.CanControlBlockRequired)
+            {
+                SetControllerActive(false);
+                _currentInteractable = playerInteract.EnteredInteractable;
+                _currentInteractable.OnDestroyed += Set;
+                playerInteract.SetClick();
+                _inputActions.Controlls.Click.started += OnClick;
+            }
             _currentInteractable.Interact();
-            playerModel.SetActive(false);
-            _currentInteractable.OnDestroyed += Set;
         }
 
         public void Set()
         {
-            if (_currentInteractable != null)
-            {
-                _currentInteractable.OnDestroyed -= Set;
-                _currentInteractable.Cancel();
-            }
+            Debug.Log(_currentInteractable);
+            _currentInteractable.OnDestroyed -= Set;
+            _currentInteractable.Cancel();
+            _currentInteractable = null;
+            SetControllerActive(true);
+            playerInteract.SetFocus();
+            _inputActions.Controlls.Click.started -= OnClick;
+        }
+
+        private void SetControllerActive(bool active)
+        {
+            playerInput.enabled = active;
             starterAssets.move = Vector2.zero;
             starterAssets.look = Vector2.zero;
-            _currentInteractable = null;
-            playerModel.SetActive(true);
-            playerInput.enabled = true;
+            playerModel.SetActive(active);
         }
 
         private void OnEnable()

@@ -27,6 +27,7 @@ namespace VoodooChild._Source.ItemView
 
         public void Remove()
         {
+            if (_current == null) return;
             _current.position = _lastPosition;
             _current.rotation = _lastRotation;
             

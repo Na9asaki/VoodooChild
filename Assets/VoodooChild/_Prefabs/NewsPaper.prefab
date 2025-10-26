@@ -52,6 +52,9 @@ MonoBehaviour:
   OnActivate:
     m_PersistentCalls:
       m_Calls: []
+  OnDeactivate:
+    m_PersistentCalls:
+      m_Calls: []
   OnInteractEvent:
     m_PersistentCalls:
       m_Calls:
@@ -67,6 +70,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCancelEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  <CanControlBlockRequired>k__BackingField: 1
   texts:
   - {fileID: 317949500324248395}
   - {fileID: 5352526717642449815}
