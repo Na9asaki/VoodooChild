@@ -118,11 +118,10 @@ namespace VoodooChild._Source.Tutorials
             }
         }
 
-        public void ActivateDoll(OrderResultSO orderResult)
+        public void ActivateDoll()
         {
             doll.Deactivate();
             OnOrdersCompleted?.Invoke();
-            (paper as NewsPaperProvider)?.Set(new string[] {orderResult.Description});
             paper.gameObject.SetActive(true);
             paper.Activate();
             Next(4);

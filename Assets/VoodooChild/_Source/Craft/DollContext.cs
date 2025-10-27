@@ -4,6 +4,7 @@ namespace VoodooChild._Source.Craft
 {
     public class DollContext
     {
-        public List<Buff> Buffs { get; set; }
+        public List<CraftBuff> Buffs { get; set; }
+        public float[] Coefficients { get; set; }
     }
 }

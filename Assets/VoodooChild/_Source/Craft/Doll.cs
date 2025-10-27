@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Orders;
@@ -9,64 +7,58 @@ namespace VoodooChild._Source.Craft
 {
     public class Doll : ObjectProvider
     {
-        [SerializeField] private GameObject[] actions;
-        public Dictionary<BuffCategory, List<Buff>> Buffs { get; private set; } = new Dictionary<BuffCategory, List<Buff>>();
+        private DollCraftModel _model;
 
-        private DollContext _ctx;
-
+        public float[] Coefficients
+        {
+            get
+            {
+                _model.ImplementMaterial();
+                return _model.Coefficients;
+            }
+        }
+        public event Action OnMateralAdded;
         public event Action OnBuffAdded;
         public event Action OnBuffRemoved;
 
-        private void OnEnable()
+        protected override void Awake()
         {
-            OrderAction.OnAction += DeactivateActions;
+            base.Awake();
+            _model = new DollCraftModel();
+        }
+        
+        public void Add(CraftMaterial material)
+        {
+            OnMateralAdded?.Invoke();
+            _model.Add(material);
         }
 
-        private void DeactivateActions()
+        public void Add(CraftBuff craftBuff)
         {
-        }
-
-        public void Add(Buff buff)
-        {
-            if (!Buffs.ContainsKey(buff.Category))
-            {
-                Buffs[buff.Category] = new List<Buff>();
-            }
-            Buffs[buff.Category].Add(buff);
-            buff.Affect?.Affect(_ctx);
+            _model.Add(craftBuff);
             OnBuffAdded?.Invoke();
         }
 
-        public void Remove(BuffSO so)
+        public void Remove(BuffCraftSo craftSo)
         {
-            var element = Buffs[so.Category].FirstOrDefault(x => x.Source == so);
-            Buffs[so.Category].Remove(element);
+            _model.Remove(craftSo);
             OnBuffRemoved?.Invoke();
         }
 
-        public void Dispose()
+        private void Dispose()
         {
             Deactivate();
-            Buffs.Clear();
+            _model.Dispose();
         }
 
-        public override void Interact()
+        private void OnEnable()
         {
-            foreach (var action in actions)
-            {
-                action.SetActive(true);
-                action.GetComponent<Collider>().enabled = true;
-            }
-            base.Interact();
+            OrderResult.OnComplete += Dispose;
         }
 
-        public override void Cancel()
+        private void OnDisable()
         {
-            foreach (var action in actions)
-            {
-                action.SetActive(false);
-            }
-            base.Cancel();
+            OrderResult.OnComplete -= Dispose;
         }
     }
 }

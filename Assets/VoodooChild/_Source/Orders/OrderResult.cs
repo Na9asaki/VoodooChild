@@ -19,7 +19,7 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private DollView dollView;
         [SerializeField] private OrderSystem orderSystem;
         [SerializeField] private Workshop workshop;
-        public static event Action<OrderResultSO> OnComplete;
+        public static event Action OnComplete;
         public UnityEvent OnEffectStartedUnityEvent;
         public static event Action OnEffectStarted;
 
@@ -33,25 +33,10 @@ namespace VoodooChild._Source.Orders
         
         private void Calculate()
         {
-            var result = new float[Enum.GetValues(typeof(BuffCategory)).Length];
-
-            int i = 0;
-            foreach (var pair in doll.Buffs)
-            {
-                float k = 0;
-                foreach (var buff in pair.Value)
-                {
-                    k += buff.Points;
-                }
-                result[i] = k;
-                i++;
-            }
+            var result = doll.Coefficients;
             var number = orderSystem.Current.Condition.Complete(result);
-            OnComplete?.Invoke(orderSystem.Current.Results[number]);
-            doll.Dispose();
-            dollView.Clear();
-            workshop.Deactivate();
-            orderSystem.Complete();
+            OnComplete?.Invoke();
+            orderSystem.Complete(orderSystem.Current.Results[number]);
         }
 
         private void StartCalculate()

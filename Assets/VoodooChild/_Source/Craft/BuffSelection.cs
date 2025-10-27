@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-using VoodooChild._Source.PlayerInteractions;
+using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
@@ -7,50 +7,31 @@ namespace VoodooChild._Source.Craft
     {
         [SerializeField] private DollView dollView;
         [SerializeField] private Doll doll;
-        
-        private BuffProvider[] _buffProviders;
-        
-        private Workshop _workshop;
-        
-
-        private void Awake()
-        {
-            _workshop = FindAnyObjectByType<Workshop>();
-            _buffProviders = FindObjectsByType<BuffProvider>(FindObjectsSortMode.InstanceID);
-
-            _workshop.OnInteract += ActivateBuffs;
-            _workshop.OnCancel += DeactivateBuffs;
-        }
-
-        private void DeactivateBuffs()
-        { 
-            foreach (var buffProvider in _buffProviders)
-            {
-                buffProvider.Deactivate();
-            }
-        }
-
-        private void ActivateBuffs()
-        {
-            foreach (var buffProvider in _buffProviders)
-            {
-                buffProvider.Activate();
-            }
-        }
-
         private void Select(BuffProvider buffProvider)
         {
-            var example = Instantiate(buffProvider);
-            dollView.TryPlace(example, example.transform);
-            doll.Add(new Buff(example.BuffSo));
-            example.Place();
-            example.OnInteract += () => Remove(example);
+            switch (buffProvider.BuffCraftSo)
+            {
+                case MaterialCraftSo materialCraftSo:
+                    doll.Add(new CraftMaterial(materialCraftSo));
+                    break;
+                case BuffCraftSo buffCraftSo:
+                    var example = Instantiate(buffProvider);
+                    if (!dollView.TryPlace(example, example.transform))
+                    {
+                        Destroy(example.gameObject);
+                        return;
+                    }
+                    doll.Add(new CraftBuff(buffCraftSo));
+                    example.Place();
+                    example.OnInteract += () => Remove(example);
+                    break;
+            }
         }
 
         private void Remove(BuffProvider buffProvider)
         {
             Debug.Log(buffProvider.name);
-            doll.Remove(buffProvider.BuffSo);
+            doll.Remove(buffProvider.BuffCraftSo as BuffCraftSo);
             dollView.Remove(buffProvider);
         }
 

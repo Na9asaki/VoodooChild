@@ -15,6 +15,7 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private Workshop workshop;
         [SerializeField] private Doll doll;
         [SerializeField] private Watch watch;
+        [SerializeField] private NewsPaper newsPaper;
         [SerializeField] private int orderInDay = 3;
         [SerializeField] private Vector2 timeToGiveNextOrder;
 
@@ -56,8 +57,9 @@ namespace VoodooChild._Source.Orders
             GiveOrder();
         }
 
-        public void Complete()
+        public void Complete(OrderResultSO orderResult)
         {
+            newsPaper.Add(orderResult);
             if (Current == _testOrder)
             {
                 Current = null;

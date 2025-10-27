@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using VoodooChild._Source.Orders;
 
 namespace VoodooChild._Source.Craft
 {
@@ -13,13 +14,8 @@ namespace VoodooChild._Source.Craft
             public Transform mountingPoint;
             public BuffPlacement placement;
         }
-        
-        
         [SerializeField] private float timeToSet = 0.5f;
         [SerializeField] private float placeDelta = 1f;
-
-        [SerializeField] private Transform bowRoot;
-        [SerializeField] private Transform pinRoot;
         [SerializeField] private List<DollPart> dollParts;
         
         private List<GameObject> _views = new List<GameObject>();
@@ -66,14 +62,9 @@ namespace VoodooChild._Source.Craft
             return null;
         }
 
-        public void PlaceAction(Transform action)
-        {
-            
-        }
-
         public bool TryPlace(BuffProvider provider, Transform obj)
         {
-            var freePlace = GetFreeTransform(provider.BuffSo.Placement, provider);
+            var freePlace = GetFreeTransform(((BuffCraftSo)provider.BuffCraftSo).Placement, provider);
             if (freePlace == null) return false;
             StartCoroutine(PlaceRoutine(obj, freePlace));
             _views.Add(obj.gameObject);
@@ -82,24 +73,33 @@ namespace VoodooChild._Source.Craft
 
         public void Remove(BuffProvider provider)
         {
-            foreach (var buffProvider in _buffProviders[provider.BuffSo.Placement])
+            foreach (var buffProvider in _buffProviders[((BuffCraftSo)provider.BuffCraftSo).Placement])
             {
                 if (buffProvider.Value == provider)
                 {
-                    _buffProviders[provider.BuffSo.Placement].Remove(buffProvider.Key);
+                    _buffProviders[((BuffCraftSo)provider.BuffCraftSo).Placement].Remove(buffProvider.Key);
                     Destroy(provider.gameObject);
                     return;
                 }
             }
         }
 
-        public void Clear()
+        private void Dispose()
         {
             foreach (var obj in _views)
             {
                 Destroy(obj);
             }
-            
+        }
+
+        private void OnEnable()
+        {
+            OrderResult.OnComplete += Dispose;
+        }
+
+        private void OnDisable()
+        {
+            OrderResult.OnComplete -= Dispose;
         }
     }
 }

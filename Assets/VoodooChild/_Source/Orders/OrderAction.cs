@@ -33,7 +33,6 @@ namespace VoodooChild._Source.Orders
         private void OnMouseDown()
         {
             OnActionDownEvent?.Invoke();
-            dollView.PlaceAction(transform);
             OnAction?.Invoke();
         }
     }

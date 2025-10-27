@@ -5,12 +5,15 @@ namespace VoodooChild._Source.AbstractClasses
 {
     public abstract class ItemProvider : AbstractObjectProvider, IClickable
     {
-        [SerializeField] protected ObjectProvider objectProvider;
+        [SerializeField] protected AbstractObjectProvider objectProvider;
         protected override void Awake()
         {
             base.Awake();
-            objectProvider.OnInteract += Activate;
-            objectProvider.OnCancel += Deactivate;
+            if (objectProvider != null)
+            {
+                objectProvider.OnInteract += Activate;
+                objectProvider.OnCancel += Deactivate;
+            }
         }
         public override void Interact()
         {
@@ -21,9 +24,11 @@ namespace VoodooChild._Source.AbstractClasses
         protected override void OnDestroy()
         {
             base.OnDestroy();
-            
-            objectProvider.OnInteract -= Activate;
-            objectProvider.OnCancel -= Deactivate;
+            if (objectProvider != null)
+            {
+                objectProvider.OnInteract -= Activate;
+                objectProvider.OnCancel -= Deactivate;
+            }
         }
 
         public abstract void OnHoverEnter();

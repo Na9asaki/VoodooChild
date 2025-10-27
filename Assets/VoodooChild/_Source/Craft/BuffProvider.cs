@@ -2,12 +2,13 @@
 using UnityEngine;
 using UnityEngine.Events;
 using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
     public class BuffProvider : ItemProvider
     {
-        [field: SerializeField] public BuffSO BuffSo { get; private set; }
+        [field: SerializeField] public AbstractCraftItem BuffCraftSo { get; private set; }
 
         public UnityEvent onEntered;
         public UnityEvent onExited;
