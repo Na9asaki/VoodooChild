@@ -12,7 +12,14 @@ namespace VoodooChild._Source.Craft
         public UnityEvent onEntered;
         public UnityEvent onExited;
         
+        public bool IsPlaced { get; private set; }
+        
         public static event Action<BuffProvider> OnClickEvent;
+
+        public void Place()
+        {
+            IsPlaced = true;
+        }
 
         public override void OnHoverEnter()
         {
@@ -26,7 +33,11 @@ namespace VoodooChild._Source.Craft
 
         public override void OnClick()
         {
-            OnClickEvent?.Invoke(this);
+            Debug.Log(IsPlaced);
+            if (!IsPlaced)
+            {
+                OnClickEvent?.Invoke(this);
+            }
         }
     }
 }

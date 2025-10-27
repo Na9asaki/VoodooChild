@@ -62,7 +62,7 @@ namespace VoodooChild._Source.PlayerInteractions
 
         public void Get()
         {
-            if (playerInteract.EnteredInteractable == null) return;
+            if (playerInteract.EnteredInteractable is IClickable || playerInteract.EnteredInteractable == null) return;
             if (playerInteract.EnteredInteractable.CanControlBlockRequired)
             {
                 SetControllerActive(false);

@@ -33,7 +33,7 @@ namespace VoodooChild._Source.Craft
                 Buffs[buff.Category] = new List<Buff>();
             }
             Buffs[buff.Category].Add(buff);
-            buff.Affect.Affect(_ctx);
+            buff.Affect?.Affect(_ctx);
             OnBuffAdded?.Invoke();
         }
 

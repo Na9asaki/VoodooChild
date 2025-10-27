@@ -41,15 +41,17 @@ namespace VoodooChild._Source.Craft
         private void Select(BuffProvider buffProvider)
         {
             var example = Instantiate(buffProvider);
-            dollView.TryPlace(buffProvider, example.transform);
-            doll.Add(new Buff(buffProvider.BuffSo));
-            buffProvider.OnInteract += () => Remove(buffProvider);
+            dollView.TryPlace(example, example.transform);
+            doll.Add(new Buff(example.BuffSo));
+            example.Place();
+            example.OnInteract += () => Remove(example);
         }
 
         private void Remove(BuffProvider buffProvider)
         {
-            dollView.Remove(buffProvider);
+            Debug.Log(buffProvider.name);
             doll.Remove(buffProvider.BuffSo);
+            dollView.Remove(buffProvider);
         }
 
         private void OnEnable()

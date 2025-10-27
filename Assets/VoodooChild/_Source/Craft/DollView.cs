@@ -88,6 +88,7 @@ namespace VoodooChild._Source.Craft
                 {
                     _buffProviders[provider.BuffSo.Placement].Remove(buffProvider.Key);
                     Destroy(provider.gameObject);
+                    return;
                 }
             }
         }

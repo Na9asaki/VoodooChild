@@ -14,7 +14,16 @@ namespace VoodooChild._Source.AbstractClasses
         }
         public override void Interact()
         {
+            base.Interact();
             OnClick();
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            
+            objectProvider.OnInteract -= Activate;
+            objectProvider.OnCancel -= Deactivate;
         }
 
         public abstract void OnHoverEnter();
