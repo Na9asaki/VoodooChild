@@ -7,30 +7,35 @@ namespace VoodooChild._Source.Craft
 {
     public class DollView : MonoBehaviour
     {
+        [Serializable]
+        public struct DollPart
+        {
+            public Transform mountingPoint;
+            public BuffPlacement placement;
+        }
+        
+        
         [SerializeField] private float timeToSet = 0.5f;
         [SerializeField] private float placeDelta = 1f;
 
         [SerializeField] private Transform bowRoot;
         [SerializeField] private Transform pinRoot;
+        [SerializeField] private List<DollPart> dollParts;
         
         private List<GameObject> _views = new List<GameObject>();
         
-        [Serializable]
-        public struct DollPart
-        {
-            public Transform part;
-            public BuffCategory category;
-        }
-        
-        [SerializeField] private DollPart[] dollParts;
-        
-        private Dictionary<BuffCategory, Transform> _categories = new Dictionary<BuffCategory, Transform>();
+        private Dictionary<BuffPlacement, Dictionary<Transform, BuffProvider>> _buffProviders = 
+            new Dictionary<BuffPlacement, Dictionary<Transform, BuffProvider>>();
 
         private void Awake()
         {
             foreach (var dollPart in dollParts)
             {
-                _categories.Add(dollPart.category, dollPart.part);
+                if (!_buffProviders.ContainsKey(dollPart.placement))
+                {
+                    _buffProviders[dollPart.placement] = new Dictionary<Transform, BuffProvider>();
+                }
+                _buffProviders[dollPart.placement][dollPart.mountingPoint] = null;
             }
         }
 
@@ -48,24 +53,43 @@ namespace VoodooChild._Source.Craft
             obj.SetParent(target);
         }
 
-        public void PlaceAction(ActionModifier modifier, Transform action)
+        private Transform GetFreeTransform(BuffPlacement placement, BuffProvider provider)
         {
-            if (modifier == ActionModifier.Bow)
+            foreach (var mountings in _buffProviders[placement])
             {
-                StartCoroutine(PlaceRoutine(action, bowRoot));
+                if (mountings.Value == null)
+                {
+                    _buffProviders[placement][mountings.Key] = provider;
+                    return mountings.Key;
+                }
             }
-            else
-            {
-                StartCoroutine(PlaceRoutine(action, pinRoot));
-            }
+            return null;
+        }
+
+        public void PlaceAction(Transform action)
+        {
             
         }
 
-        public void Place(BuffCategory category, Transform obj)
+        public bool TryPlace(BuffProvider provider, Transform obj)
         {
-            StartCoroutine(PlaceRoutine(obj, _categories[category]));
-            Destroy(obj.GetComponent<BuffProvider>());
+            var freePlace = GetFreeTransform(provider.BuffSo.Placement, provider);
+            if (freePlace == null) return false;
+            StartCoroutine(PlaceRoutine(obj, freePlace));
             _views.Add(obj.gameObject);
+            return true;
+        }
+
+        public void Remove(BuffProvider provider)
+        {
+            foreach (var buffProvider in _buffProviders[provider.BuffSo.Placement])
+            {
+                if (buffProvider.Value == provider)
+                {
+                    _buffProviders[provider.BuffSo.Placement].Remove(buffProvider.Key);
+                    Destroy(provider.gameObject);
+                }
+            }
         }
 
         public void Clear()
@@ -74,6 +98,7 @@ namespace VoodooChild._Source.Craft
             {
                 Destroy(obj);
             }
+            
         }
     }
 }

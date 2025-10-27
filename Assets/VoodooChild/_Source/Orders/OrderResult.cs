@@ -23,37 +23,40 @@ namespace VoodooChild._Source.Orders
         public UnityEvent OnEffectStartedUnityEvent;
         public static event Action OnEffectStarted;
 
-        private IEnumerator EffectRoutine(ActionModifier modifier)
+        private IEnumerator EffectRoutine()
         {
             OnEffectStarted?.Invoke();
             OnEffectStartedUnityEvent?.Invoke();
             yield return new WaitForSeconds(timeToCalculateResult);
-            Calculate(modifier);
+            Calculate();
         }
         
-        private void Calculate(ActionModifier modifier)
+        private void Calculate()
         {
-            var result = new Dictionary<BuffCategory, float>();
+            var result = new float[Enum.GetValues(typeof(BuffCategory)).Length];
 
+            int i = 0;
             foreach (var pair in doll.Buffs)
             {
-                float k = (pair.Value.Points + ((float)modifier) - minimalModifier) / (maximalModifier - minimalModifier);
-                result[pair.Key] = k;
+                float k = 0;
+                foreach (var buff in pair.Value)
+                {
+                    k += buff.Points;
+                }
+                result[i] = k;
+                i++;
             }
             var number = orderSystem.Current.Condition.Complete(result);
-            var orderResult = 
-                Mathf.Clamp(Mathf.FloorToInt(orderSystem.Current.Results.Count * number), 0, 
-                    orderSystem.Current.Results.Count - 1);
-            OnComplete?.Invoke(orderSystem.Current.Results[orderResult]);
+            OnComplete?.Invoke(orderSystem.Current.Results[number]);
             doll.Dispose();
             dollView.Clear();
             workshop.Deactivate();
             orderSystem.Complete();
         }
 
-        private void StartCalculate(ActionModifier modifier)
+        private void StartCalculate()
         {
-            StartCoroutine(EffectRoutine(modifier));
+            StartCoroutine(EffectRoutine());
         }
 
         private void OnEnable()

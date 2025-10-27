@@ -2,9 +2,10 @@
 {
     public enum BuffCategory
     {
-        Love,
-        Luck,
-        Health,
-        Reputation
+        Emotion,
+        Fate,
+        Influence,
+        Body,
+        Spirit
     }
 }

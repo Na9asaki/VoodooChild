@@ -17,3 +17,14 @@ MonoBehaviour:
     \u043F\u0440\u0438\u0447\u0438\u043D\u044B \u0441\u043A\u0440\u044B\u0442\u044B."
   <KarmaModifier>k__BackingField: -15
   <ReputationModifier>k__BackingField: 10
+  <CategoryTargets>k__BackingField:
+  - category: 0
+    value: 0.279
+  - category: 1
+    value: 0.438
+  - category: 2
+    value: 0.663
+  - category: 3
+    value: 0.833
+  - category: 4
+    value: 0.612
