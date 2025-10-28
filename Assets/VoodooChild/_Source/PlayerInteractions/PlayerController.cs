@@ -1,7 +1,8 @@
-﻿using System;
-using StarterAssets;
+﻿using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 namespace VoodooChild._Source.PlayerInteractions
 {
@@ -11,6 +12,7 @@ namespace VoodooChild._Source.PlayerInteractions
         [SerializeField] private GameObject playerModel;
         [SerializeField] private PlayerInput playerInput;
         [SerializeField] private StarterAssetsInputs starterAssets;
+        [SerializeField] private Image crosshair;
         
         private InputActions _inputActions;
         private IInteractable _currentInteractable;
@@ -19,6 +21,26 @@ namespace VoodooChild._Source.PlayerInteractions
         {
             _inputActions = new InputActions();
             _inputActions.Enable();
+            playerInteract.SetFocus();
+        }
+
+        private void FixedUpdate()
+        {
+            if (_currentInteractable != null)
+            {
+                crosshair.enabled = false;
+            }
+            else
+            {
+                if (playerInteract.EnteredInteractable != null)
+                {
+                    crosshair.enabled = true;
+                }
+                else
+                {
+                    crosshair.enabled = false;
+                }
+            }
         }
 
         private void OnInteract(InputAction.CallbackContext ctx)
@@ -33,30 +55,42 @@ namespace VoodooChild._Source.PlayerInteractions
             }
         }
 
+        private void OnClick(InputAction.CallbackContext context)
+        {
+            playerInteract.EnteredInteractable?.Interact();
+        }
+
         public void Get()
         {
-            if (playerInteract.EnteredInteractable == null) return;
-            playerInput.enabled = false;
-            starterAssets.move = Vector2.zero;
-            starterAssets.look = Vector2.zero;
-            _currentInteractable = playerInteract.EnteredInteractable;
-            _currentInteractable.Interact();
-            playerModel.SetActive(false);
-            _currentInteractable.OnDestroyed += Set;
+            if (playerInteract.EnteredInteractable is IClickable || playerInteract.EnteredInteractable == null) return;
+            playerInteract.EnteredInteractable.Interact();
+            Debug.Log("Entered interactable:" + playerInteract.EnteredInteractable.GetType().Name + " With" + playerInteract.EnteredInteractable.CanControlBlockRequired);
+            if (playerInteract.EnteredInteractable.CanControlBlockRequired)
+            {
+                SetControllerActive(false);
+                _currentInteractable = playerInteract.EnteredInteractable;
+                _currentInteractable.OnDestroyed += Set;
+                playerInteract.SetClick();
+                _inputActions.Controlls.Click.started += OnClick;
+            }
         }
 
         public void Set()
         {
-            if (_currentInteractable != null)
-            {
-                _currentInteractable.OnDestroyed -= Set;
-                _currentInteractable.Cancel();
-            }
+            _currentInteractable.OnDestroyed -= Set;
+            _currentInteractable.Cancel();
+            _currentInteractable = null;
+            SetControllerActive(true);
+            playerInteract.SetFocus();
+            _inputActions.Controlls.Click.started -= OnClick;
+        }
+
+        private void SetControllerActive(bool active)
+        {
+            playerInput.enabled = active;
             starterAssets.move = Vector2.zero;
             starterAssets.look = Vector2.zero;
-            _currentInteractable = null;
-            playerModel.SetActive(true);
-            playerInput.enabled = true;
+            playerModel.SetActive(active);
         }
 
         private void OnEnable()

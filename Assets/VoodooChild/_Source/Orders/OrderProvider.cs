@@ -7,7 +7,9 @@ namespace VoodooChild._Source.Orders
 {
     public class OrderProvider : ObjectProvider
     {
-        [SerializeField] private TMP_Text text;
+        [SerializeField] public TMP_Text text;
+
+        public MeshRenderer meshRenderer;
 
         protected override void Awake()
         {

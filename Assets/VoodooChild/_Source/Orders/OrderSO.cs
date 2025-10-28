@@ -8,21 +8,13 @@ namespace VoodooChild._Source.Orders
     [CreateAssetMenu(menuName = "VoodooChild/Orders/OrderSO", fileName = "OrderSO")]
     public class OrderSO : ScriptableObject
     {
-        public enum ComparisonMode {
-            AtLeast,  
-            AtMost,    
-            Closest   
-        }
-        [Serializable]
-        public struct CategoryTarget
+        public enum OrderType
         {
-            public BuffCategory category;
-            [Range(0, 1)] public float value;
-            public ComparisonMode comparisonMode;
+            Evil = 0,
+            Peaceful = 1
         }
         [field: SerializeField] public string Description { get; private set; }
-        
-        [field: SerializeField] public List<CategoryTarget> CategoryTargets { get; private set; }
         [field: SerializeField] public List<OrderResultSO> OrderResults { get; private set; }
+        [field: SerializeField] public OrderType Type { get; private set; }
     }
 }

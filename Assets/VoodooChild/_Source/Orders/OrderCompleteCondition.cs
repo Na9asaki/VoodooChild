@@ -7,55 +7,56 @@ namespace VoodooChild._Source.Orders
 {
     public class OrderCompleteCondition
     {
-        private Dictionary<(BuffCategory, OrderSO.ComparisonMode), float> _categories = new Dictionary<(BuffCategory, OrderSO.ComparisonMode), float>();
+        private float[,] _targetVectorValues;
 
         public event Action OnComplete;
 
+        private float CosSimilarity(float[] u, int rank)
+        {
+            float uMagn = 0;
+            float vMagn = 0;
+            float dotProduct = 0;
+
+            for (int i = 0; i < u.Length; i++)
+            {
+                dotProduct += u[i] * _targetVectorValues[rank, i];
+                vMagn += _targetVectorValues[rank, i] * _targetVectorValues[rank, i];
+                uMagn += u[i] * u[i];
+            }
+            
+            vMagn = Mathf.Sqrt(vMagn);
+            uMagn = Mathf.Sqrt(uMagn);
+            return dotProduct / (vMagn * uMagn);
+        }
+        
         public OrderCompleteCondition(OrderSO so)
         {
-            var targets = so.CategoryTargets;
-            foreach (var target in targets)
+            _targetVectorValues = new float[so.OrderResults.Count, Enum.GetValues(typeof(BuffCategory)).Length];
+            for (int i = 0; i < so.OrderResults.Count; i++)
             {
-                _categories.Add((target.category, target.comparisonMode), target.value);
+                var currentResult = so.OrderResults[i];
+                for (int j = 0; j < Enum.GetValues(typeof(BuffCategory)).Length; j++)
+                {
+                    _targetVectorValues[i, j] = currentResult.CategoryTargets[j].value;
+                }
             }
         }
 
-        public float Complete(Dictionary<BuffCategory, float> completed)
+        public int Complete(float[] currentVector)
         {
-            int sum = 0;
-            int success = 0;
-            
-            foreach (var key in _categories.Keys)
+            int resultNumber = 0;
+            float result = 0;
+            for (int i = 0; i < _targetVectorValues.GetLength(0); i++)
             {
-                if (completed.TryGetValue(key.Item1, out var value))
+                float newResult = CosSimilarity(currentVector, i);
+                if (newResult > result)
                 {
-                    switch (key.Item2)
-                    {
-                        case OrderSO.ComparisonMode.Closest:
-                            if (Mathf.Abs(value - _categories[key]) <= 0.3f)
-                            {
-                                success++;
-                            }
-                            break;
-                        case OrderSO.ComparisonMode.AtLeast:
-                            if (value <= _categories[key])
-                            {
-                                success++;
-                            }
-                            break;
-                        case OrderSO.ComparisonMode.AtMost:
-                            if (value >= _categories[key])
-                            {
-                                success++;
-                            }
-                            break;
-                    }
+                    result = newResult;
+                    resultNumber = i;
                 }
-
-                sum++;
             }
             OnComplete?.Invoke();
-            return (float)success / sum;
+            return resultNumber;
         }
     }
 }

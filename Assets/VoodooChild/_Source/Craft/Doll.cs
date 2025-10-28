@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Orders;
 
@@ -8,53 +6,66 @@ namespace VoodooChild._Source.Craft
 {
     public class Doll : ObjectProvider
     {
-        [SerializeField] private GameObject[] actions;
-        public Dictionary<BuffCategory, Buff> Buffs { get; private set; } = new Dictionary<BuffCategory, Buff>();
+        private DollCraftModel _model;
+        private DollOverheatSystem _overheatSystem;
 
-        public event Action OnBuffAdded;
-
-        private void OnEnable()
+        public float[] Coefficients
         {
-            OrderAction.OnAction += DeactivateActions;
-        }
-
-        private void DeactivateActions(ActionModifier modifier)
-        {
-            foreach (var action in actions)
+            get
             {
-                action.GetComponent<Collider>().enabled = false;
+                _model.ImplementMaterial();
+                return _model.Coefficients;
             }
         }
+        public event Action OnMateralAdded;
+        public event Action OnBuffAdded;
+        public event Action OnBuffRemoved;
 
-        public void Add(Buff buff)
+        protected override void Awake()
         {
-            Buffs.Add(buff.Category, buff);
+            base.Awake();
+            _model = new DollCraftModel();
+            _overheatSystem = new DollOverheatSystem(_model, 0, 100);
+        }
+        
+        public void Add(CraftMaterial material)
+        {
+            OnMateralAdded?.Invoke();
+            _model.Add(material);
+        }
+
+        public void Add(CraftBuff craftBuff)
+        {
+            _model.Add(craftBuff);
             OnBuffAdded?.Invoke();
         }
 
-        public void Dispose()
+        public void Remove(BuffCraftSo craftSo)
+        {
+            _model.Remove(craftSo);
+            OnBuffRemoved?.Invoke();
+        }
+
+        public void Implement()
+        {
+            _model.ImplementMaterial();
+            _overheatSystem.Implement();
+        }
+
+        private void Dispose()
         {
             Deactivate();
-            Buffs.Clear();
+            _model.Dispose();
         }
 
-        public override void Interact()
+        private void OnEnable()
         {
-            foreach (var action in actions)
-            {
-                action.SetActive(true);
-                action.GetComponent<Collider>().enabled = true;
-            }
-            base.Interact();
+            OrderResult.OnComplete += Dispose;
         }
 
-        public override void Cancel()
+        private void OnDisable()
         {
-            foreach (var action in actions)
-            {
-                action.SetActive(false);
-            }
-            base.Cancel();
+            OrderResult.OnComplete -= Dispose;
         }
     }
 }

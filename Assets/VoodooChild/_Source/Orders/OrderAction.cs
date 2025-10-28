@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Events;
 using VoodooChild._Source.Craft;
 
 namespace VoodooChild._Source.Orders
 {
     public class OrderAction : MonoBehaviour
     {
-        [field: SerializeField] public ActionModifier Modifier { get; private set; }
         [SerializeField] private DollView dollView;
 
         private Vector3 _cachedPosition;
@@ -27,18 +27,13 @@ namespace VoodooChild._Source.Orders
             transform.SetParent(_parent);
         }
 
-        public static event Action<ActionModifier> OnAction;
+        public static event Action OnAction;
+        public UnityEvent OnActionDownEvent;
 
         private void OnMouseDown()
         {
-            dollView.PlaceAction(Modifier, transform);
-            OnAction?.Invoke(Modifier);
+            OnActionDownEvent?.Invoke();
+            OnAction?.Invoke();
         }
     }
-}
-
-public enum ActionModifier
-{
-    Pin = -1,
-    Bow = 1
 }

@@ -5,33 +5,36 @@ namespace VoodooChild._Source.PlayerInteractions
 {
     public class PlayerInteract : MonoBehaviour
     {
-        [SerializeField] private LayerMask layerMask;
+        [SerializeField] private LayerMask focusLayer;
+        [SerializeField] private LayerMask clickLayer;
         [SerializeField] private float distance;
-
-        public IInteractable EnteredInteractable { get; private set; }
+        
+        private FocusInteraction _focusInteraction;
+        private ClickInteraction _clickInteraction;
+        
+        private Interaction Interaction { get; set; }
+        public IInteractable EnteredInteractable => Interaction.Owner;
         private Camera _camera;
 
         private void Awake()
         {
-            _camera = Camera.main;
+            _focusInteraction = new FocusInteraction(focusLayer, distance);
+            _clickInteraction = new ClickInteraction(clickLayer, distance);
         }
 
-        private void FixedUpdate()
+        public void SetFocus()
         {
-            Cast();
+            Interaction = _focusInteraction;
         }
 
-        private void Cast()
+        public void SetClick()
         {
-            var ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-            if (Physics.Raycast(ray, out RaycastHit hit, distance, layerMask))
-            {
-                EnteredInteractable = hit.collider.GetComponent<IInteractable>();
-            }
-            else
-            {
-                EnteredInteractable = null;
-            }
+            Interaction = _clickInteraction;
+        }
+
+        private void Update()
+        {
+            Interaction.Cast();
         }
     }
 }

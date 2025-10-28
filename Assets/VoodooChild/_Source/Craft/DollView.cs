@@ -2,35 +2,36 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using VoodooChild._Source.Orders;
 
 namespace VoodooChild._Source.Craft
 {
     public class DollView : MonoBehaviour
     {
-        [SerializeField] private float timeToSet = 0.5f;
-        [SerializeField] private float placeDelta = 1f;
-
-        [SerializeField] private Transform bowRoot;
-        [SerializeField] private Transform pinRoot;
-        
-        private List<GameObject> _views = new List<GameObject>();
-        
         [Serializable]
         public struct DollPart
         {
-            public Transform part;
-            public BuffCategory category;
+            public Transform mountingPoint;
+            public BuffPlacement placement;
         }
+        [SerializeField] private float timeToSet = 0.5f;
+        [SerializeField] private float placeDelta = 1f;
+        [SerializeField] private List<DollPart> dollParts;
         
-        [SerializeField] private DollPart[] dollParts;
+        private List<GameObject> _views = new List<GameObject>();
         
-        private Dictionary<BuffCategory, Transform> _categories = new Dictionary<BuffCategory, Transform>();
+        private Dictionary<BuffPlacement, Dictionary<Transform, BuffProvider>> _buffProviders = 
+            new Dictionary<BuffPlacement, Dictionary<Transform, BuffProvider>>();
 
         private void Awake()
         {
             foreach (var dollPart in dollParts)
             {
-                _categories.Add(dollPart.category, dollPart.part);
+                if (!_buffProviders.ContainsKey(dollPart.placement))
+                {
+                    _buffProviders[dollPart.placement] = new Dictionary<Transform, BuffProvider>();
+                }
+                _buffProviders[dollPart.placement][dollPart.mountingPoint] = null;
             }
         }
 
@@ -48,32 +49,57 @@ namespace VoodooChild._Source.Craft
             obj.SetParent(target);
         }
 
-        public void PlaceAction(ActionModifier modifier, Transform action)
+        private Transform GetFreeTransform(BuffPlacement placement, BuffProvider provider)
         {
-            if (modifier == ActionModifier.Bow)
+            foreach (var mountings in _buffProviders[placement])
             {
-                StartCoroutine(PlaceRoutine(action, bowRoot));
+                if (mountings.Value == null)
+                {
+                    _buffProviders[placement][mountings.Key] = provider;
+                    return mountings.Key;
+                }
             }
-            else
-            {
-                StartCoroutine(PlaceRoutine(action, pinRoot));
-            }
-            
+            return null;
         }
 
-        public void Place(BuffCategory category, Transform obj)
+        public bool TryPlace(BuffProvider provider, Transform obj)
         {
-            StartCoroutine(PlaceRoutine(obj, _categories[category]));
-            Destroy(obj.GetComponent<BuffProvider>());
+            var freePlace = GetFreeTransform(((BuffCraftSo)provider.BuffCraftSo).Placement, provider);
+            if (freePlace == null) return false;
+            StartCoroutine(PlaceRoutine(obj, freePlace));
             _views.Add(obj.gameObject);
+            return true;
         }
 
-        public void Clear()
+        public void Remove(BuffProvider provider)
+        {
+            foreach (var buffProvider in _buffProviders[((BuffCraftSo)provider.BuffCraftSo).Placement])
+            {
+                if (buffProvider.Value == provider)
+                {
+                    _buffProviders[((BuffCraftSo)provider.BuffCraftSo).Placement].Remove(buffProvider.Key);
+                    Destroy(provider.gameObject);
+                    return;
+                }
+            }
+        }
+
+        private void Dispose()
         {
             foreach (var obj in _views)
             {
                 Destroy(obj);
             }
+        }
+
+        private void OnEnable()
+        {
+            OrderResult.OnComplete += Dispose;
+        }
+
+        private void OnDisable()
+        {
+            OrderResult.OnComplete -= Dispose;
         }
     }
 }

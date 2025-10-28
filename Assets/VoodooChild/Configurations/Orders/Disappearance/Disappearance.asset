@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1d1e7ee4ae4e3582870ab7f2e4f4b8, type: 3}
   m_Name: Disappearance
   m_EditorClassIdentifier: 
-  <Description>k__BackingField: "\u0418\u043C\u044F: \u0414\u0435\u0442\u0435\u043A\u0442\u0438\u0432
-    \u041C\u0430\u0440\u043A \u0421., \u043C\u0435\u0448\u0430\u044E\u0449\u0438\u0439
-    \u0447\u044C\u0438\u043C-\u0442\u043E \u0434\u0435\u043B\u0430\u043C\\n\u0426\u0435\u043B\u044C:
-    \u0423\u0431\u0440\u0430\u0442\u044C \u0435\u0433\u043E \u0441 \u043F\u0443\u0442\u0438"
+  <Description>k__BackingField: "\u0414\u0435\u0442\u0435\u043A\u0442\u0438\u0432
+    \u041C\u0430\u0440\u043A \u0421.\\n\u0426\u0435\u043B\u044C: \u0423\u0431\u0440\u0430\u0442\u044C
+    \u0435\u0433\u043E \u0441 \u043F\u0443\u0442\u0438"
   <CategoryTargets>k__BackingField:
   - category: 0
     value: 0

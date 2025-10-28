@@ -13,16 +13,6 @@ namespace VoodooChild._Source._GameIterations
         
         private LinkedList<string> results = new LinkedList<string>();
 
-        private void OnEnable()
-        {
-            OrderResult.OnComplete += Add;
-        }
-
-        private void OnDisable()
-        {
-            OrderResult.OnComplete -= Add;
-        }
-
         public void Add(OrderResultSO result)
         {
             results.AddLast(result.Description);

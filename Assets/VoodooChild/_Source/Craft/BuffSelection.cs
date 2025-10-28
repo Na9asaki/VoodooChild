@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
-using VoodooChild._Source.PlayerInteractions;
+﻿using UnityEngine;
+using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
@@ -8,78 +7,42 @@ namespace VoodooChild._Source.Craft
     {
         [SerializeField] private DollView dollView;
         [SerializeField] private Doll doll;
-        
-        private Dictionary<BuffCategory, BuffProvider[]> _buffProviders = 
-            new Dictionary<BuffCategory, BuffProvider[]>();
-        
-        private Workshop _workshop;
-        
-
-        private void Awake()
-        {
-            _workshop = FindAnyObjectByType<Workshop>();
-            var providers = FindObjectsByType<BuffProvider>(FindObjectsSortMode.InstanceID);
-            foreach (var provider in providers)
-            {
-                if (!_buffProviders.ContainsKey(provider.Category))
-                {
-                    _buffProviders.Add(provider.Category, new BuffProvider[] { provider, null });
-                }
-                else
-                {
-                    _buffProviders[provider.Category][1] =  provider;
-                }
-            }
-
-            _workshop.OnInteract += ActivateBuffs;
-            _workshop.OnCancel += DeactivateBuffs;
-        }
-
-        private void DeactivateBuffs()
-        { 
-            foreach (var buffProvider in _buffProviders)
-            {
-                foreach (var buff in buffProvider.Value)
-                {
-                    buff.Deactivate();
-                }
-            }
-        }
-
-        private void ActivateBuffs()
-        {
-            foreach (var buffProvider in _buffProviders)
-            {
-                if (!doll.Buffs.ContainsKey(buffProvider.Key))
-                {
-                    foreach (var buff in buffProvider.Value)
-                    {
-                        buff.Activate();
-                    }
-                }
-            }
-        }
-
         private void Select(BuffProvider buffProvider)
         {
-            var buffs = _buffProviders[buffProvider.Category];
-            foreach (var buff in buffs)
+            switch (buffProvider.BuffCraftSo)
             {
-                buff.Deactivate();
+                case MaterialCraftSo materialCraftSo:
+                    doll.Add(new CraftMaterial(materialCraftSo));
+                    break;
+                case BuffCraftSo buffCraftSo:
+                    var example = Instantiate(buffProvider);
+                    if (!dollView.TryPlace(example, example.transform))
+                    {
+                        Destroy(example.gameObject);
+                        return;
+                    }
+                    doll.Add(new CraftBuff(buffCraftSo));
+                    example.Place();
+                    example.OnInteract += () => Remove(example);
+                    break;
             }
-            var example = Instantiate(buffProvider);
-            dollView.Place(example.Category, example.transform);
-            doll.Add(new Buff(buffProvider.BuffSo));
+        }
+
+        private void Remove(BuffProvider buffProvider)
+        {
+            Debug.Log(buffProvider.name);
+            doll.Remove(buffProvider.BuffCraftSo as BuffCraftSo);
+            dollView.Remove(buffProvider);
         }
 
         private void OnEnable()
         {
-            BuffProvider.OnClick += Select;
+            BuffProvider.OnClickEvent += Select;
         }
 
         private void OnDisable()
         {
-            BuffProvider.OnClick -= Select;
+            BuffProvider.OnClickEvent -= Select;
         }
     }
 }

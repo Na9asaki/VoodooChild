@@ -4,7 +4,7 @@ using VoodooChild._Source.AbstractClasses;
 
 namespace VoodooChild._Source._GameIterations
 {
-    public class Watch : ObjectProvider
+    public class Watch : ItemProvider
     {
         private DaySystem _daySystem;
         
@@ -17,7 +17,16 @@ namespace VoodooChild._Source._GameIterations
             _daySystem = FindAnyObjectByType<DaySystem>();
         }
 
-        private void OnMouseDown()
+        public override void OnHoverEnter()
+        {
+            
+        }
+
+        public override void OnHoverExit()
+        {
+        }
+
+        public override void OnClick()
         {
             RuntimeManager.PlayOneShot(watchSignalEvent, transform.position);
             Deactivate();

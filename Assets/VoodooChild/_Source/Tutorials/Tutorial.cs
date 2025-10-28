@@ -29,12 +29,13 @@ namespace VoodooChild._Source.Tutorials
         
         public UnityEvent OnOrdersCompleted;
         public UnityEvent OnTutorialCompleted;
+        public UnityEvent OnNewsPaperShowed;
 
         private void Subscribe()
         {
             order.OnInteract += ActivateOrder;
             workshop.OnInteract += ActivateWorkshop;
-            BuffProvider.OnClick += ActivateBuff;
+            BuffProvider.OnClickEvent += ActivateBuff;
             OrderResult.OnComplete += ActivateDoll;
             importantOrder.OnInteract += ActivateImportantOrder;
             watch.OnInteract += ActivateWatch;
@@ -45,7 +46,7 @@ namespace VoodooChild._Source.Tutorials
         {
             order.OnInteract -= ActivateOrder;
             workshop.OnInteract -= ActivateWorkshop;
-            BuffProvider.OnClick -= ActivateBuff;
+            BuffProvider.OnClickEvent -= ActivateBuff;
             OrderResult.OnComplete -= ActivateDoll;
             importantOrder.OnInteract -= ActivateImportantOrder;
             watch.OnInteract -= ActivateWatch;
@@ -80,6 +81,7 @@ namespace VoodooChild._Source.Tutorials
             doll.Deactivate();
             importantOrder.gameObject.SetActive(false);
             watch.Deactivate();
+            paper.Deactivate();
             Next(0);
         }
 
@@ -116,12 +118,12 @@ namespace VoodooChild._Source.Tutorials
             }
         }
 
-        public void ActivateDoll(OrderResultSO orderResult)
+        public void ActivateDoll()
         {
             doll.Deactivate();
             OnOrdersCompleted?.Invoke();
-            (paper as NewsPaperProvider)?.Set(new string[] {orderResult.Description});
             paper.gameObject.SetActive(true);
+            paper.Activate();
             Next(4);
         }
 
@@ -129,6 +131,7 @@ namespace VoodooChild._Source.Tutorials
         {
             paper.Deactivate();
             importantOrder.gameObject.SetActive(true);
+            OnNewsPaperShowed?.Invoke();
             Next(5);
         }
 
@@ -150,8 +153,10 @@ namespace VoodooChild._Source.Tutorials
             workshop.Deactivate();
             doll.Deactivate();
             Destroy(importantOrder.gameObject);
+            Destroy(paper.gameObject);
             watch.Activate();
             Next(7);
+            Next(8);
             Unsubscribe();
         }
 

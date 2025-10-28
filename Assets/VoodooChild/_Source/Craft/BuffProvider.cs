@@ -1,48 +1,44 @@
 ﻿using System;
 using UnityEngine;
 using UnityEngine.Events;
+using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
-    public class BuffProvider : MonoBehaviour
+    public class BuffProvider : ItemProvider
     {
-        [field: SerializeField] public BuffCategory Category { get; private set; }
-        [field: SerializeField] public BuffSO BuffSo { get; private set; }
+        [field: SerializeField] public AbstractCraftItem BuffCraftSo { get; private set; }
 
-        public UnityEvent OnEntered;
-        public UnityEvent OnExited;
+        public UnityEvent onEntered;
+        public UnityEvent onExited;
         
-        public static event Action<BuffProvider> OnClick;
-        private Collider _collider;
+        public bool IsPlaced { get; private set; }
+        
+        public static event Action<BuffProvider> OnClickEvent;
 
-        private void Awake()
+        public void Place()
         {
-            _collider = GetComponent<Collider>();
+            IsPlaced = true;
         }
 
-        private void OnMouseDown()
+        public override void OnHoverEnter()
         {
-            OnClick?.Invoke(this);
+            onEntered?.Invoke();
         }
 
-        public void Deactivate()
+        public override void OnHoverExit()
         {
-            _collider.enabled = false;
+            onExited?.Invoke();
         }
 
-        public void Activate()
+        public override void OnClick()
         {
-            _collider.enabled = true;
-        }
-
-        private void OnMouseEnter()
-        {
-            OnEntered?.Invoke();
-        }
-
-        private void OnMouseExit()
-        {
-            OnExited?.Invoke();
+            Debug.Log(IsPlaced);
+            if (!IsPlaced)
+            {
+                OnClickEvent?.Invoke(this);
+            }
         }
     }
 }
