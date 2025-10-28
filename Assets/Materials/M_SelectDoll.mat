@@ -50,14 +50,17 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _DissolvePower: -1
     - _Fresnel_Multiplier: 0
     - _Fresnel_Power: 2
+    - _IsDissolving: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Scale: 10
     - _Smoothness: 0.5
     - _Speed_Multiplier: 1
     m_Colors:
+    - _DissolveColor: {r: 1, g: 0, b: 0.76761675, a: 0}
     - _Fresnel_Color: {r: 0.783711, g: 0, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
