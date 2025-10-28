@@ -7,15 +7,18 @@ namespace VoodooChild._Source.Craft.CraftStates
     public abstract class CraftState
     {
         private List<ItemProvider> providers;
+        
+        protected CraftStateMachine _machine;
         protected AbstractObjectProvider _trigger;
         
         public event Action OnEntered;
         public event Action OnExited;
         public event Action<CraftState> OnCompleted;
 
-        public CraftState(List<ItemProvider> providers, AbstractObjectProvider tigger)
+        public CraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider tigger)
         {
             this.providers = providers;
+            _machine = machine;
             _trigger = tigger;
             _trigger.OnInteract += Enter;
         }
@@ -40,6 +43,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             {
                 provider.Deactivate();
             }
+            Complete();
             OnExited?.Invoke();
         }
     }

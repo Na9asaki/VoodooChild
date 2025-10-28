@@ -5,8 +5,15 @@ namespace VoodooChild._Source.Craft.CraftStates
 {
     public class BuffsCraftState : CraftState
     {
-        public BuffsCraftState(List<ItemProvider> providers, AbstractObjectProvider trigger) : base(providers, trigger)
+        public BuffsCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider trigger)
+            : base(machine, providers, trigger)
         {
+        }
+
+        public override void Enter()
+        {
+            _machine.MoveTo<BuffsCraftState>();
+            base.Enter();
         }
     }
 }

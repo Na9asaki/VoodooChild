@@ -32,7 +32,7 @@ namespace VoodooChild._Source.PlayerInteractions
             Interaction = _clickInteraction;
         }
 
-        private void FixedUpdate()
+        private void Update()
         {
             Interaction.Cast();
         }

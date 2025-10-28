@@ -1,18 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
     public class DollCraftModel
     {
-        private float[] _coefficients = new float[Enum.GetValues(typeof(BuffCategory)).Length];
+        private readonly float[] _coefficients = new float[Enum.GetValues(typeof(BuffCategory)).Length];
         
         private List<CraftBuff> _buffs = new List<CraftBuff>();
         public CraftMaterial Material { get; private set; }
-        private DollContext _ctx;
+        private readonly DollContext _ctx;
         
         public IReadOnlyList<CraftBuff> Buffs => _buffs;
+
+        public event Action<AbstractCraftItem> OnBuffAdded;
+        public event Action<AbstractCraftItem> OnBuffRemoved;
         
         public float[] Coefficients
         {
@@ -33,7 +37,12 @@ namespace VoodooChild._Source.Craft
         
         public void Add(CraftMaterial material)
         {
+            if (Material != null)
+            {
+                OnBuffRemoved?.Invoke(Material.Source);
+            }
             Material = material;
+            OnBuffAdded?.Invoke(material.Source);
         }
 
         public void Add(CraftBuff craftBuff)
@@ -44,6 +53,7 @@ namespace VoodooChild._Source.Craft
             {
                 affect.Affect(_ctx);
             }
+            OnBuffAdded?.Invoke(craftBuff.Source);
         }
 
         public void Remove(BuffCraftSo craftSo)
@@ -55,6 +65,7 @@ namespace VoodooChild._Source.Craft
                 affect.Cancel(_ctx);
             }
             _buffs.Remove(element);
+            OnBuffRemoved?.Invoke(craftSo);
         }
 
         public void ImplementMaterial()

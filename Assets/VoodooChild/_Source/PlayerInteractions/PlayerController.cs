@@ -63,6 +63,8 @@ namespace VoodooChild._Source.PlayerInteractions
         public void Get()
         {
             if (playerInteract.EnteredInteractable is IClickable || playerInteract.EnteredInteractable == null) return;
+            playerInteract.EnteredInteractable.Interact();
+            Debug.Log("Entered interactable:" + playerInteract.EnteredInteractable.GetType().Name + " With" + playerInteract.EnteredInteractable.CanControlBlockRequired);
             if (playerInteract.EnteredInteractable.CanControlBlockRequired)
             {
                 SetControllerActive(false);
@@ -71,12 +73,10 @@ namespace VoodooChild._Source.PlayerInteractions
                 playerInteract.SetClick();
                 _inputActions.Controlls.Click.started += OnClick;
             }
-            _currentInteractable.Interact();
         }
 
         public void Set()
         {
-            Debug.Log(_currentInteractable);
             _currentInteractable.OnDestroyed -= Set;
             _currentInteractable.Cancel();
             _currentInteractable = null;

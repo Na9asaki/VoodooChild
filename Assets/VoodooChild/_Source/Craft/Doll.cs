@@ -1,5 +1,4 @@
 ﻿using System;
-using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Orders;
 
@@ -8,6 +7,7 @@ namespace VoodooChild._Source.Craft
     public class Doll : ObjectProvider
     {
         private DollCraftModel _model;
+        private DollOverheatSystem _overheatSystem;
 
         public float[] Coefficients
         {
@@ -25,6 +25,7 @@ namespace VoodooChild._Source.Craft
         {
             base.Awake();
             _model = new DollCraftModel();
+            _overheatSystem = new DollOverheatSystem(_model, 0, 100);
         }
         
         public void Add(CraftMaterial material)
@@ -43,6 +44,12 @@ namespace VoodooChild._Source.Craft
         {
             _model.Remove(craftSo);
             OnBuffRemoved?.Invoke();
+        }
+
+        public void Implement()
+        {
+            _model.ImplementMaterial();
+            _overheatSystem.Implement();
         }
 
         private void Dispose()

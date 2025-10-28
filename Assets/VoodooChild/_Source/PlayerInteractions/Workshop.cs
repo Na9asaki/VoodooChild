@@ -11,7 +11,7 @@ namespace VoodooChild._Source.PlayerInteractions
         
         public void ActivateShop()
         {
-            dollCollider.enabled = false;
+            //dollCollider.enabled = false;
             vCamera.enabled = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -19,7 +19,7 @@ namespace VoodooChild._Source.PlayerInteractions
 
         public void DeactivateShop()
         {
-            dollCollider.enabled = true;
+            //dollCollider.enabled = true;
             vCamera.enabled = false;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

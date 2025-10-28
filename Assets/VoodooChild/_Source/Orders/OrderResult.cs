@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using VoodooChild._Source.Craft;
+using VoodooChild._Source.Craft.CraftStates;
 using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.Orders
@@ -19,9 +19,10 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private DollView dollView;
         [SerializeField] private OrderSystem orderSystem;
         [SerializeField] private Workshop workshop;
-        public static event Action OnComplete;
+        
         public UnityEvent OnEffectStartedUnityEvent;
         public static event Action OnEffectStarted;
+        public static event Action OnComplete;
 
         private IEnumerator EffectRoutine()
         {
@@ -33,6 +34,7 @@ namespace VoodooChild._Source.Orders
         
         private void Calculate()
         {
+            doll.Implement();
             var result = doll.Coefficients;
             var number = orderSystem.Current.Condition.Complete(result);
             OnComplete?.Invoke();
@@ -46,12 +48,13 @@ namespace VoodooChild._Source.Orders
 
         private void OnEnable()
         {
-            OrderAction.OnAction += StartCalculate;
+            RitualStand.OnRitualCompleted += StartCalculate;
+            //OrderAction.OnAction += StartCalculate;
         }
 
         private void OnDisable()
         {
-            OrderAction.OnAction -= StartCalculate;
+            RitualStand.OnRitualCompleted -= StartCalculate;
         }
     }
 }

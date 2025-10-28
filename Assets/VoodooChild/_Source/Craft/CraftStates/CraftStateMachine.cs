@@ -18,29 +18,43 @@ namespace VoodooChild._Source.Craft.CraftStates
         [SerializeField] private ObjectProvider ritualStand;
         [SerializeField] private ObjectProvider doll;
         
-        private CraftState[] _states;
-        
-        private int  _currentStateIndex;
-        private CraftState _currentState;
+        private Dictionary<Type, CraftState> _states;
+        public CraftState CurrentState { get; private set; }
 
         public void Awake()
         {
-            _states = new CraftState[_stateItemProviders.Length];
-            _states[0] = new MaterialCraftState(_stateItemProviders[0].ItemProviders, _stateItemProviders[0].Trigger);
-            _states[1] = new BuffsCraftState(_stateItemProviders[1].ItemProviders, _stateItemProviders[1].Trigger);
-            _states[2] = new RitualCraftState(_stateItemProviders[2].ItemProviders, _stateItemProviders[2].Trigger,
-                ritualStand, doll);
-            foreach (var state in _states)
+            _states = new Dictionary<Type, CraftState>()
             {
-                state.OnEntered += MoveNext;
-            }
+                [typeof(MaterialCraftState)] = new MaterialCraftState(this, _stateItemProviders[0].ItemProviders,
+                    _stateItemProviders[0].Trigger, doll.transform),
+                [typeof(BuffsCraftState)] = new BuffsCraftState(this, _stateItemProviders[1].ItemProviders,
+                    _stateItemProviders[1].Trigger),
+                [typeof(RitualCraftState)] = new RitualCraftState(this, _stateItemProviders[2].ItemProviders,
+                    _stateItemProviders[2].Trigger,
+                    ritualStand, doll)
+            };
         }
 
-        private void MoveNext()
+        private void ResetMachine()
         {
-            _currentState?.Exit();
-            _currentStateIndex = (_currentStateIndex + 1) % _states.Length;
-            _currentState = _states[_currentStateIndex];
+            CurrentState?.Exit();
+            CurrentState = null;
+        }
+
+        public void MoveTo<T>() where T : CraftState
+        {
+            CurrentState?.Exit();
+            CurrentState = _states[typeof(T)];
+        }
+
+        private void OnEnable()
+        {
+            RitualStand.OnRitualCompleted += ResetMachine;
+        }
+
+        private void OnDisable()
+        {
+            RitualStand.OnRitualCompleted -= ResetMachine;
         }
     }
 }
