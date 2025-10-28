@@ -567,7 +567,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 8399662130312962701}
   cacheVersion: 131847
-  cacheTime: 638965107420000000
+  cacheTime: 638972644531544744
   SerializableEventsDict:
   - key: event:/Computer_on
     index: 0
@@ -629,6 +629,8 @@ MonoBehaviour:
     index: 28
   - key: event:/amb/2D/snd_watch_ signal
     index: 29
+  - key: event:/amb/3D/music
+    index: 30
 --- !u!114 &248690598399498147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -965,7 +967,7 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638965078820000000
+  lastModified: 638972644531544744
   FileSizes:
   - Name: 
     Value: 2334
@@ -985,7 +987,7 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638965107420000000
+  lastModified: 638972644530189147
   FileSizes: []
   Exists: 1
 --- !u!114 &8730875481111562751
