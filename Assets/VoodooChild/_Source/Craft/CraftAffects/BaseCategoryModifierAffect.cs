@@ -3,8 +3,8 @@ using VoodooChild._Source.Craft.AbstractClasses;
 
 namespace VoodooChild._Source.Craft.CraftAffects
 {
-    [CreateAssetMenu(menuName = "VoodooChild/Craft/Category/BaseModifier",  fileName = "BaseModifier")]
-    public class BaseCategoryModifierAffect : AffectScriptableObject
+    [CreateAssetMenu(menuName = "VoodooChild/Craft/Category/Buff/BaseModifier",  fileName = "BaseModifier")]
+    public class BaseCategoryModifierAffect : BuffAffectScriptableObject
     {
         [SerializeField] private float baseModifier;
         [SerializeField] private BuffCategory category;

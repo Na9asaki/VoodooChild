@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
@@ -15,8 +16,10 @@ namespace VoodooChild._Source.Craft
         
         public IReadOnlyList<CraftBuff> Buffs => _buffs;
 
-        public event Action<AbstractCraftItem> OnBuffAdded;
-        public event Action<AbstractCraftItem> OnBuffRemoved;
+        public event Action<AbstractCraftItem<BuffAffectScriptableObject>> OnBuffAdded;
+        public event Action<AbstractCraftItem<BuffAffectScriptableObject>> OnBuffRemoved;
+        public event Action<AbstractCraftItem<MaterialAffectScriptableObject>> OnMaterialAdded;
+        public event Action<AbstractCraftItem<MaterialAffectScriptableObject>> OnMaterialRemoved;
         
         public float[] Coefficients
         {
@@ -39,10 +42,10 @@ namespace VoodooChild._Source.Craft
         {
             if (Material != null)
             {
-                OnBuffRemoved?.Invoke(Material.Source);
+                OnMaterialRemoved?.Invoke(Material.Source);
             }
             Material = material;
-            OnBuffAdded?.Invoke(material.Source);
+            OnMaterialAdded?.Invoke(material.Source);
         }
 
         public void Add(CraftBuff craftBuff)
@@ -72,7 +75,7 @@ namespace VoodooChild._Source.Craft
         {
             foreach (var affect in Material.Source.Affects)
             {
-                affect.Cancel(_ctx);
+                affect.Implement(_ctx);
             }
         }
         

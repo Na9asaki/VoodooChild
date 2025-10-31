@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
@@ -7,21 +6,21 @@ namespace VoodooChild._Source.Craft
     {
         [SerializeField] private DollView dollView;
         [SerializeField] private Doll doll;
-        private void Select(BuffProvider buffProvider)
+        private void Select(CraftItemProviderBase craftItemProvider)
         {
-            switch (buffProvider.BuffCraftSo)
+            switch (craftItemProvider)
             {
-                case MaterialCraftSo materialCraftSo:
-                    doll.Add(new CraftMaterial(materialCraftSo));
+                case MaterialProvider materialCraftSo:
+                    doll.Add(new CraftMaterial(materialCraftSo.CraftItemSO));
                     break;
-                case BuffCraftSo buffCraftSo:
+                case BuffProvider buffProvider:
                     var example = Instantiate(buffProvider);
                     if (!dollView.TryPlace(example, example.transform))
                     {
                         Destroy(example.gameObject);
                         return;
                     }
-                    doll.Add(new CraftBuff(buffCraftSo));
+                    doll.Add(new CraftBuff(buffProvider.CraftItemSO));
                     example.Place();
                     example.OnInteract += () => Remove(example);
                     break;
@@ -31,18 +30,18 @@ namespace VoodooChild._Source.Craft
         private void Remove(BuffProvider buffProvider)
         {
             Debug.Log(buffProvider.name);
-            doll.Remove(buffProvider.BuffCraftSo as BuffCraftSo);
+            doll.Remove(buffProvider.CraftItemSO);
             dollView.Remove(buffProvider);
         }
 
         private void OnEnable()
         {
-            BuffProvider.OnClickEvent += Select;
+            CraftItemProviderBase.OnClickEvent += Select;
         }
 
         private void OnDisable()
         {
-            BuffProvider.OnClickEvent -= Select;
+            CraftItemProviderBase.OnClickEvent -= Select;
         }
     }
 }

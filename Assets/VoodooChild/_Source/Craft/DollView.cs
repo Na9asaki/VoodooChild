@@ -64,7 +64,7 @@ namespace VoodooChild._Source.Craft
 
         public bool TryPlace(BuffProvider provider, Transform obj)
         {
-            var freePlace = GetFreeTransform(((BuffCraftSo)provider.BuffCraftSo).Placement, provider);
+            var freePlace = GetFreeTransform((provider.CraftItemSO).Placement, provider);
             if (freePlace == null) return false;
             StartCoroutine(PlaceRoutine(obj, freePlace));
             _views.Add(obj.gameObject);
@@ -73,11 +73,11 @@ namespace VoodooChild._Source.Craft
 
         public void Remove(BuffProvider provider)
         {
-            foreach (var buffProvider in _buffProviders[((BuffCraftSo)provider.BuffCraftSo).Placement])
+            foreach (var buffProvider in _buffProviders[(provider.CraftItemSO).Placement])
             {
                 if (buffProvider.Value == provider)
                 {
-                    _buffProviders[((BuffCraftSo)provider.BuffCraftSo).Placement].Remove(buffProvider.Key);
+                    _buffProviders[(provider.CraftItemSO).Placement].Remove(buffProvider.Key);
                     Destroy(provider.gameObject);
                     return;
                 }

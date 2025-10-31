@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
@@ -17,14 +18,18 @@ namespace VoodooChild._Source.Craft
             _maxHeatValue = max;
             _currentHeatValue = min;
 
-            _dollCraft.OnBuffAdded += AddHeat;
-            _dollCraft.OnBuffRemoved += RemoveHeat;
+            _dollCraft.OnBuffAdded += ChangeBuffHeat;
+            _dollCraft.OnBuffRemoved += ChangeBuffHeat;
+            _dollCraft.OnMaterialAdded += ChangeMaterialHeat;
+            _dollCraft.OnMaterialRemoved +=  ChangeMaterialHeat;
         }
 
         public void Dispose()
         {
-            _dollCraft.OnBuffAdded -= AddHeat;
-            _dollCraft.OnBuffRemoved -= RemoveHeat;
+            _dollCraft.OnBuffAdded -= ChangeBuffHeat;
+            _dollCraft.OnBuffRemoved -= ChangeBuffHeat;
+            _dollCraft.OnMaterialAdded -= ChangeMaterialHeat;
+            _dollCraft.OnMaterialRemoved -=  ChangeMaterialHeat;
         }
 
         public void Implement()
@@ -32,13 +37,18 @@ namespace VoodooChild._Source.Craft
             // randomize final result (dollModel.Coefficients)
         }
 
-        private void AddHeat(AbstractCraftItem craftItem)
+        private void AddHeat(float value)
         {
-            _currentHeatValue = Mathf.Clamp(_currentHeatValue + craftItem.HeatPoints, _minHeatValue, _maxHeatValue);
+            _currentHeatValue = Mathf.Clamp(_currentHeatValue + value, _minHeatValue, _maxHeatValue);
         }
-        private void RemoveHeat(AbstractCraftItem craftItem)
+
+        private void ChangeBuffHeat(AbstractCraftItem<BuffAffectScriptableObject> craftItem)
         {
-            _currentHeatValue = Mathf.Clamp(_currentHeatValue - craftItem.HeatPoints, _minHeatValue, _maxHeatValue);
+            AddHeat(craftItem.HeatPoints);
+        }
+        private void ChangeMaterialHeat(AbstractCraftItem<MaterialAffectScriptableObject> craftItem)
+        {
+            AddHeat(craftItem.HeatPoints);
         }
     }
 }

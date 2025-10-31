@@ -102,7 +102,7 @@ namespace VoodooChild._Source.Tutorials
             Next(2);
         }
 
-        public void ActivateBuff(BuffProvider buffProvider = null)
+        public void ActivateBuff(CraftItemProviderBase buffProvider = null)
         {
             _currentBuff++;
             if (_currentBuff >= buffs.Length)

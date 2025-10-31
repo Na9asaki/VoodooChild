@@ -18,7 +18,7 @@ namespace VoodooChild._Source.Craft
             BuffProvider.OnClickEvent += Play;
         }
 
-        private void Play(BuffProvider obj)
+        private void Play(CraftItemProviderBase obj)
         {
             OnPickedEvent?.Invoke();
         }
