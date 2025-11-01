@@ -17,19 +17,10 @@ namespace VoodooChild._Source.Craft
             _minHeatValue = min;
             _maxHeatValue = max;
             _currentHeatValue = min;
-
-            _dollCraft.OnBuffAdded += ChangeBuffHeat;
-            _dollCraft.OnBuffRemoved += ChangeBuffHeat;
-            _dollCraft.OnMaterialAdded += ChangeMaterialHeat;
-            _dollCraft.OnMaterialRemoved +=  ChangeMaterialHeat;
         }
 
         public void Dispose()
         {
-            _dollCraft.OnBuffAdded -= ChangeBuffHeat;
-            _dollCraft.OnBuffRemoved -= ChangeBuffHeat;
-            _dollCraft.OnMaterialAdded -= ChangeMaterialHeat;
-            _dollCraft.OnMaterialRemoved -=  ChangeMaterialHeat;
         }
 
         public void Implement()

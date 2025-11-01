@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 031279de24a645b78c41aef1ea49aca6, type: 3}
   m_Name: Material
   m_EditorClassIdentifier: 
-  <Affects>k__BackingField:
-  - {fileID: 11400000, guid: 4f2fb626be63fb844a6422738b4b0435, type: 2}
+  Affects:
+  - {fileID: 11400000, guid: b0ed97ad35921b04591480e36c10bb80, type: 2}
+  <HeatPoints>k__BackingField: 5

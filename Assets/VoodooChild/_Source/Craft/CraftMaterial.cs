@@ -1,14 +1,31 @@
-﻿using VoodooChild._Source.Craft.CraftItems;
+﻿using VoodooChild._Source.Craft.AbstractClasses;
+using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
-    public class CraftMaterial
+    public class CraftMaterial : CraftDollPart
     {
-        public MaterialCraftSo  Source { get; private set; }
-
-        public CraftMaterial(MaterialCraftSo source)
+        public void Implement(DollContext ctx)
         {
-            Source = source;
+            var sourceMat = Source as MaterialCraftSo;
+            if (sourceMat == null) return;
+            foreach (var affect in sourceMat.Affects)
+            {
+                affect.Implement(ctx);
+            }
+        }
+
+        public void Remove(DollContext ctx)
+        {
+            var sourceMat = Source as MaterialCraftSo;
+            if (sourceMat == null) return;
+            foreach (var affect in sourceMat.Affects)
+            {
+                affect.Cancel(ctx);
+            }
+        }
+        public CraftMaterial(IAffectsContainer craftSo) : base(craftSo)
+        {
         }
     }
 }

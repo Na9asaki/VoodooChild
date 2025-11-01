@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b40e8e57cd4b44a99ade232679d108d5, type: 3}
   m_Name: Luck
   m_EditorClassIdentifier: 
-  <Affects>k__BackingField:
-  - {fileID: 11400000, guid: 4f2fb626be63fb844a6422738b4b0435, type: 2}
+  Affects:
+  - {fileID: 11400000, guid: 8034930cd4904d6419098b7ff15d77f0, type: 2}
+  <HeatPoints>k__BackingField: 0
   <Placement>k__BackingField: 2

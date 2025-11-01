@@ -8,10 +8,15 @@ namespace VoodooChild._Source.Craft.CraftAffects.MaterialEffects
     {
         public override void Affect(DollContext ctx)
         {
-            for (int i = 0; i < ctx.Coefficients.Length; i++)
+            for (int i = 0; i < ctx.VectorResult.CurrentVector.Length; i++)
             {
-                ctx.Coefficients[i] *= -1;
+                ctx.VectorResult.Set(i, ctx.VectorResult.Get(i) * -1);
             }
+        }
+
+        public override void Cancel(DollContext ctx)
+        {
+            
         }
 
         public override void Implement(DollContext ctx)

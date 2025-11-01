@@ -1,12 +1,12 @@
-﻿namespace VoodooChild._Source.Craft
+﻿using VoodooChild._Source.Craft.AbstractClasses;
+using VoodooChild._Source.Craft.CraftItems;
+
+namespace VoodooChild._Source.Craft
 {
-    public class CraftBuff
+    public class CraftBuff : CraftDollPart
     {
-        public BuffCraftSo Source { get; private set; }
-        
-        public CraftBuff(BuffCraftSo craftSo)
+        public CraftBuff(IAffectsContainer craftSo) : base(craftSo)
         {
-            Source = craftSo;
         }
     }
 }

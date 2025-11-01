@@ -10,12 +10,13 @@ namespace VoodooChild._Source.Craft.CraftAffects
         [SerializeField] private BuffCategory category;
         public override void Affect(DollContext ctx)
         {
-            ctx.Coefficients[(int)category] += baseModifier;
+            Debug.Log($"Modifier: {baseModifier}");
+            ctx.VectorResult.Set(category, ctx.VectorResult.Get(category) + baseModifier);
         }
 
         public override void Cancel(DollContext ctx)
         {
-            ctx.Coefficients[(int)category] -= baseModifier;
+            ctx.VectorResult.Set(category, ctx.VectorResult.Get(category) -  baseModifier);
         }
     }
 }

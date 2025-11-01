@@ -13,10 +13,11 @@ namespace VoodooChild._Source.Craft
         {
             get
             {
-                _model.ImplementMaterial();
                 return _model.Coefficients;
             }
         }
+        public DollCraftModel Model => _model;
+        
         public event Action OnMateralAdded;
         public event Action OnBuffAdded;
         public event Action OnBuffRemoved;
@@ -30,8 +31,8 @@ namespace VoodooChild._Source.Craft
         
         public void Add(CraftMaterial material)
         {
-            OnMateralAdded?.Invoke();
             _model.Add(material);
+            OnMateralAdded?.Invoke();
         }
 
         public void Add(CraftBuff craftBuff)
