@@ -186,7 +186,7 @@ Material:
     - _Main_Light_Self_Shadow_Sample_Offset: 0.2
     - _Main_Light_Self_Shadow_Steps: 1
     - _Main_Light_Self_Shadow_Strength: 1
-    - _Main_Light_Shadow_Strength: 1
+    - _Main_Light_Shadow_Strength: 0.93
     - _Metallic: 0
     - _Noise_Blend: 0.5
     - _OcclusionStrength: 1
@@ -205,12 +205,12 @@ Material:
     - _Raymarch_Height_Falloff: 0.456
     - _Raymarch_Height_Offset: 0
     - _Raymarch_Max_Depth: 0
-    - _Raymarch_Noise: 0
+    - _Raymarch_Noise: 0.09
     - _Raymarch_Self_Shadow_Steps: 4
-    - _Raymarch_Steps: 80
+    - _Raymarch_Steps: 40
     - _ReceiveShadows: 1
-    - _Remap_Max: 0.7
-    - _Remap_Min: 0.13
+    - _Remap_Max: 0.66
+    - _Remap_Min: 0.17
     - _SIMPLEX_NOISE_ENABLED: 1
     - _SOFT_SHADOWS: 1
     - _Scale: 1.8

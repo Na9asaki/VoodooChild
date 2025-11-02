@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using VoodooChild._Source.Craft.StaticClasses;
 
 namespace VoodooChild._Source.Craft
 {
@@ -18,26 +19,14 @@ namespace VoodooChild._Source.Craft
         public float Get(BuffCategory category) => CurrentVector[(int)category];
         public void Set(int coeffitientIndex, float value)
         {
-            
-            CurrentVector[coeffitientIndex] = value;
-            //if (value != 0)
-                //Print();
+            CurrentVector[coeffitientIndex] = (value - CraftPointsConstraints.CategoryMinValues) 
+                / (CraftPointsConstraints.CategoryMaxValues - CraftPointsConstraints.CategoryMinValues);
             OnValueChanged?.Invoke((BuffCategory) coeffitientIndex, CurrentVector[coeffitientIndex]);
         }
 
         public void Set(BuffCategory category, float value)
         {
             Set((int)category, value);
-        }
-
-        private void Print()
-        {
-            string view = "";
-            foreach (var value in CurrentVector)
-            {
-                view += $"{value} ";
-            }
-            Debug.Log(view);
         }
     }
 }

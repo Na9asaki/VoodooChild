@@ -42,6 +42,7 @@ namespace VoodooChild._Source.Craft
             Vector3 startPos = target.position - target.forward * placeDelta;
             while (t <= timeToSet)
             {
+                if (obj == null) yield break;
                 obj.position = Vector3.Lerp(startPos, target.position, t / timeToSet);
                 t += Time.deltaTime;
                 yield return null;
@@ -77,7 +78,7 @@ namespace VoodooChild._Source.Craft
             {
                 if (buffProvider.Value == provider)
                 {
-                    _buffProviders[(provider.CraftItemSO).Placement].Remove(buffProvider.Key);
+                    _buffProviders[(provider.CraftItemSO).Placement][buffProvider.Key] = null;
                     Destroy(provider.gameObject);
                     return;
                 }

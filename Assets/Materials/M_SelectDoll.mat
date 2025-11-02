@@ -53,7 +53,7 @@ Material:
     - _DissolvePower: -1
     - _Fresnel_Multiplier: 0
     - _Fresnel_Power: 2
-    - _IsDissolving: 0
+    - _IsDissolving: 1
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Scale: 10
