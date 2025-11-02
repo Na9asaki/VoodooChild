@@ -1473,7 +1473,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   <CanControlBlockRequired>k__BackingField: 1
-  objectProvider: {fileID: 0}
+  objectProvider: {fileID: 377756394}
   onHoverEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -2154,20 +2154,15 @@ MonoBehaviour:
   _stateItemProviders:
   - ItemProviders:
     - {fileID: 1735903558}
-    Trigger: {fileID: 1113363638}
+    Trigger:
+    - {fileID: 1113363638}
   - ItemProviders:
-    - {fileID: 143288559}
-    - {fileID: 187396705}
-    - {fileID: 1374322268}
-    - {fileID: 790851541}
-    - {fileID: 1844304384}
-    - {fileID: 1269970215}
-    - {fileID: 271434592}
-    - {fileID: 1316069305}
-    - {fileID: 167290519}
-    Trigger: {fileID: 377756394}
+    - {fileID: 377756394}
+    Trigger:
+    - {fileID: 1735903558}
   - ItemProviders: []
-    Trigger: {fileID: 167290519}
+    Trigger:
+    - {fileID: 167290519}
   ritualStand: {fileID: 1838419472}
   doll: {fileID: 1279945873}
 --- !u!4 &212601218 stripped
@@ -4163,7 +4158,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   <CanControlBlockRequired>k__BackingField: 1
-  objectProvider: {fileID: 1113363638}
+  objectProvider: {fileID: 0}
   onHoverEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -4190,7 +4185,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -22076,9 +22071,9 @@ MonoBehaviour:
   - 0.5
   - 0.5
   - 0.5
-  radius: 89.3
-  drawOutline: 0
-  outlineWidth: 3
+  radius: 90
+  drawOutline: 1
+  outlineWidth: 4
 --- !u!222 &1960751307
 CanvasRenderer:
   m_ObjectHideFlags: 0

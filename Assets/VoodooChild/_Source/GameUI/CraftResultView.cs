@@ -41,6 +41,7 @@ namespace VoodooChild._Source.GameUI
 
         private void OnChangeView(BuffCategory category, float value)
         {
+            Debug.Log(value);
             if (_categoriesCoroutines[category] != null)
             {
                 StopCoroutine(_categoriesCoroutines[category]);

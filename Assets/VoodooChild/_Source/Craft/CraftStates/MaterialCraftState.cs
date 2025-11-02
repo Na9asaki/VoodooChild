@@ -12,7 +12,7 @@ namespace VoodooChild._Source.Craft.CraftStates
         private Vector3 _dollPosition;
         private Quaternion _dollRotation;
         
-        public MaterialCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider trigger, Transform doll)
+        public MaterialCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider[] trigger, Transform doll)
             : base(machine, providers,  trigger)
         {
             _dollPlaced = doll.parent;

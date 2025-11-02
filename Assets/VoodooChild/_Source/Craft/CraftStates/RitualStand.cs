@@ -22,6 +22,7 @@ namespace VoodooChild._Source.Craft.CraftStates
         {
             InteractTriggered();
             _cameraHand.PickDown(mountingPoint);
+            Deactivate();
             // start FX
             OnRitualCompleted?.Invoke();
         }

@@ -13,7 +13,7 @@ namespace VoodooChild._Source.Craft.CraftStates
         private ObjectProvider _workshop;
         private CameraHand _cameraHand;
 
-        public RitualCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider trigger,
+        public RitualCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider[] trigger,
             ObjectProvider ritualStand, ObjectProvider doll) : base(machine, providers, trigger)
         {
             _ritualStand = ritualStand;
@@ -34,7 +34,6 @@ namespace VoodooChild._Source.Craft.CraftStates
         public override void Exit()
         {
             _workshop.Deactivate();
-            _ritualStand.Deactivate();
             base.Exit();
         }
     }

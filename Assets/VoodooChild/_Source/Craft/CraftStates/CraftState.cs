@@ -9,18 +9,21 @@ namespace VoodooChild._Source.Craft.CraftStates
         private List<ItemProvider> providers;
         
         protected CraftStateMachine _machine;
-        protected AbstractObjectProvider _trigger;
+        protected AbstractObjectProvider[] _trigger;
         
         public event Action OnEntered;
         public event Action OnExited;
         public event Action<CraftState> OnCompleted;
 
-        public CraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider tigger)
+        public CraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider[] tigger)
         {
             this.providers = providers;
             _machine = machine;
             _trigger = tigger;
-            _trigger.OnInteract += Enter;
+            foreach (var tr in _trigger)
+            {
+                tr.OnInteract += Enter;
+            }
         }
 
         public void Complete()

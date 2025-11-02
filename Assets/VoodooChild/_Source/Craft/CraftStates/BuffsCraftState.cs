@@ -5,7 +5,7 @@ namespace VoodooChild._Source.Craft.CraftStates
 {
     public class BuffsCraftState : CraftState
     {
-        public BuffsCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider trigger)
+        public BuffsCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider[] trigger)
             : base(machine, providers, trigger)
         {
         }

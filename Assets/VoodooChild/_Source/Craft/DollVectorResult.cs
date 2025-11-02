@@ -19,6 +19,7 @@ namespace VoodooChild._Source.Craft
         public float Get(BuffCategory category) => CurrentVector[(int)category];
         public void Set(int coeffitientIndex, float value)
         {
+            Debug.Log(value);
             CurrentVector[coeffitientIndex] = (value - CraftPointsConstraints.CategoryMinValues) 
                 / (CraftPointsConstraints.CategoryMaxValues - CraftPointsConstraints.CategoryMinValues);
             OnValueChanged?.Invoke((BuffCategory) coeffitientIndex, CurrentVector[coeffitientIndex]);
