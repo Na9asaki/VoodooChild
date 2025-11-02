@@ -12269,6 +12269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   doll: {fileID: 1279945873}
   pentagon: {fileID: 1960751306}
+  timeToChange: 1
 --- !u!114 &1002189731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22070,11 +22071,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   values:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
   radius: 89.3
   drawOutline: 0
   outlineWidth: 3
