@@ -28,12 +28,17 @@ public class PentagonUI : MaskableGraphic
 
         // Соберём вершины внутреннего полигона
         Vector2[] verts = new Vector2[5];
+        Vector2 uvCenter = new Vector2(0.5f, 0.5f);
+        Vector2[] uvs = new Vector2[5];
         for (int i = 0; i < 5; i++)
         {
             // смещение так, чтобы вершина вверх (по -90°)
             float angle = (i * Mathf.PI * 2f / 5f) - Mathf.PI / 2f;
             float vRadius = Mathf.Max(0f, radius) * Mathf.Clamp01(values[i]);
+            Vector2 local = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
             verts[i] = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * vRadius;
+            Vector2 uv = (local * 0.5f) + uvCenter;
+            uvs[i] = uv;
         }
 
         // Добавляем треугольники центр->i->i+1
@@ -42,16 +47,16 @@ public class PentagonUI : MaskableGraphic
         int baseIndex = 0;
         for (int i = 0; i < 5; i++)
         {
-            // центр
             uiVertex.position = center;
+            uiVertex.uv0 = new Vector2(0.5f, 0.5f);
             vh.AddVert(uiVertex);
 
-            // вершина i
             uiVertex.position = verts[i];
+            uiVertex.uv0 = uvs[i];
             vh.AddVert(uiVertex);
 
-            // вершина i+1
             uiVertex.position = verts[(i + 1) % 5];
+            uiVertex.uv0 = uvs[(i + 1) % 5];
             vh.AddVert(uiVertex);
 
             vh.AddTriangle(baseIndex, baseIndex + 1, baseIndex + 2);

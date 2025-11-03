@@ -6,6 +6,16 @@ namespace VoodooChild._Source.Craft
     {
         public bool IsPlaced { get; private set; }
 
+        private Doll _doll;
+        private DollView _dollView;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            _dollView = FindAnyObjectByType<DollView>();
+            _doll = FindAnyObjectByType<Doll>();
+        }
+
         public void Place()
         {
             IsPlaced = true;
@@ -15,8 +25,24 @@ namespace VoodooChild._Source.Craft
         {
             if (!IsPlaced)
             {
-                ClickTriggered();
+                if (_dollView.CanPlace(this))
+                {
+                    var copy = Instantiate(this);
+                    copy.Place();
+                    _dollView.Place(copy.CraftItemSO.Placement, copy);
+                    ClickTriggered();
+                }
             }
+            else
+            {
+                _doll.Remove(CraftItemSO);
+                _dollView.Remove(this);
+            }
+        }
+
+        public override ICraftDollPart CreateCraftPart()
+        {
+            return new CraftBuff(CraftItemSO);
         }
     }
 }

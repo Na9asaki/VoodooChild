@@ -9,5 +9,10 @@ namespace VoodooChild._Source.Craft
         {
             ClickTriggered();
         }
+
+        public override ICraftDollPart CreateCraftPart()
+        {
+            return new CraftMaterial(CraftItemSO);
+        }
     }
 }

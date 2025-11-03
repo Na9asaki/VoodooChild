@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
-    public class DollCraftModel
+    public class DollCraftModel : IDollCraftModelVisitor
     {
         private readonly float[] _coefficients = new float[Enum.GetValues(typeof(BuffCategory)).Length];
         
@@ -37,37 +38,15 @@ namespace VoodooChild._Source.Craft
             _ctx.Buffs = _buffs;
             _ctx.Doll = this;
         }
-        
-        public void Add(CraftMaterial material)
+        public void Add(ICraftDollPart dollPart)
         {
-            if (Material != null)
-            {
-                Material.Remove(_ctx);
-                OnMaterialRemoved?.Invoke(Material.Source);
-            }
-            Material = material;
-            Material.Implement(_ctx);
-            OnMaterialAdded?.Invoke(material.Source);
-        }
-
-        public void Add(CraftBuff craftBuff)
-        {
-            if (Material == null) return;
-            _buffs.Add(craftBuff);
-            _ctx.Reset();
-            _ctx.View();
-            foreach (var buff in _buffs)
-            {
-                buff.Activate(_ctx);
-                _ctx.View();
-            }
-            OnBuffAdded?.Invoke(craftBuff.Source);
+            dollPart.Accept(this);
         }
 
         public void Remove(BuffCraftSo craftSo)
         {
             if (Material == null) return;
-            var element = _buffs.FirstOrDefault(x => (BuffCraftSo)x.Source == craftSo);
+            var element = _buffs.FirstOrDefault(x => (BuffCraftSo)x.SourceSo == craftSo);
             _buffs.Remove(element);
             _ctx.Reset();
             foreach (var buff in _buffs)
@@ -90,5 +69,30 @@ namespace VoodooChild._Source.Craft
             _ctx.Reset();
         }
 
+        public void Visit(CraftMaterial material)
+        {
+            if (Material != null)
+            {
+                Material.Remove(_ctx);
+                OnMaterialRemoved?.Invoke(Material.SourceSo);
+            }
+            Material = material;
+            Material.Implement(_ctx);
+            OnMaterialAdded?.Invoke(material.SourceSo);
+        }
+
+        public void Visit(CraftBuff buff)
+        {
+            if (Material == null) return;
+            _buffs.Add(buff);
+            _ctx.Reset();
+            _ctx.View();
+            foreach (var bu in _buffs)
+            {
+                bu.Activate(_ctx);
+                _ctx.View();
+            }
+            OnBuffAdded?.Invoke(buff.SourceSo);
+        }
     }
 }

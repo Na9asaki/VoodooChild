@@ -56,19 +56,24 @@ namespace VoodooChild._Source.Craft
             {
                 if (mountings.Value == null)
                 {
-                    _buffProviders[placement][mountings.Key] = provider;
                     return mountings.Key;
                 }
             }
             return null;
         }
 
-        public bool TryPlace(BuffProvider provider, Transform obj)
+        public void Place(BuffPlacement placement, BuffProvider provider)
+        {
+            var key = GetFreeTransform(placement, provider);
+            _buffProviders[placement][key] = provider;
+            StartCoroutine(PlaceRoutine(provider.transform, key));
+            _views.Add(provider.gameObject);
+        }
+
+        public bool CanPlace(BuffProvider provider)
         {
             var freePlace = GetFreeTransform((provider.CraftItemSO).Placement, provider);
             if (freePlace == null) return false;
-            StartCoroutine(PlaceRoutine(obj, freePlace));
-            _views.Add(obj.gameObject);
             return true;
         }
 

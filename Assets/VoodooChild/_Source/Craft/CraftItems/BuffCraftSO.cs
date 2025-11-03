@@ -8,5 +8,6 @@ namespace VoodooChild._Source.Craft
     public class BuffCraftSo : AbstractCraftItem<BuffAffectScriptableObject>
     {
         [field: SerializeField] public BuffPlacement Placement { get; private set; }
+        [field: SerializeField, Min(0)] public int Priority { get; private set; }
     }
 }

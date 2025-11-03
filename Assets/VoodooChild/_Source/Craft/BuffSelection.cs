@@ -8,30 +8,7 @@ namespace VoodooChild._Source.Craft
         [SerializeField] private Doll doll;
         private void Select(CraftItemProviderBase craftItemProvider)
         {
-            switch (craftItemProvider)
-            {
-                case MaterialProvider materialCraftSo:
-                    doll.Add(new CraftMaterial(materialCraftSo.CraftItemSO));
-                    break;
-                case BuffProvider buffProvider:
-                    var example = Instantiate(buffProvider);
-                    if (!dollView.TryPlace(example, example.transform))
-                    {
-                        Destroy(example.gameObject);
-                        return;
-                    }
-                    doll.Add(new CraftBuff(buffProvider.CraftItemSO));
-                    example.Place();
-                    example.OnInteract += () => Remove(example);
-                    break;
-            }
-        }
-
-        private void Remove(BuffProvider buffProvider)
-        {
-            Debug.Log(buffProvider.name);
-            doll.Remove(buffProvider.CraftItemSO);
-            dollView.Remove(buffProvider);
+            doll.Add(craftItemProvider.CreateCraftPart());
         }
 
         private void OnEnable()

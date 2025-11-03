@@ -1,12 +1,15 @@
 ﻿using VoodooChild._Source.Craft.AbstractClasses;
-using VoodooChild._Source.Craft.CraftItems;
 
 namespace VoodooChild._Source.Craft
 {
-    public class CraftBuff : CraftDollPart
+    public class CraftBuff : CraftDollPart<BuffCraftSo>
     {
-        public CraftBuff(IAffectsContainer craftSo) : base(craftSo)
+        public int Priority { get; private set; }
+        public CraftBuff(BuffCraftSo craftSo) : base(craftSo)
         {
+            Priority = craftSo.Priority;
         }
+
+        public override void Accept(IDollCraftModelVisitor visitor) => visitor.Visit(this);
     }
 }

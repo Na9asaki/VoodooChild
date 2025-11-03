@@ -1,5 +1,6 @@
 ﻿using System;
 using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Orders;
 
 namespace VoodooChild._Source.Craft
@@ -29,9 +30,9 @@ namespace VoodooChild._Source.Craft
             _overheatSystem = new DollOverheatSystem(_model, 0, 100);
         }
         
-        public void Add(CraftMaterial material)
+        public void Add(ICraftDollPart dollPart)
         {
-            _model.Add(material);
+            _model.Add(dollPart);
             OnMateralAdded?.Invoke();
         }
 

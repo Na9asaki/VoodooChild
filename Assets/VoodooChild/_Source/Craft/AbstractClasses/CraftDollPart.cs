@@ -2,16 +2,19 @@
 
 namespace VoodooChild._Source.Craft.AbstractClasses
 {
-    public abstract class CraftDollPart
+    public abstract class CraftDollPart<T> : ICraftDollPart where T : IAffectsContainer
     {
-        public IAffectsContainer Source { get; private set; }
+        public T SourceSo { get; private set; }
+
+        public IAffectsContainer Source => SourceSo;
+
         public bool IsActive { get; private set; }
 
         public void Activate(DollContext ctx)
         {
-            //if (IsActive) return;
+            if (IsActive) return;
             IsActive = true;
-            foreach (var affect in Source.GetAffects())
+            foreach (var affect in SourceSo.GetAffects())
             {
                 affect.Affect(ctx);
             }
@@ -21,15 +24,17 @@ namespace VoodooChild._Source.Craft.AbstractClasses
         {
             if (!IsActive) return;
             IsActive = false;
-            foreach (var affect in Source.GetAffects())
+            foreach (var affect in SourceSo.GetAffects())
             {
                 affect.Cancel(ctx);
             }
         }
-        
-        public CraftDollPart(IAffectsContainer craftSo)
+
+        public abstract void Accept(IDollCraftModelVisitor visitor);
+
+        protected CraftDollPart(T craftSo)
         {
-            Source = craftSo;
+            SourceSo = craftSo;
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.Craft.AbstractClasses;
 
 namespace VoodooChild._Source.Craft
 {
@@ -11,5 +12,7 @@ namespace VoodooChild._Source.Craft
         {
             OnClickEvent?.Invoke(this);
         }
+
+        public abstract ICraftDollPart CreateCraftPart();
     }
 }
