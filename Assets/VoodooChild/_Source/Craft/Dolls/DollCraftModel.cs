@@ -78,7 +78,7 @@ namespace VoodooChild._Source.Craft.Dolls
         public void Visit(CraftBuff buff)
         {
             if (Material == null) return;
-
+            if (_buffs.FirstOrDefault(x => x.SourceSo == buff.SourceSo) != null) return;
             var first = _buffs.First;
             while (first != null && first.Value.Priority > buff.Priority)
             {

@@ -52,6 +52,10 @@ namespace VoodooChild._Source.Craft.Dolls
 
         private Transform GetFreeTransform(BuffPlacement placement, BuffProvider provider)
         {
+            foreach (var value in _buffProviders[placement].Values)
+            {
+                if (value != null && value.CraftItemSO == provider.CraftItemSO) return null;
+            }
             foreach (var mountings in _buffProviders[placement])
             {
                 if (mountings.Value == null)
