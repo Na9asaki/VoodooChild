@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
 {
@@ -13,12 +14,6 @@ namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
         {
             ctx.VectorResult.Set(category, ctx.VectorResult.Get(category) + points);
             ctx.HeatPoints +=  heatPoints;
-        }
-
-        public override void Cancel(DollContext ctx)
-        {
-            ctx.VectorResult.Set(category, ctx.VectorResult.Get(category) - points);
-            ctx.HeatPoints -= heatPoints;
         }
     }
 }

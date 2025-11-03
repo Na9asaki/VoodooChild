@@ -3,7 +3,7 @@ using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Orders;
 
-namespace VoodooChild._Source.Craft
+namespace VoodooChild._Source.Craft.Dolls
 {
     public class Doll : ObjectProvider
     {

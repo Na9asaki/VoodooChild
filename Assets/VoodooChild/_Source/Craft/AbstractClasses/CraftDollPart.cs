@@ -1,4 +1,6 @@
-﻿using VoodooChild._Source.Craft.CraftItems;
+﻿using UnityEngine;
+using VoodooChild._Source.Craft.CraftItems;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft.AbstractClasses
 {
@@ -8,25 +10,12 @@ namespace VoodooChild._Source.Craft.AbstractClasses
 
         public IAffectsContainer Source => SourceSo;
 
-        public bool IsActive { get; private set; }
-
         public void Activate(DollContext ctx)
         {
-            if (IsActive) return;
-            IsActive = true;
+            Debug.Log("Activating");
             foreach (var affect in SourceSo.GetAffects())
             {
                 affect.Affect(ctx);
-            }
-        }
-
-        public void Deactivate(DollContext ctx)
-        {
-            if (!IsActive) return;
-            IsActive = false;
-            foreach (var affect in SourceSo.GetAffects())
-            {
-                affect.Cancel(ctx);
             }
         }
 

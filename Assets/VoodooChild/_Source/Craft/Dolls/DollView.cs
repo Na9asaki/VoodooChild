@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.Orders;
 
-namespace VoodooChild._Source.Craft
+namespace VoodooChild._Source.Craft.Dolls
 {
     public class DollView : MonoBehaviour
     {

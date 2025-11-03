@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
 {
@@ -17,10 +18,6 @@ namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
                     ctx.Doll.Remove(craftSo);
                 }
             }
-        }
-
-        public override void Cancel(DollContext ctx)
-        {
         }
     }
 }

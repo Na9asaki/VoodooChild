@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using VoodooChild._Source.Craft;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Orders
 {

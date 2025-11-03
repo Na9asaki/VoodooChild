@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using VoodooChild._Source.Craft;
 using VoodooChild._Source.Craft.CraftStates;
+using VoodooChild._Source.Craft.Dolls;
 using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.Orders

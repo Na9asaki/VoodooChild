@@ -1,4 +1,6 @@
-﻿namespace VoodooChild._Source.Craft.AbstractClasses
+﻿using VoodooChild._Source.Craft.Dolls;
+
+namespace VoodooChild._Source.Craft.AbstractClasses
 {
     public abstract class MaterialAffectScriptableObject : AffectScriptableObject, IMaterialCraftAffect
     {

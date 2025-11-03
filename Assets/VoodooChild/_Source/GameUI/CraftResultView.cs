@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.Craft;
+using VoodooChild._Source.Craft.Dolls;
 using VoodooChild._Source.Craft.StaticClasses;
 
 namespace VoodooChild._Source.GameUI
@@ -41,7 +42,6 @@ namespace VoodooChild._Source.GameUI
 
         private void OnChangeView(BuffCategory category, float value)
         {
-            Debug.Log(value);
             if (_categoriesCoroutines[category] != null)
             {
                 StopCoroutine(_categoriesCoroutines[category]);

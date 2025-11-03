@@ -1,5 +1,6 @@
 ﻿using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Craft.CraftItems;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft
 {
@@ -19,10 +20,6 @@ namespace VoodooChild._Source.Craft
         {
             var sourceMat = SourceSo;
             if (sourceMat == null) return;
-            foreach (var affect in sourceMat.Affects)
-            {
-                affect.Cancel(ctx);
-            }
         }
         public CraftMaterial(MaterialCraftSo craftSo) : base(craftSo)
         {

@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft
 {

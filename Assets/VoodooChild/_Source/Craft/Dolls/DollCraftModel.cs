@@ -1,35 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Craft.CraftItems;
 
-namespace VoodooChild._Source.Craft
+namespace VoodooChild._Source.Craft.Dolls
 {
     public class DollCraftModel : IDollCraftModelVisitor
     {
-        private readonly float[] _coefficients = new float[Enum.GetValues(typeof(BuffCategory)).Length];
-        
-        private List<CraftBuff> _buffs = new List<CraftBuff>();
+        private LinkedList<CraftBuff> _buffs = new LinkedList<CraftBuff>();
         public CraftMaterial Material { get; private set; }
         public DollContext _ctx { get; private set; }
         
-        public IReadOnlyList<CraftBuff> Buffs => _buffs;
+        public IReadOnlyCollection<CraftBuff> Buffs => _buffs;
 
         public event Action<IAffectsContainer> OnBuffAdded;
         public event Action<IAffectsContainer> OnBuffRemoved;
         public event Action<IAffectsContainer> OnMaterialAdded;
         public event Action<IAffectsContainer> OnMaterialRemoved;
         
-        public float[] Coefficients
-        {
-            get
-            {
-                var duplicate = new float[_coefficients.Length];
-                _coefficients.CopyTo(duplicate, 0);
-                return duplicate;
-            }
-        }
+        public float[] Coefficients => _ctx.VectorResult.ToArray();
 
         public DollCraftModel()
         {
@@ -46,13 +37,17 @@ namespace VoodooChild._Source.Craft
         public void Remove(BuffCraftSo craftSo)
         {
             if (Material == null) return;
-            var element = _buffs.FirstOrDefault(x => (BuffCraftSo)x.SourceSo == craftSo);
+            Debug.Log("Removing");
+            var element = _buffs.FirstOrDefault(x => x.SourceSo == craftSo);
             _buffs.Remove(element);
             _ctx.Reset();
             foreach (var buff in _buffs)
             {
                 buff.Activate(_ctx);
             }
+#if UNITY_EDITOR
+            _ctx.View();
+#endif
             OnBuffRemoved?.Invoke(craftSo);
         }
 
@@ -64,9 +59,8 @@ namespace VoodooChild._Source.Craft
         public void Dispose()
         {
             _buffs.Clear();
+            _ctx.Dispose();
             Material = null;
-            _ctx.Buffs = null;
-            _ctx.Reset();
         }
 
         public void Visit(CraftMaterial material)
@@ -84,14 +78,30 @@ namespace VoodooChild._Source.Craft
         public void Visit(CraftBuff buff)
         {
             if (Material == null) return;
-            _buffs.Add(buff);
+
+            var first = _buffs.First;
+            while (first != null && first.Value.Priority > buff.Priority)
+            {
+                first = first.Next;
+            }
+            if (first != null)
+            {
+                _buffs.AddBefore(first, buff);
+            }
+            else
+            {
+                _buffs.AddLast(buff);
+            }
             _ctx.Reset();
-            _ctx.View();
+            Debug.Log("Count " + _buffs.Count);
             foreach (var bu in _buffs)
             {
+                Debug.Log(bu.SourceSo);
                 bu.Activate(_ctx);
-                _ctx.View();
             }
+#if UNITY_EDITOR
+            _ctx.View();
+#endif
             OnBuffAdded?.Invoke(buff.SourceSo);
         }
     }

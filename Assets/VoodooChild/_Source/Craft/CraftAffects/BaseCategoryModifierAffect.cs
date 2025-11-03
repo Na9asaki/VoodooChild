@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft.CraftAffects
 {
@@ -12,11 +13,6 @@ namespace VoodooChild._Source.Craft.CraftAffects
         {
             Debug.Log($"Modifier: {baseModifier}");
             ctx.VectorResult.Set(category, ctx.VectorResult.Get(category) + baseModifier);
-        }
-
-        public override void Cancel(DollContext ctx)
-        {
-            ctx.VectorResult.Set(category, ctx.VectorResult.Get(category) -  baseModifier);
         }
     }
 }

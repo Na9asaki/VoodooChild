@@ -2,6 +2,5 @@
 {
     public interface IBuffCraftAffect
     {
-        public void Cancel(DollContext ctx);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft.CraftAffects.MaterialEffects
 {
@@ -12,11 +13,6 @@ namespace VoodooChild._Source.Craft.CraftAffects.MaterialEffects
             {
                 ctx.VectorResult.Set(i, ctx.VectorResult.Get(i) * -1);
             }
-        }
-
-        public override void Cancel(DollContext ctx)
-        {
-            
         }
 
         public override void Implement(DollContext ctx)

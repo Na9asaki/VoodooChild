@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
+using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft.CraftAffects.MaterialEffects
 {
@@ -16,11 +17,6 @@ namespace VoodooChild._Source.Craft.CraftAffects.MaterialEffects
             }
 
             ctx.HeatPoints -= coldPoints;
-        }
-
-        public override void Cancel(DollContext ctx)
-        {
-            
         }
 
         public override void Implement(DollContext ctx)
