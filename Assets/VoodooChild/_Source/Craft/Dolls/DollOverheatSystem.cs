@@ -18,17 +18,13 @@ namespace VoodooChild._Source.Craft.Dolls
             _maxHeatValue = max;
             _currentHeatValue = min;
         }
-
-        public void Dispose()
-        {
-        }
-
+        
         public void Implement()
         {
             // randomize final result (dollModel.Coefficients)
         }
 
-        private void AddHeat(float value)
+        public void AddHeat(float value)
         {
             _currentHeatValue = Mathf.Clamp(_currentHeatValue + value, _minHeatValue, _maxHeatValue);
         }

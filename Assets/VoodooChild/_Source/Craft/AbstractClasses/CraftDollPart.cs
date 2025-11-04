@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using UnityEngine;
 using VoodooChild._Source.Craft.CraftItems;
 using VoodooChild._Source.Craft.Dolls;
 
@@ -29,12 +28,17 @@ namespace VoodooChild._Source.Craft.AbstractClasses
 
         public void Activate(DollContext ctx)
         {
-            Debug.Log($"Activating: {SourceSo.GetType().Name} with {_isActive} and {CurrentCategoriesPoints.Values.Count}");
             if (!_isActive) return;
             _isActive = false;
             foreach (var key in CurrentCategoriesPoints.Keys)
             {
                 ctx.VectorResult.Set(key, ctx.VectorResult.Get(key) + BaseCategoriesPoints[key]);
+            }
+
+            var effects = Source.GetAffects();
+            foreach (var effect in effects)
+            {
+                effect.Affect(ctx);
             }
             OnPartAdded?.Invoke(this);
         }

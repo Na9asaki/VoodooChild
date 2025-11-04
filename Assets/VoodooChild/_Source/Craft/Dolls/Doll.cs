@@ -38,13 +38,6 @@ namespace VoodooChild._Source.Craft.Dolls
             _model.Add(dollPart);
             OnMateralAdded?.Invoke();
         }
-
-        public void Add(CraftBuff craftBuff)
-        {
-            _model.Add(craftBuff);
-            OnBuffAdded?.Invoke();
-        }
-
         public void Remove(BuffCraftSo craftSo)
         {
             _model.Remove(craftSo);
@@ -53,6 +46,8 @@ namespace VoodooChild._Source.Craft.Dolls
 
         public void Implement()
         {
+            _overheatSystem.AddHeat(_model._ctx.HeatPoints);
+            _overheatSystem.Implement();
         }
 
         private void Dispose()
