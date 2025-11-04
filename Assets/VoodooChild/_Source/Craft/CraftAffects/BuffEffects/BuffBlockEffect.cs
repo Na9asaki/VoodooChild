@@ -15,7 +15,7 @@ namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
                 BuffCraftSo craftSo = buff.SourceSo as BuffCraftSo;
                 if (blockedBuffs.Contains(craftSo))
                 {
-                    ctx.Doll.Remove(craftSo);
+                    ctx.Doll.Remove(craftSo, true);
                 }
             }
         }

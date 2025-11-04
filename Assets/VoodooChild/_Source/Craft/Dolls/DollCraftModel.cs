@@ -10,6 +10,7 @@ namespace VoodooChild._Source.Craft.Dolls
     public class DollCraftModel : IDollCraftModelVisitor
     {
         private LinkedList<CraftBuff> _buffs = new LinkedList<CraftBuff>();
+        private LinkedList<CraftBuff> _removed = new LinkedList<CraftBuff>();
         public CraftMaterial Material { get; private set; }
         public DollContext _ctx { get; private set; }
         
@@ -29,17 +30,46 @@ namespace VoodooChild._Source.Craft.Dolls
             _ctx.Buffs = _buffs;
             _ctx.Doll = this;
         }
+
+        private void AddOfPriority(CraftBuff buff)
+        {
+            var first = _buffs.First;
+            while (first != null && first.Value.Priority > buff.Priority)
+            {
+                first = first.Next;
+            }
+            if (first != null)
+            {
+                _buffs.AddBefore(first, buff);
+            }
+            else
+            {
+                _buffs.AddLast(buff);
+            }
+        }
+        
         public void Add(ICraftDollPart dollPart)
         {
             dollPart.Accept(this);
         }
 
-        public void Remove(BuffCraftSo craftSo)
+        public void Remove(BuffCraftSo craftSo, bool temporary = false)
         {
             if (Material == null) return;
-            Debug.Log("Removing");
             var element = _buffs.FirstOrDefault(x => x.SourceSo == craftSo);
             _buffs.Remove(element);
+            if (temporary)
+            {
+                _removed.AddLast(element);
+            }
+            else
+            {
+                foreach (var elem in _removed)
+                {
+                    AddOfPriority(elem);
+                }
+                _removed.Clear();
+            }
             _ctx.Reset();
             foreach (var buff in _buffs)
             {
@@ -59,6 +89,7 @@ namespace VoodooChild._Source.Craft.Dolls
         public void Dispose()
         {
             _buffs.Clear();
+            _removed.Clear();
             _ctx.Dispose();
             Material = null;
         }
@@ -79,19 +110,7 @@ namespace VoodooChild._Source.Craft.Dolls
         {
             if (Material == null) return;
             if (_buffs.FirstOrDefault(x => x.SourceSo == buff.SourceSo) != null) return;
-            var first = _buffs.First;
-            while (first != null && first.Value.Priority > buff.Priority)
-            {
-                first = first.Next;
-            }
-            if (first != null)
-            {
-                _buffs.AddBefore(first, buff);
-            }
-            else
-            {
-                _buffs.AddLast(buff);
-            }
+            AddOfPriority(buff);
             _ctx.Reset();
             Debug.Log("Count " + _buffs.Count);
             foreach (var bu in _buffs)
