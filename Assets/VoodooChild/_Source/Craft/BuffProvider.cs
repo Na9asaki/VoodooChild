@@ -1,10 +1,13 @@
-﻿using VoodooChild._Source.Craft.AbstractClasses;
+﻿using UnityEngine;
+using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Craft.Dolls;
+using VoodooChild._Source.Craft.View;
 
 namespace VoodooChild._Source.Craft
 {
     public class BuffProvider : CraftItemProvider<BuffCraftSo, BuffAffectScriptableObject>
     {
+        [SerializeField] private BuffProviderView providerView;
         public bool IsPlaced { get; private set; }
 
         private Doll _doll;
@@ -15,6 +18,16 @@ namespace VoodooChild._Source.Craft
             base.Awake();
             _dollView = FindAnyObjectByType<DollView>();
             _doll = FindAnyObjectByType<Doll>();
+        }
+
+        public void Affect()
+        {
+            providerView.Show();
+        }
+
+        public void Deffect()
+        {
+            providerView.Hide();
         }
 
         public void Place()
