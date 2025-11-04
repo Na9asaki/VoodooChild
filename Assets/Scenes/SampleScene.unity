@@ -1306,6 +1306,7 @@ MonoBehaviour:
   onExited:
     m_PersistentCalls:
       m_Calls: []
+  providerView: {fileID: 0}
 --- !u!65 &143288560
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1891,6 +1892,7 @@ MonoBehaviour:
   onExited:
     m_PersistentCalls:
       m_Calls: []
+  providerView: {fileID: 0}
 --- !u!65 &187396706
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7954,6 +7956,7 @@ MonoBehaviour:
   onExited:
     m_PersistentCalls:
       m_Calls: []
+  providerView: {fileID: 6663115173961646555}
 --- !u!65 &271434593
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14124,6 +14127,7 @@ MonoBehaviour:
   onExited:
     m_PersistentCalls:
       m_Calls: []
+  providerView: {fileID: 0}
 --- !u!65 &790851542
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19149,6 +19153,7 @@ MonoBehaviour:
   onExited:
     m_PersistentCalls:
       m_Calls: []
+  providerView: {fileID: 0}
 --- !u!65 &1269970216
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19433,6 +19438,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   <CanControlBlockRequired>k__BackingField: 1
+  buffEffectsRegistry: {fileID: 11400000, guid: ed3d8835506488440af242b4f780d6c1, type: 2}
 --- !u!114 &1279945874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20054,6 +20060,7 @@ MonoBehaviour:
   onExited:
     m_PersistentCalls:
       m_Calls: []
+  providerView: {fileID: 0}
 --- !u!65 &1316069306
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20304,6 +20311,7 @@ MonoBehaviour:
   onExited:
     m_PersistentCalls:
       m_Calls: []
+  providerView: {fileID: 0}
 --- !u!65 &1374322269
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26266,6 +26274,7 @@ MonoBehaviour:
   onExited:
     m_PersistentCalls:
       m_Calls: []
+  providerView: {fileID: 5932931067801093806}
 --- !u!65 &1844304385
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -29859,7 +29868,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8f0bc4544671db04a8c2f4a4acd172bc, type: 2}
+  - {fileID: 2100000, guid: 9d871733aef93eb4fb75fc8d7a150520, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -31157,7 +31166,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8f0bc4544671db04a8c2f4a4acd172bc, type: 2}
+  - {fileID: 2100000, guid: 9d871733aef93eb4fb75fc8d7a150520, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -31256,6 +31265,7 @@ GameObject:
   - component: {fileID: 6663115173961646554}
   - component: {fileID: 5121531158109828382}
   - component: {fileID: 228583135651512740}
+  - component: {fileID: 6663115173961646555}
   m_Layer: 7
   m_Name: Button.001
   m_TagString: Untagged
@@ -31822,6 +31832,7 @@ GameObject:
   - component: {fileID: 1952315318217721978}
   - component: {fileID: 614872421436182901}
   - component: {fileID: 3978605983343468032}
+  - component: {fileID: 5932931067801093806}
   m_Layer: 7
   m_Name: Hearth.001
   m_TagString: Untagged
@@ -31829,6 +31840,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5932931067801093806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5932931067801093805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df9402fd4f2342789fe34e60a8de34ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activateParameter: _IsActive
+  turnOnValue: 1
+  turnOffValue: 0
 --- !u!1 &6212960568160937075
 GameObject:
   m_ObjectHideFlags: 0
@@ -32134,6 +32160,21 @@ Transform:
   - {fileID: 7324646859893404547}
   m_Father: {fileID: 271434591}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &6663115173961646555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4344650121347110391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df9402fd4f2342789fe34e60a8de34ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activateParameter: _IsActive
+  turnOnValue: 1
+  turnOffValue: 0
 --- !u!23 &6724640444649083711
 MeshRenderer:
   m_ObjectHideFlags: 0

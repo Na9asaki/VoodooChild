@@ -1,9 +1,9 @@
-﻿using VoodooChild._Source.Craft.Dolls;
+﻿using System.Collections.Generic;
 
 namespace VoodooChild._Source.Craft.AbstractClasses
 {
     public interface ICraftAffect
     {
-        public void Affect(DollContext ctx);
+        public void Affect(CraftBuff ctx);
     }
 }

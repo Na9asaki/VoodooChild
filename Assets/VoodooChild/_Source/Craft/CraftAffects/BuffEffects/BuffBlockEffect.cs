@@ -1,22 +1,18 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
-using VoodooChild._Source.Craft.Dolls;
 
 namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
 {
+    [CreateAssetMenu(menuName = "VoodooChild/Craft/Category/Buff/BlockBuff",  fileName = "BlockBuff")]
     public class BuffBlockEffect : BuffAffectScriptableObject
     {
         [SerializeField] private List<BuffCraftSo> blockedBuffs; 
-        public override void Affect(DollContext ctx)
+        public override void Affect(CraftBuff ctx)
         {
-            foreach (var buff in ctx.Doll.Buffs)
+            if (blockedBuffs.Contains(ctx.SourceSo))
             {
-                BuffCraftSo craftSo = buff.SourceSo as BuffCraftSo;
-                if (blockedBuffs.Contains(craftSo))
-                {
-                    ctx.Doll.Remove(craftSo, true);
-                }
+                ctx.Removed();
             }
         }
     }

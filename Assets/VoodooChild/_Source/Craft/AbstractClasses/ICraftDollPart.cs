@@ -10,7 +10,7 @@ namespace VoodooChild._Source.Craft.AbstractClasses
         public event Action<ICraftDollPart> OnPartRemoved;
         public IAffectsContainer Source { get; }
         public void Activate(DollContext context);
-        public void Removed(DollContext context);
+        public void Removed();
         public void Accept(IDollCraftModelVisitor visitor);
     }
 }

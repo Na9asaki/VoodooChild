@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b40e8e57cd4b44a99ade232679d108d5, type: 3}
   m_Name: Disease
   m_EditorClassIdentifier: 
-  Affects:
-  - {fileID: 11400000, guid: 0097feced583a154c86498edd8378612, type: 2}
+  Affects: []
   <HeatPoints>k__BackingField: 0
+  <CategoriesPoints>k__BackingField:
+  - Points: 1
+    Category: 0
   <Placement>k__BackingField: 0
+  <Priority>k__BackingField: 0

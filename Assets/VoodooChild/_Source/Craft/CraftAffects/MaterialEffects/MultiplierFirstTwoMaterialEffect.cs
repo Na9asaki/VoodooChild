@@ -8,10 +8,8 @@ namespace VoodooChild._Source.Craft.CraftAffects.MaterialEffects
     public class MultiplierFirstTwoMaterialEffect : MaterialAffectScriptableObject
     {
         [SerializeField] private float multiplier;
-        public override void Affect(DollContext ctx)
+        public override void Affect(CraftBuff ctx)
         {
-            ctx.VectorResult.Set(0, ctx.VectorResult.Get(0) * multiplier);
-            ctx.VectorResult.Set(1, ctx.VectorResult.Get(1) * multiplier);
         }
 
         public override void Implement(DollContext ctx)

@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Material
   m_EditorClassIdentifier: 
   Affects:
-  - {fileID: 11400000, guid: b0ed97ad35921b04591480e36c10bb80, type: 2}
+  - {fileID: 11400000, guid: aaaf623288b5294469b406a126706ff4, type: 2}
   <HeatPoints>k__BackingField: 5
+  <CategoriesPoints>k__BackingField: []

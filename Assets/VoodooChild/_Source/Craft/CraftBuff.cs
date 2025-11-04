@@ -1,4 +1,5 @@
-﻿using VoodooChild._Source.Craft.AbstractClasses;
+﻿using System.Collections.Generic;
+using VoodooChild._Source.Craft.AbstractClasses;
 
 namespace VoodooChild._Source.Craft
 {
@@ -8,6 +9,12 @@ namespace VoodooChild._Source.Craft
         public CraftBuff(BuffCraftSo craftSo) : base(craftSo)
         {
             Priority = craftSo.Priority;
+     
+            foreach (var categoryPoints in craftSo.CategoriesPoints)
+            {
+                BaseCategoriesPoints.Add(categoryPoints.Category, categoryPoints.Points);
+                CurrentCategoriesPoints.Add(categoryPoints.Category, categoryPoints.Points);
+            }
         }
 
         public override void Accept(IDollCraftModelVisitor visitor) => visitor.Visit(this);

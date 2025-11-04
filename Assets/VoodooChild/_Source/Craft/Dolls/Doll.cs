@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Orders;
@@ -7,6 +8,8 @@ namespace VoodooChild._Source.Craft.Dolls
 {
     public class Doll : ObjectProvider
     {
+        [SerializeField] private BuffEffectsRegistry buffEffectsRegistry;
+        
         private DollCraftModel _model;
         private DollOverheatSystem _overheatSystem;
 
@@ -26,7 +29,7 @@ namespace VoodooChild._Source.Craft.Dolls
         protected override void Awake()
         {
             base.Awake();
-            _model = new DollCraftModel();
+            _model = new DollCraftModel(buffEffectsRegistry);
             _overheatSystem = new DollOverheatSystem(_model, 0, 100);
         }
         
@@ -50,8 +53,6 @@ namespace VoodooChild._Source.Craft.Dolls
 
         public void Implement()
         {
-            _model.ImplementMaterial();
-            _overheatSystem.Implement();
         }
 
         private void Dispose()

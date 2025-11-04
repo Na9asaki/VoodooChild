@@ -22,12 +22,12 @@ namespace VoodooChild._Source.Craft
 
         public void Affect()
         {
-            providerView.Show();
+            providerView?.Show();
         }
 
         public void Deffect()
         {
-            providerView.Hide();
+            providerView?.Hide();
         }
 
         public void Place()

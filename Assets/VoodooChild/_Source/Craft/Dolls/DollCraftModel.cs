@@ -9,8 +9,8 @@ namespace VoodooChild._Source.Craft.Dolls
 {
     public class DollCraftModel : IDollCraftModelVisitor
     {
+        private readonly BuffEffectsRegistry _buffEffectsRegistry; 
         private LinkedList<CraftBuff> _buffs = new LinkedList<CraftBuff>();
-        private LinkedList<CraftBuff> _removed = new LinkedList<CraftBuff>();
         public CraftMaterial Material { get; private set; }
         public DollContext _ctx { get; private set; }
         
@@ -23,8 +23,9 @@ namespace VoodooChild._Source.Craft.Dolls
         
         public float[] Coefficients => _ctx.VectorResult.ToArray();
 
-        public DollCraftModel()
+        public DollCraftModel(BuffEffectsRegistry buffEffectsRegistry)
         {
+            _buffEffectsRegistry = buffEffectsRegistry;
             _ctx = new DollContext();
             _ctx.VectorResult = new DollVectorResult();
             _ctx.Buffs = _buffs;
@@ -34,7 +35,7 @@ namespace VoodooChild._Source.Craft.Dolls
         private void AddOfPriority(CraftBuff buff)
         {
             var first = _buffs.First;
-            while (first != null && first.Value.Priority > buff.Priority)
+            while (first != null && first.Value.Priority < buff.Priority)
             {
                 first = first.Next;
             }
@@ -47,6 +48,46 @@ namespace VoodooChild._Source.Craft.Dolls
                 _buffs.AddLast(buff);
             }
         }
+
+        private void Recalculate()
+        {
+            _ctx.Reset();
+            foreach (var buff in _buffs)
+            {
+                buff.Reset();
+            }
+
+            var buffsDict = _buffs.ToDictionary(x => x.SourceSo, x => x);
+            
+            foreach (var keyValue in _buffEffectsRegistry.Matrix)
+            {
+                if (!buffsDict.ContainsKey((keyValue.Key as BuffCraftSo)!))
+                    continue;
+                var effects = keyValue.Key.GetAffects();
+                foreach (var craftSo in keyValue.Value)
+                {
+                    if (buffsDict.TryGetValue(craftSo, out var value))
+                    {
+                        foreach (var affect in effects)
+                        {
+                            affect.Affect(value);
+                        }
+                    }
+                }
+            }
+            
+            foreach (var buff in _buffs)
+            {
+                buff.Activate(_ctx);
+            }
+            Material.Implement(_ctx);
+            _ctx.View();
+        }
+
+        public void SetDirty()
+        {
+            Recalculate();
+        }
         
         public void Add(ICraftDollPart dollPart)
         {
@@ -58,38 +99,16 @@ namespace VoodooChild._Source.Craft.Dolls
             if (Material == null) return;
             var element = _buffs.FirstOrDefault(x => x.SourceSo == craftSo);
             _buffs.Remove(element);
-            if (temporary)
-            {
-                _removed.AddLast(element);
-            }
-            else
-            {
-                foreach (var elem in _removed)
-                {
-                    AddOfPriority(elem);
-                }
-                _removed.Clear();
-            }
-            _ctx.Reset();
-            foreach (var buff in _buffs)
-            {
-                buff.Activate(_ctx);
-            }
+            Recalculate();
+            OnBuffRemoved?.Invoke(craftSo);
 #if UNITY_EDITOR
             _ctx.View();
 #endif
-            OnBuffRemoved?.Invoke(craftSo);
-        }
-
-        public void ImplementMaterial()
-        {
-            Material.Activate(_ctx);
         }
         
         public void Dispose()
         {
             _buffs.Clear();
-            _removed.Clear();
             _ctx.Dispose();
             Material = null;
         }
@@ -102,7 +121,6 @@ namespace VoodooChild._Source.Craft.Dolls
                 OnMaterialRemoved?.Invoke(Material.SourceSo);
             }
             Material = material;
-            Material.Implement(_ctx);
             OnMaterialAdded?.Invoke(material.SourceSo);
         }
 
@@ -111,13 +129,7 @@ namespace VoodooChild._Source.Craft.Dolls
             if (Material == null) return;
             if (_buffs.FirstOrDefault(x => x.SourceSo == buff.SourceSo) != null) return;
             AddOfPriority(buff);
-            _ctx.Reset();
-            Debug.Log("Count " + _buffs.Count);
-            foreach (var bu in _buffs)
-            {
-                Debug.Log(bu.SourceSo);
-                bu.Activate(_ctx);
-            }
+            Recalculate();
 #if UNITY_EDITOR
             _ctx.View();
 #endif

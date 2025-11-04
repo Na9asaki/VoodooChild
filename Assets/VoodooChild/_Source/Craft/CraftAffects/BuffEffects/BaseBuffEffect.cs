@@ -10,10 +10,8 @@ namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
         [SerializeField] protected float points;
         [SerializeField] protected BuffCategory category;
         [SerializeField] protected float heatPoints;
-        public override void Affect(DollContext ctx)
+        public override void Affect(CraftBuff ctx)
         {
-            ctx.VectorResult.Set(category, ctx.VectorResult.Get(category) + points);
-            ctx.HeatPoints +=  heatPoints;
         }
     }
 }

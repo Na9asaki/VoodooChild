@@ -9,9 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7975a28a4754b6c9bf442c75446b706, type: 3}
-  m_Name: OwlTail
+  m_Script: {fileID: 11500000, guid: c9c787ce233e4463ad206224f6f7a6ea, type: 3}
+  m_Name: BlockBuff
   m_EditorClassIdentifier: 
-  points: 2
-  category: 0
-  heatPoints: 5
+  blockedBuffs:
+  - {fileID: 11400000, guid: 5e473a88d2d8cc84fa58f051a38a9332, type: 2}
