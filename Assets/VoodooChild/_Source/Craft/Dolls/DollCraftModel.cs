@@ -37,7 +37,6 @@ namespace VoodooChild._Source.Craft.Dolls
         public void Remove(BuffCraftSo craftSo)
         {
             if (Material == null) return;
-            Debug.Log("Removing");
             var element = _buffs.FirstOrDefault(x => x.SourceSo == craftSo);
             _buffs.Remove(element);
             _ctx.Reset();
