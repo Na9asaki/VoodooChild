@@ -10,13 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b40e8e57cd4b44a99ade232679d108d5, type: 3}
-  m_Name: MinusRep
+  m_Name: BlackThreadCoil
   m_EditorClassIdentifier: 
-  Affects:
-  - {fileID: 11400000, guid: 6c744319584628d4b81f7b530d0a848e, type: 2}
+  Affects: []
   <HeatPoints>k__BackingField: 0
   <CategoriesPoints>k__BackingField:
-  - Points: 1
+  - Points: -0.3
     Category: 0
-  <Placement>k__BackingField: 3
-  <Priority>k__BackingField: 0
+  <Placement>k__BackingField: 1
+  <Priority>k__BackingField: 1

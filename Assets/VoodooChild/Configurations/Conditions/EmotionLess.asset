@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eeea5af5932141c88809b0488863855a, type: 3}
   m_Name: EmotionLess
   m_EditorClassIdentifier: 
-  category: 1
+  category: 0
   value: 0
