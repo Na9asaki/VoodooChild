@@ -80,13 +80,12 @@ namespace VoodooChild._Source.Craft.Dolls
             {
                 buff.Activate(_ctx);
             }
+            foreach (var buff in _buffs)
+            {
+                buff.ApplyEffects(_ctx);
+            }
             Material.Implement(_ctx);
             _ctx.View();
-        }
-
-        public void SetDirty()
-        {
-            Recalculate();
         }
         
         public void Add(ICraftDollPart dollPart)

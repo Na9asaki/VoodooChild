@@ -34,14 +34,18 @@ namespace VoodooChild._Source.Craft.AbstractClasses
             {
                 ctx.VectorResult.Set(key, ctx.VectorResult.Get(key) + BaseCategoriesPoints[key]);
             }
+            OnPartAdded?.Invoke(this);
+        }
 
+        public void ApplyEffects(DollContext ctx)
+        {
             var effects = Source.GetAffects();
             foreach (var effect in effects)
             {
                 effect.Affect(ctx);
             }
-            OnPartAdded?.Invoke(this);
         }
+        
         public void Reset()
         {
             _isActive = true;
