@@ -17,6 +17,13 @@ namespace VoodooChild._Source.Craft
         {
             _craftDollsPartProvider[buffProvider].Deffect();
         }
+
+        public BuffProvider GetBy(ICraftDollPart craftDollPart)
+        {
+            if (!_craftDollsPartProvider.TryGetValue(craftDollPart, out var by))
+                return null;
+            return by;
+        }
         
         public void Bind(ICraftDollPart craftDollPart, BuffProvider buffProvider)
         {

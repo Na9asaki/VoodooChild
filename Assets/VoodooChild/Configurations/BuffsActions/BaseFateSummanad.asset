@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c85f0bf02a144c949b74dc023401b25c, type: 3}
   m_Name: BaseFateSummanad
   m_EditorClassIdentifier: 
-  <IsGlobalEffect>k__BackingField: 0
+  <IsGlobalEffect>k__BackingField: 1
   condition: {fileID: 11400000, guid: 911b6b1f8627fa847beef43c8b650cc4, type: 2}
   category: 1
   value: 0.2

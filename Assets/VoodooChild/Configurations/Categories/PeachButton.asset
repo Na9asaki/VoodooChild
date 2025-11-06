@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b40e8e57cd4b44a99ade232679d108d5, type: 3}
   m_Name: PeachButton
   m_EditorClassIdentifier: 
-  Affects: []
+  Affects:
+  - {fileID: 11400000, guid: 6c744319584628d4b81f7b530d0a848e, type: 2}
   <HeatPoints>k__BackingField: 0
   <CategoriesPoints>k__BackingField:
   - Points: 0.3

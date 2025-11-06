@@ -10,6 +10,7 @@ namespace VoodooChild._Source.Craft.Dolls
     {
         [SerializeField] private BuffEffectsRegistry buffEffectsRegistry;
         
+        private BuffSelection _buffSelection;
         private DollCraftModel _model;
         private DollOverheatSystem _overheatSystem;
 
@@ -29,7 +30,9 @@ namespace VoodooChild._Source.Craft.Dolls
         protected override void Awake()
         {
             base.Awake();
-            _model = new DollCraftModel(buffEffectsRegistry);
+            _buffSelection = FindAnyObjectByType<BuffSelection>();
+            var matrixImplement = new BuffEffectsMatrixImplement(buffEffectsRegistry, _buffSelection.BuffViewBinder);
+            _model = new DollCraftModel(matrixImplement);
             _overheatSystem = new DollOverheatSystem(_model, 0, 100);
         }
         

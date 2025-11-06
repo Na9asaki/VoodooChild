@@ -26741,6 +26741,7 @@ GameObject:
   - component: {fileID: 1949747247}
   - component: {fileID: 1949747248}
   - component: {fileID: 1949747246}
+  - component: {fileID: 1949747249}
   m_Layer: 0
   m_Name: ===GAME===
   m_TagString: Untagged
@@ -26797,6 +26798,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   orderSystem: {fileID: 209560824}
   tutorial: {fileID: 256857229}
+--- !u!114 &1949747249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1949747244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fab58d58530441f89d4f1e1c31c3e195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 2311545105886284178, guid: dd2ecde24f3cb774a9622c8d447804f3, type: 3}
 --- !u!1001 &1958427369
 PrefabInstance:
   m_ObjectHideFlags: 0

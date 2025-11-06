@@ -42,7 +42,8 @@ namespace VoodooChild._Source.Craft.AbstractClasses
             var effects = Source.GetAffects();
             foreach (var effect in effects)
             {
-                effect.Affect(ctx);
+                if (effect.IsGlobalEffect)
+                    effect.Affect(ctx);
             }
         }
         

@@ -9,7 +9,7 @@ namespace VoodooChild._Source.Craft.Dolls
 {
     public class DollCraftModel : IDollCraftModelVisitor
     {
-        private readonly BuffEffectsRegistry _buffEffectsRegistry; 
+        private readonly BuffEffectsMatrixImplement _buffEffectsMatrixImplement;
         private LinkedList<CraftBuff> _buffs = new LinkedList<CraftBuff>();
         public CraftMaterial Material { get; private set; }
         public DollContext _ctx { get; private set; }
@@ -23,9 +23,9 @@ namespace VoodooChild._Source.Craft.Dolls
         
         public float[] Coefficients => _ctx.VectorResult.ToArray();
 
-        public DollCraftModel(BuffEffectsRegistry buffEffectsRegistry)
+        public DollCraftModel(BuffEffectsMatrixImplement buffEffectsMatrixImplement)
         {
-            _buffEffectsRegistry = buffEffectsRegistry;
+            _buffEffectsMatrixImplement  = buffEffectsMatrixImplement;
             _ctx = new DollContext();
             _ctx.VectorResult = new DollVectorResult();
             _ctx.Buffs = _buffs;
@@ -57,24 +57,7 @@ namespace VoodooChild._Source.Craft.Dolls
                 buff.Reset();
             }
 
-            var buffsDict = _buffs.ToDictionary(x => x.SourceSo, x => x);
-            
-            foreach (var keyValue in _buffEffectsRegistry.Matrix)
-            {
-                if (!buffsDict.ContainsKey((keyValue.Key as BuffCraftSo)!))
-                    continue;
-                var effects = keyValue.Key.GetAffects();
-                foreach (var craftSo in keyValue.Value)
-                {
-                    if (buffsDict.TryGetValue(craftSo, out var value))
-                    {
-                        foreach (var affect in effects)
-                        {
-                            affect.Affect(value);
-                        }
-                    }
-                }
-            }
+            _buffEffectsMatrixImplement.Implement(_buffs);
             
             foreach (var buff in _buffs)
             {

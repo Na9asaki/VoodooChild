@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Affects:
   - {fileID: 11400000, guid: e06b0e5173457c7479deebe0abd187f6, type: 2}
+  - {fileID: 11400000, guid: e06b0e5173457c7479deebe0abd187f6, type: 2}
   <HeatPoints>k__BackingField: 0
   <CategoriesPoints>k__BackingField:
   - Points: 0.3

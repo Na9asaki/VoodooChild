@@ -44,7 +44,7 @@ namespace VoodooChild._Source.Craft
                     var copy = Instantiate(this);
                     copy.Place();
                     _dollView.Place(copy.CraftItemSO.Placement, copy);
-                    ClickTriggered();
+                    copy.ClickTriggered();
                 }
             }
             else

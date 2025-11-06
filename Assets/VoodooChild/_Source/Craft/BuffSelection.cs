@@ -7,12 +7,31 @@ namespace VoodooChild._Source.Craft
     {
         [SerializeField] private DollView dollView;
         [SerializeField] private Doll doll;
-
+        
         private BuffViewBinder _buffViewBinder;
+
+        public BuffViewBinder BuffViewBinder
+        {
+            get
+            {
+                if (_buffViewBinder == null)
+                {
+                    _buffViewBinder = new BuffViewBinder();
+                }
+                return _buffViewBinder;
+            }
+            private set
+            {
+                if (_buffViewBinder == null)
+                {
+                    _buffViewBinder = value;
+                }
+            }
+        }
 
         private void Awake()
         {
-            _buffViewBinder = new BuffViewBinder();
+            BuffViewBinder = new BuffViewBinder();
         }
 
         private void Select(CraftItemProviderBase craftItemProvider)
@@ -20,7 +39,7 @@ namespace VoodooChild._Source.Craft
             var craftPart = craftItemProvider.CreateCraftPart();
             if (craftItemProvider is BuffProvider buffProvider)
             {
-                _buffViewBinder.Bind(craftPart, buffProvider);
+                BuffViewBinder.Bind(craftPart, buffProvider);
             }
             doll.Add(craftPart);
         }
