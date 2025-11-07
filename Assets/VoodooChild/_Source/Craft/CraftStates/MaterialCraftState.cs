@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.FX.Doll;
 
 namespace VoodooChild._Source.Craft.CraftStates
 {
@@ -8,6 +9,8 @@ namespace VoodooChild._Source.Craft.CraftStates
     {
         private Transform _dollPlaced;
         private Transform _doll;
+        
+        private RagdollView _ragdoll;
         
         private Vector3 _dollPosition;
         private Quaternion _dollRotation;
@@ -17,6 +20,7 @@ namespace VoodooChild._Source.Craft.CraftStates
         {
             _dollPlaced = doll.parent;
             _doll = doll;
+            _ragdoll = _doll.GetComponent<RagdollView>();
             _dollPosition = doll.localPosition;
             _dollRotation = doll.localRotation;
         }
@@ -26,6 +30,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             if (_machine.CurrentState != null) return;
             _machine.MoveTo<MaterialCraftState>();
             base.Enter();
+            _ragdoll.SetActive(false);
             _doll.SetParent(_dollPlaced);
             _doll.localPosition = _dollPosition;
             _doll.localRotation = _dollRotation;
