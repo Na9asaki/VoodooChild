@@ -4,18 +4,31 @@ using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.Craft;
 using VoodooChild._Source.Craft.Dolls;
-using VoodooChild._Source.Craft.StaticClasses;
+using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.GameUI
 {
     public class CraftResultView : MonoBehaviour
     {
+        [SerializeField] private Canvas workshopUI;
         [SerializeField] private Doll doll;
         [SerializeField] private PentagonUI pentagon;
         [SerializeField] private float timeToChange = 1f;
         
+        private Workshop _workshop;
+        
         private Dictionary<BuffCategory, Coroutine> _categoriesCoroutines =
                 new Dictionary<BuffCategory, Coroutine>();
+
+        private void Show()
+        {
+            workshopUI.gameObject.SetActive(true);
+        }
+
+        private void Hide()
+        {
+            workshopUI.gameObject.SetActive(false);
+        }
 
         private IEnumerator ChangeRoutine(float start, float end, BuffCategory category)
         {
@@ -38,6 +51,11 @@ namespace VoodooChild._Source.GameUI
             {
                 _categoriesCoroutines[(BuffCategory)i] = null;
             }
+
+            _workshop = FindAnyObjectByType<Workshop>();
+            _workshop.OnInteract += Show;
+            _workshop.OnCancel += Hide;
+            Hide();
         }
 
         private void OnChangeView(BuffCategory category, float value)
@@ -53,6 +71,8 @@ namespace VoodooChild._Source.GameUI
 
         private void OnDestroy()
         {
+            _workshop.OnInteract -= Show;
+            _workshop.OnCancel -= Hide;
             StopAllCoroutines();
         }
     }
