@@ -17709,6 +17709,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72864391da394b368c498fda8b9914e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  workshopUI: {fileID: 1002189733}
   doll: {fileID: 1279945873}
   pentagon: {fileID: 1960751306}
   timeToChange: 1
