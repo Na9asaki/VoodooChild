@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Affects: []
   <HeatPoints>k__BackingField: 0
-  <CategoriesPoints>k__BackingField: []
+  <CategoriesPoints>k__BackingField:
+  - Points: 0.4
+    Category: 0
+  - Points: 0.2
+    Category: 4
   <Placement>k__BackingField: 2
   <Priority>k__BackingField: 0
