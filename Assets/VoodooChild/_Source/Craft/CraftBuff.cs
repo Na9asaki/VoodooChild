@@ -6,6 +6,7 @@ namespace VoodooChild._Source.Craft
     public class CraftBuff : CraftDollPart<BuffCraftSo>
     {
         public int Priority { get; private set; }
+        public bool IsAffected {get; set; }
         public CraftBuff(BuffCraftSo craftSo) : base(craftSo)
         {
             Priority = craftSo.Priority;

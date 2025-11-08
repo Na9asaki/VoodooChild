@@ -31,13 +31,19 @@ namespace VoodooChild._Source.Craft
                 {
                     if (buffsDict.TryGetValue(craftSo, out var value))
                     {
+                        Debug.Log($"{craftSo} - {value.Source}");
                         foreach (var affect in effects)
                         {
                             affect.Affect(value);
                         }
-                        var providerIn = _buffViewBinder.GetBy(buffsDict[(keyValue.Key as BuffCraftSo)!]);
-                        var providerOut = _buffViewBinder.GetBy(value);
-                        OnBuffProvidersAffected?.Invoke(providerIn.transform.position, providerOut.transform.position);
+                        if (!value.IsAffected)
+                        {
+                            var providerIn = _buffViewBinder.GetBy(buffsDict[(keyValue.Key as BuffCraftSo)!]);
+                            var providerOut = _buffViewBinder.GetBy(value);
+                            OnBuffProvidersAffected?.Invoke(providerIn.transform.position,
+                                providerOut.transform.position);
+                            value.IsAffected = true;
+                        }
                     }
                 }
             }
