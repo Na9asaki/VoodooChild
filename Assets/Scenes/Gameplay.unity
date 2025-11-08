@@ -7449,26 +7449,26 @@ CharacterJoint:
   m_SwingAxis: {x: 0, y: 1, z: 0}
   m_TwistLimitSpring:
     spring: 10
-    damper: 1
+    damper: 3
   m_LowTwistLimit:
     limit: -20
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_HighTwistLimit:
     limit: 70
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_SwingLimitSpring:
     spring: 15
-    damper: 1
+    damper: 3
   m_Swing1Limit:
     limit: 40
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_Swing2Limit:
     limit: 40
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_EnableProjection: 0
   m_ProjectionDistance: 0.1
   m_ProjectionAngle: 180
@@ -7487,8 +7487,8 @@ Rigidbody:
   m_GameObject: {fileID: 232704318}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_Drag: 10
+  m_AngularDrag: 20
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -8742,26 +8742,26 @@ CharacterJoint:
   m_SwingAxis: {x: 0, y: 1, z: 0}
   m_TwistLimitSpring:
     spring: 10
-    damper: 1
+    damper: 3
   m_LowTwistLimit:
     limit: -20
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_HighTwistLimit:
     limit: 70
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_SwingLimitSpring:
     spring: 10
-    damper: 1
+    damper: 3
   m_Swing1Limit:
     limit: 40
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_Swing2Limit:
     limit: 100
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_EnableProjection: 0
   m_ProjectionDistance: 0.1
   m_ProjectionAngle: 180
@@ -8780,8 +8780,8 @@ Rigidbody:
   m_GameObject: {fileID: 295268823}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_Drag: 10
+  m_AngularDrag: 20
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -8902,8 +8902,8 @@ Rigidbody:
   m_GameObject: {fileID: 307257550}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_Drag: 10
+  m_AngularDrag: 20
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -8937,26 +8937,26 @@ CharacterJoint:
   m_SwingAxis: {x: 0, y: 1, z: 0}
   m_TwistLimitSpring:
     spring: 16
-    damper: 1
+    damper: 3
   m_LowTwistLimit:
     limit: -10.015631
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_HighTwistLimit:
     limit: 22.186554
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_SwingLimitSpring:
     spring: 16
-    damper: 1
+    damper: 3
   m_Swing1Limit:
     limit: 70
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_Swing2Limit:
     limit: 15.430588
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_EnableProjection: 0
   m_ProjectionDistance: 0.1
   m_ProjectionAngle: 180
@@ -18350,26 +18350,26 @@ CharacterJoint:
   m_SwingAxis: {x: 0, y: 1, z: 0}
   m_TwistLimitSpring:
     spring: 10
-    damper: 1
+    damper: 3
   m_LowTwistLimit:
     limit: -20
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_HighTwistLimit:
     limit: 70
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_SwingLimitSpring:
     spring: 10
-    damper: 1
+    damper: 3
   m_Swing1Limit:
     limit: 40
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_Swing2Limit:
     limit: 100
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_EnableProjection: 0
   m_ProjectionDistance: 0.1
   m_ProjectionAngle: 180
@@ -18388,8 +18388,8 @@ Rigidbody:
   m_GameObject: {fileID: 1090765205}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_Drag: 10
+  m_AngularDrag: 20
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -28413,26 +28413,26 @@ CharacterJoint:
   m_SwingAxis: {x: 0, y: 1, z: 0}
   m_TwistLimitSpring:
     spring: 10
-    damper: 1
+    damper: 3
   m_LowTwistLimit:
     limit: -20
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_HighTwistLimit:
     limit: 70
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_SwingLimitSpring:
     spring: 15
-    damper: 1
+    damper: 3
   m_Swing1Limit:
     limit: 40
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_Swing2Limit:
     limit: 40
     bounciness: 0
-    contactDistance: 0
+    contactDistance: 5
   m_EnableProjection: 0
   m_ProjectionDistance: 0.1
   m_ProjectionAngle: 180
@@ -28451,8 +28451,8 @@ Rigidbody:
   m_GameObject: {fileID: 2031274642}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_Drag: 10
+  m_AngularDrag: 20
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
