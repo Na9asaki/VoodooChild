@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d1d1e7ee4ae4e3582870ab7f2e4f4b8, type: 3}
+  m_Name: Gilded Invitation_Order
+  m_EditorClassIdentifier: 
+  <Description>k__BackingField: "\u0412\u0430\u043B\u0435\u0440\u0438\u044F \u0421.,
+    \u0441\u0432\u0435\u0442\u0441\u043A\u0430\u044F \u043B\u044C\u0432\u0438\u0446\u0430\\n\u041E\u0440\u0433\u0430\u043D\u0438\u0437\u043E\u0432\u0430\u0442\u044C
+    \u0433\u0440\u043E\u043C\u043A\u043E\u0435 \u0441\u0432\u0435\u0442\u0441\u043A\u043E\u0435
+    \u0441\u043E\u0431\u044B\u0442\u0438\u0435, \u0447\u0442\u043E\u0431\u044B \u0431\u043B\u0438\u0441\u0442\u0430\u0442\u044C
+    \u0438 \u043F\u043E\u0432\u044B\u0441\u0438\u0442\u044C \u0441\u0442\u0430\u0442\u0443\u0441"
+  <OrderResults>k__BackingField:
+  - {fileID: 11400000, guid: c53b3f161ec95ba4285dc14b3b0f3abc, type: 2}
+  - {fileID: 11400000, guid: 4249584dc4def1d4483f607691537972, type: 2}
+  - {fileID: 11400000, guid: 84d30982f8b23874c83cf0a4db987cbc, type: 2}
+  - {fileID: 11400000, guid: 6364ef9d77a9fc84685767062e603a0b, type: 2}
+  <Type>k__BackingField: 1

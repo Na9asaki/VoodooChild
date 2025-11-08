@@ -6,7 +6,7 @@ namespace VoodooChild._Source.Craft.CraftStates
 {
     public abstract class CraftState
     {
-        private List<ItemProvider> providers;
+        protected List<ItemProvider> providers;
         
         protected CraftStateMachine _machine;
         protected AbstractObjectProvider[] _trigger;

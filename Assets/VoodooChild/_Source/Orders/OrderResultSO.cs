@@ -18,7 +18,7 @@ namespace VoodooChild._Source.Orders
         public struct CategoryTarget
         {
             public BuffCategory category;
-            [Range(0, 1)] public float value;
+            [Range(-1, 1)] public float value;
         }
     }
 }

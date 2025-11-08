@@ -27,11 +27,15 @@ namespace VoodooChild._Source.Craft.CraftStates
 
         public override void Enter()
         {
+            foreach (var provider in providers)
+            {
+                provider.Deactivate();
+            }
+            
             _machine.MoveTo<RitualCraftState>();
             _ritualStand.Activate();
             _cameraHand.PickUp(_doll.transform);
             _ragdoll.SetActive(true);
-            base.Enter();
         }
 
         public override void Exit()
