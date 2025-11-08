@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b40e8e57cd4b44a99ade232679d108d5, type: 3}
   m_Name: CloverCharm
   m_EditorClassIdentifier: 
-  Affects: []
+  Affects:
+  - {fileID: 11400000, guid: e1110b91c709ff3469dc78ca6a7bf15f, type: 2}
   <HeatPoints>k__BackingField: 0
   <CategoriesPoints>k__BackingField:
   - Points: 0.5
