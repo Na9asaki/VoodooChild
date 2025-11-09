@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Active: 1
   renderInSceneView: 1
-  renderPassEvent: 400
+  renderPassEvent: 600
   settings:
     fogDownsampleLevel: 3
     fogMaterial: {fileID: 2100000, guid: 10d77fea58680bd4497eec1c177490b2, type: 2}

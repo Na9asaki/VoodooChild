@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 5ff19536b0cf6c545aa61f9226fc489e, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: a87fc294854590c46b2e6b6f33290bdd, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: ce0f795eadb32dc4bb671fbba88929d8, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -8979,7 +8979,8 @@ PrefabInstance:
       value: VFX_Fire_01_Big_Smoke (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6167940340674716932, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
@@ -10999,7 +11000,7 @@ Light:
   serializedVersion: 11
   m_Type: 0
   m_Color: {r: 0.9476162, g: 0.41037738, b: 1, a: 1}
-  m_Intensity: 797.85
+  m_Intensity: 100
   m_Range: 24.889914
   m_SpotAngle: 68.92336
   m_InnerSpotAngle: 35.417843
@@ -11038,10 +11039,10 @@ Light:
     serializedVersion: 2
     m_Bits: 103
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 2
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 0
+  m_BounceIntensity: 3
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
@@ -11923,7 +11924,8 @@ PrefabInstance:
       value: VFX_Fire_01_Big_Smoke (3)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6167940340674716932, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
@@ -11997,7 +11999,8 @@ PrefabInstance:
       value: VFX_Fire_01_Big_Smoke (5)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6167940340674716932, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
@@ -13660,7 +13663,8 @@ PrefabInstance:
       value: VFX_Fire_01_Big_Smoke (4)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6167940340674716932, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
@@ -14372,7 +14376,8 @@ PrefabInstance:
       value: VFX_Fire_01_Medium_Smoke
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6633717568016401733, guid: e01f2e62cf41a3449be2dade3b2c2d79, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e01f2e62cf41a3449be2dade3b2c2d79, type: 3}
@@ -14731,7 +14736,8 @@ PrefabInstance:
       value: VFX_Fire_01_Big_Smoke
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6167940340674716932, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
@@ -17143,7 +17149,8 @@ PrefabInstance:
       value: VFX_Fire_01_Big_Smoke (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6167940340674716932, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8206b722d11501a449d6a278cca2adfa, type: 3}
@@ -22445,7 +22452,7 @@ Light:
   serializedVersion: 11
   m_Type: 0
   m_Color: {r: 0.9476162, g: 0.41037738, b: 1, a: 1}
-  m_Intensity: 800
+  m_Intensity: 300
   m_Range: 24.889914
   m_SpotAngle: 65.856995
   m_InnerSpotAngle: 33.052383
@@ -22484,7 +22491,7 @@ Light:
     serializedVersion: 2
     m_Bits: 103
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 2
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 4.5
@@ -28525,7 +28532,8 @@ PrefabInstance:
       value: VFX_Fire_01_Medium_Smoke (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6633717568016401733, guid: e01f2e62cf41a3449be2dade3b2c2d79, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e01f2e62cf41a3449be2dade3b2c2d79, type: 3}
@@ -29107,13 +29115,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2032178262}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.29632926, y: 0.024962872, z: -0.0957182, w: 0.94994944}
+  m_LocalRotation: {x: 0.30595922, y: 0.023989677, z: -0.09596681, w: 0.94689167}
   m_LocalPosition: {x: -0.87, y: -0.25, z: 11.38}
   m_LocalScale: {x: 10.4848995, y: 10.4848995, z: 10.4848995}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 410087041}
-  m_LocalEulerAnglesHint: {x: 34.595, y: -0.647, z: -11.709}
+  m_LocalEulerAnglesHint: {x: 35.734, y: -0.938, z: -11.877}
 --- !u!114 &2032178264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29187,10 +29195,10 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 1
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
+  m_BounceIntensity: 8
   m_ColorTemperature: 3807
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
