@@ -50,6 +50,15 @@ namespace StarterAssets
 		public float TopClamp = 90.0f;
 		[Tooltip("How far in degrees can you move the camera down")]
 		public float BottomClamp = -90.0f;
+		[Header("Head Bob")]
+		public bool enableHeadBob = true;
+		public float bobFrequency = 1.5f;    // скорость покачивания
+		public float bobHorizontalAmplitude = 0.05f; // горизонтальное покачивание
+		public float bobVerticalAmplitude = 0.05f;   // вертикальное покачивание
+
+		private float bobTimer = 0f;
+		private Vector3 cameraStartPos;
+
 
 		// cinemachine
 		private float _cinemachineTargetPitch;
@@ -97,6 +106,7 @@ namespace StarterAssets
 
 		private void Start()
 		{
+			
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
 #if ENABLE_INPUT_SYSTEM
@@ -108,6 +118,7 @@ namespace StarterAssets
 			// reset our timeouts on start
 			_jumpTimeoutDelta = JumpTimeout;
 			_fallTimeoutDelta = FallTimeout;
+			cameraStartPos = _mainCamera.transform.localPosition;
 		}
 
 		private void Update()
@@ -115,7 +126,38 @@ namespace StarterAssets
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
+			HandleHeadBob();
 		}
+		
+		private void HandleHeadBob()
+		{
+			if (!enableHeadBob || _input.move == Vector2.zero || !_controller.isGrounded)
+			{
+				// мягко возвращаем цель в исходное положение
+				CinemachineCameraTarget.transform.localPosition = Vector3.Lerp(
+					CinemachineCameraTarget.transform.localPosition,
+					cameraStartPos,
+					Time.deltaTime * 10f
+				);
+				bobTimer = 0f;
+				return;
+			}
+
+			bobTimer += Time.deltaTime * bobFrequency;
+
+			// синусоидальное покачивание
+			float horizontalOffset = Mathf.Sin(bobTimer) * bobHorizontalAmplitude;
+			float verticalOffset = Mathf.Sin(bobTimer * 2f) * bobVerticalAmplitude;
+
+			Vector3 bobOffset = new Vector3(horizontalOffset, verticalOffset, 0);
+			CinemachineCameraTarget.transform.localPosition = Vector3.Lerp(
+				CinemachineCameraTarget.transform.localPosition,
+				cameraStartPos + bobOffset,
+				Time.deltaTime * 10f
+			);
+		}
+
+
 
 		private void LateUpdate()
 		{
