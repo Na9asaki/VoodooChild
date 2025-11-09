@@ -17,6 +17,9 @@ namespace VoodooChild._Source.Craft.Dolls
         [SerializeField] private float timeToSet = 0.5f;
         [SerializeField] private float placeDelta = 1f;
         [SerializeField] private List<DollPart> dollParts;
+        [SerializeField] private Renderer[] meshRenderers;
+        [SerializeField] private string shaderDissolveProgressParameter;
+        [SerializeField] private float dissolveDuration = 1f;
         
         private List<GameObject> _views = new List<GameObject>();
         
@@ -92,6 +95,39 @@ namespace VoodooChild._Source.Craft.Dolls
                     return;
                 }
             }
+        }
+
+        private IEnumerator DissolveRoutine(float targetValue)
+        {
+            float startValue = meshRenderers[0].material.GetFloat(shaderDissolveProgressParameter);
+            float t = 0;
+            while (t < dissolveDuration)
+            {
+                float value =  Mathf.Lerp(startValue, targetValue, t / dissolveDuration);
+                
+                foreach (var meshRenderer in meshRenderers)
+                {
+                    meshRenderer.material.SetFloat(shaderDissolveProgressParameter, value);
+                }
+                
+                t += Time.deltaTime;
+                yield return null;
+            } 
+        }
+
+        private void ProgressDissolve(float value)
+        {
+            StartCoroutine(DissolveRoutine(value));
+        }
+        
+        public void Show()
+        {
+            ProgressDissolve(-1);
+        }
+
+        public void Hide()
+        {
+            ProgressDissolve(1);
         }
 
         private void Dispose()

@@ -1,6 +1,7 @@
 ﻿using System;
 using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.Craft.Dolls;
 using VoodooChild._Source.ItemView;
 
 namespace VoodooChild._Source.Craft.CraftStates
@@ -10,11 +11,14 @@ namespace VoodooChild._Source.Craft.CraftStates
         [SerializeField] private Transform mountingPoint;
         private CameraHand _cameraHand;
         
+        private DollView _dollView;
+        
         public static event Action OnRitualCompleted;
 
         protected override void Awake()
         {
             base.Awake();
+            _dollView = FindAnyObjectByType<DollView>();
             _cameraHand = FindAnyObjectByType<CameraHand>();
         }
 
@@ -23,7 +27,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             InteractTriggered();
             _cameraHand.PickDown(mountingPoint);
             Deactivate();
-            // start FX
+            _dollView.Hide();
             OnRitualCompleted?.Invoke();
         }
     }
