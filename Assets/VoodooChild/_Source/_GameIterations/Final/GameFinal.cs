@@ -16,6 +16,7 @@ namespace VoodooChild._Source._GameIterations.Final
 
         public void Release()
         {
+            Debug.Log("Final Release");
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             BlackScreen.SetActive(false);

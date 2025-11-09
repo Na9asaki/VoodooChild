@@ -26,9 +26,16 @@ namespace VoodooChild._Source._GameIterations
         {
         }
 
+        public override void Activate()
+        {
+            base.Activate();
+            objectProvider.Activate();
+        }
+
         public override void OnClick()
         {
             RuntimeManager.PlayOneShot(watchSignalEvent, transform.position);
+            objectProvider.Deactivate();
             Deactivate();
             _daySystem.ResetDay();
         }

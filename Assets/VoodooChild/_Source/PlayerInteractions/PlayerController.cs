@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using VoodooChild._Source._GameIterations;
 
 namespace VoodooChild._Source.PlayerInteractions
 {
@@ -64,7 +65,6 @@ namespace VoodooChild._Source.PlayerInteractions
         {
             if (playerInteract.EnteredInteractable is IClickable || playerInteract.EnteredInteractable == null) return;
             playerInteract.EnteredInteractable.Interact();
-            Debug.Log("Entered interactable:" + playerInteract.EnteredInteractable.GetType().Name + " With" + playerInteract.EnteredInteractable.CanControlBlockRequired);
             if (playerInteract.EnteredInteractable.CanControlBlockRequired)
             {
                 SetControllerActive(false);
@@ -96,12 +96,14 @@ namespace VoodooChild._Source.PlayerInteractions
         private void OnEnable()
         {
             _inputActions.Controlls.Interaction.started += OnInteract;
+            DaySystem.OnDayReseted += Set;
             _inputActions.Enable();
         }
 
         private void OnDisable()
         {
             _inputActions.Controlls.Interaction.started -= OnInteract;
+            DaySystem.OnDayReseted -= Set;
             _inputActions.Disable();
         }
 

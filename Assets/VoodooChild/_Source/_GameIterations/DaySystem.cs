@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using UnityEngine;
 using VoodooChild._Source.Orders;
 
@@ -9,11 +10,13 @@ namespace VoodooChild._Source._GameIterations
         [SerializeField] private OrderSystem orderSystem;
         [SerializeField] private NewsPaper newsPaper;
         [SerializeField] private Animator blackScreen;
+        [SerializeField] private float blackScreenDelay = 1f;
 
         public static event Action OnDayReseted;
 
-        public void ResetDay()
+        private IEnumerator ResetDayRoutine()
         {
+            yield return new WaitForSeconds(blackScreenDelay/2);
             var cleanup =
                 FindObjectsByType<DailyCleanupTag>(FindObjectsInactive.Include, FindObjectsSortMode.InstanceID);
             foreach (var clean in cleanup)
@@ -22,9 +25,16 @@ namespace VoodooChild._Source._GameIterations
             }
             
             newsPaper.GenerateNewsPaper();
-            blackScreen.SetTrigger("Activate");
+            
+            yield return new WaitForSeconds(blackScreenDelay/2);
             orderSystem.GiveOrder();
             OnDayReseted?.Invoke();
+        }
+        
+        public void ResetDay()
+        {
+            blackScreen.SetTrigger("Activate");
+            StartCoroutine(ResetDayRoutine());
         }
     }
 }

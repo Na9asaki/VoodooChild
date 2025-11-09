@@ -12,12 +12,14 @@ namespace VoodooChild._Source.Craft.CraftStates
         private CameraHand _cameraHand;
         
         private DollView _dollView;
+        private Transform _player;
         
         public static event Action OnRitualCompleted;
 
         protected override void Awake()
         {
             base.Awake();
+            _player = FindAnyObjectByType<CharacterController>().transform;
             _dollView = FindAnyObjectByType<DollView>();
             _cameraHand = FindAnyObjectByType<CameraHand>();
         }
@@ -25,6 +27,9 @@ namespace VoodooChild._Source.Craft.CraftStates
         public override void Interact()
         {
             InteractTriggered();
+            Vector3 direction = (mountingPoint.position - _player.position);
+            direction.y = 0;
+            mountingPoint.forward = direction;
             _cameraHand.PickDown(mountingPoint);
             Deactivate();
             _dollView.Hide();

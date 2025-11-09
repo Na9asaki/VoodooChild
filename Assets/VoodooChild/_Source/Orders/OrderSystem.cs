@@ -19,6 +19,7 @@ namespace VoodooChild._Source.Orders
         [SerializeField] private Vector2 timeToGiveNextOrder;
 
         public UnityEvent OnOrderGived;
+        public UnityEvent OnOrdersCompletedEvent;
         public static event Action OnOrdersCompleted;
         
         public Order Current { get; private set; }
@@ -45,6 +46,7 @@ namespace VoodooChild._Source.Orders
                 else
                 {
                     OnOrdersCompleted?.Invoke();
+                    OnOrdersCompletedEvent?.Invoke();
                 }
             }
         }
