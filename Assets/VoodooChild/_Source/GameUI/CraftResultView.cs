@@ -60,6 +60,12 @@ namespace VoodooChild._Source.GameUI
 
         private void OnChangeView(BuffCategory category, float value)
         {
+            if (!gameObject.activeSelf)
+            {
+                pentagon.values[(int)category] = value;
+                return;
+            }
+            
             if (_categoriesCoroutines[category] != null)
             {
                 StopCoroutine(_categoriesCoroutines[category]);
