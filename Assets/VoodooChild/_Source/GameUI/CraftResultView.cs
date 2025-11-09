@@ -75,6 +75,14 @@ namespace VoodooChild._Source.GameUI
                 pentagon.values[(int)category], value, category));
         }
 
+        public void Reset()
+        {
+            for (int i = 0; i < Enum.GetValues(typeof(BuffCategory)).Length; i++)
+            {
+                pentagon.values[(int)(BuffCategory)i] = 0.5f;
+            }
+        }
+
         private void OnDestroy()
         {
             _workshop.OnInteract -= Show;

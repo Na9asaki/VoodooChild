@@ -3,6 +3,7 @@ using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Craft.Dolls;
 using VoodooChild._Source.FX.Doll;
+using VoodooChild._Source.GameUI;
 
 namespace VoodooChild._Source.Craft.CraftStates
 {
@@ -13,6 +14,7 @@ namespace VoodooChild._Source.Craft.CraftStates
         private DollView _dollView;
         
         private RagdollView _ragdoll;
+        private CraftResultView _craftResultView;
         
         private Vector3 _dollPosition;
         private Quaternion _dollRotation;
@@ -24,6 +26,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             _doll = doll;
             _dollView = doll.GetComponent<DollView>();
             _ragdoll = _doll.GetComponent<RagdollView>();
+            _craftResultView = Object.FindAnyObjectByType<CraftResultView>();
             _dollPosition = doll.localPosition;
             _dollRotation = doll.localRotation;
         }
@@ -38,6 +41,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             _doll.SetParent(_dollPlaced);
             _doll.localPosition = _dollPosition;
             _doll.localRotation = _dollRotation;
+            _craftResultView.Reset();
         }
     }
 }
