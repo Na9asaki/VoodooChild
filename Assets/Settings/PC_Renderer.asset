@@ -16,14 +16,14 @@ MonoBehaviour:
   renderInSceneView: 1
   renderPassEvent: 600
   settings:
-    fogDownsampleLevel: 3
+    fogDownsampleLevel: 1
     fogMaterial: {fileID: 2100000, guid: 10d77fea58680bd4497eec1c177490b2, type: 2}
     depthMaterial: {fileID: -876546973899608171, guid: 5979ae1d165bf3b43b744dea5e65b2b7, type: 3}
     compositeMaterial: {fileID: -876546973899608171, guid: 59432b8f83767bd469b7fd33ee404dbe, type: 3}
     compositeMaterialColourTextureName: _ColourTexture
     compositeMaterialFogTextureName: _FogTexture
     compositeMaterialDepthTextureName: _DepthTexture
-    renderTextureQuality: 0
+    renderTextureQuality: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111,16 +111,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f62c9c65cf3354c93be831c8bc075510, type: 3}
   m_Name: ScreenSpaceAmbientOcclusion
   m_EditorClassIdentifier: 
-  m_Active: 0
+  m_Active: 1
   m_Settings:
     AOMethod: 1
-    Downsample: 1
-    AfterOpaque: 1
+    Downsample: 0
+    AfterOpaque: 0
     Source: 1
     NormalSamples: 1
-    Intensity: 3.33
+    Intensity: 2.64
     DirectLightingStrength: 0.244
-    Radius: 0.1
+    Radius: 0.08
     Samples: 1
     BlurQuality: 0
     Falloff: 1000
