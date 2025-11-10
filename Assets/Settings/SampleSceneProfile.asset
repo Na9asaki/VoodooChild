@@ -65,7 +65,7 @@ MonoBehaviour:
     m_Value: 0
   contrast:
     m_OverrideState: 1
-    m_Value: 7
+    m_Value: -9
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 1, g: 0.9292453, b: 0.9959946, a: 1}
@@ -121,7 +121,7 @@ MonoBehaviour:
     m_Value: {x: 1, y: 0.9891023, z: 0.93831843, w: 0}
   gamma:
     m_OverrideState: 1
-    m_Value: {x: 0.9937522, y: 0.97457165, z: 1, w: 0.039525688}
+    m_Value: {x: 1, y: 0.9886077, z: 0.8349717, w: 0.039525688}
   gain:
     m_OverrideState: 1
     m_Value: {x: 1, y: 0.9907718, z: 0.9268439, w: 0.05928853}
@@ -290,10 +290,10 @@ MonoBehaviour:
     m_Value: {x: 1, y: 0.8852714, z: 0.9915331, w: -0.1220339}
   midtones:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.98138976, z: 0.75853735, w: 0.027118644}
+    m_Value: {x: 1, y: 0.98138976, z: 0.75853735, w: 0.13900249}
   highlights:
-    m_OverrideState: 0
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_OverrideState: 1
+    m_Value: {x: 0.93665653, y: 0.95007414, z: 1, w: 0}
   shadowsStart:
     m_OverrideState: 0
     m_Value: 0

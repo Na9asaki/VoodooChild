@@ -4,7 +4,15 @@
     {
         LeftHand,
         RightHand,
+        RightArmPit,
+        LeftArmPit,
+        LeftFoot,
+        RightFoot,
+        Head,
+        TopHead,
+        Eye,
+        Neck,
+        Stomach,
         Body,
-        Head
     }
 }
