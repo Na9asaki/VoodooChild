@@ -32,7 +32,7 @@ namespace VoodooChild._Source.Craft.AbstractClasses
             _isActive = false;
             foreach (var key in CurrentCategoriesPoints.Keys)
             {
-                ctx.VectorResult.Set(key, ctx.VectorResult.Get(key) + BaseCategoriesPoints[key]);
+                ctx.VectorResult.Set(key, ctx.VectorResult.Get(key) + CurrentCategoriesPoints[key]);
             }
             OnPartAdded?.Invoke(this);
         }

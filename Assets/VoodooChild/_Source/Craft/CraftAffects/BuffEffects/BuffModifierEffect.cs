@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
 
 namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
@@ -9,10 +10,11 @@ namespace VoodooChild._Source.Craft.CraftAffects.BuffEffects
         [SerializeField] private float modifier;
         public override void Affect(CraftBuff ctx)
         {
-            foreach (var key in ctx.CurrentCategoriesPoints.Keys)
-            {
-                ctx.CurrentCategoriesPoints[key] *= modifier;
-            }
+            var newValues = new Dictionary<BuffCategory, float>();
+            foreach (var pair in ctx.CurrentCategoriesPoints)
+                newValues[pair.Key] = pair.Value * modifier;
+
+            ctx.CurrentCategoriesPoints = newValues;
         }
     }
 }
