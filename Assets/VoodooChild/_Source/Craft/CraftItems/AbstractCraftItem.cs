@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using VoodooChild._Source.Craft.AbstractClasses;
+using VoodooChild._Source.GameUI;
 
 namespace VoodooChild._Source.Craft.CraftItems
 {
-    public abstract class AbstractCraftItem<T> : ScriptableObject, IAffectsContainer where T : AffectScriptableObject
+    public abstract class AbstractCraftItem<T> : ScriptableObject, IDescribable, IAffectsContainer where T : AffectScriptableObject
     {
         [Serializable]
         public struct CategoryPoints
@@ -22,5 +23,7 @@ namespace VoodooChild._Source.Craft.CraftItems
         {
             return Affects.Select(x => x as AffectScriptableObject).ToList();
         }
+        public BuffCategory[] Categories => CategoriesPoints.Select(x => x.Category).ToArray();
+        public float[] Points => CategoriesPoints.Select(x => x.Points).ToArray();
     }
 }

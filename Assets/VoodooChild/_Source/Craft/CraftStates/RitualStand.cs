@@ -29,7 +29,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             InteractTriggered();
             Vector3 direction = (mountingPoint.position - _player.position);
             direction.y = 0;
-            mountingPoint.forward = direction;
+            mountingPoint.forward = -direction;
             _cameraHand.PickDown(mountingPoint);
             Deactivate();
             _dollView.Hide();
