@@ -17,6 +17,7 @@ namespace VoodooChild._Source.PlayerInteractions
             var ray =  _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             if (Physics.Raycast(ray, out RaycastHit hit, Distance, LayerMask))
             {
+                if (Owner != null) return;
                 var clickable = hit.collider.GetComponent<IClickable>();
                 clickable?.OnHoverEnter();
                 Owner = clickable;

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using VoodooChild._Source.PlayerInteractions;
 
 namespace VoodooChild._Source.AbstractClasses
@@ -6,6 +7,10 @@ namespace VoodooChild._Source.AbstractClasses
     public abstract class ItemProvider : AbstractObjectProvider, IClickable
     {
         [SerializeField] protected AbstractObjectProvider objectProvider;
+
+        public event Action OnHoverEntered;
+        public event Action OnHoverExited;
+        
         protected override void Awake()
         {
             base.Awake();
@@ -31,9 +36,15 @@ namespace VoodooChild._Source.AbstractClasses
             }
         }
 
-        public abstract void OnHoverEnter();
+        public virtual void OnHoverEnter()
+        {
+            OnHoverEntered?.Invoke();
+        }
 
-        public abstract void OnHoverExit();
+        public virtual void OnHoverExit()
+        {
+            OnHoverExited?.Invoke();
+        }
 
         public abstract void OnClick();
     }

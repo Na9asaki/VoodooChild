@@ -23,6 +23,9 @@ namespace VoodooChild._Source.Craft.CraftItems
         {
             return Affects.Select(x => x as AffectScriptableObject).ToList();
         }
+
+        [field: SerializeField] public string Name { get; private set; }
+        [field: SerializeField] public string Description { get; private set; }
         public BuffCategory[] Categories => CategoriesPoints.Select(x => x.Category).ToArray();
         public float[] Points => CategoriesPoints.Select(x => x.Points).ToArray();
     }

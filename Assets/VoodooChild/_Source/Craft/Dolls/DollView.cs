@@ -99,15 +99,15 @@ namespace VoodooChild._Source.Craft.Dolls
 
         private IEnumerator DissolveRoutine(float targetValue)
         {
-            float startValue = meshRenderers[0].material.GetFloat(shaderDissolveProgressParameter);
+            float startValue = meshRenderers[0].sharedMaterial.GetFloat(shaderDissolveProgressParameter);
             float t = 0;
             while (t < dissolveDuration)
             {
                 float value =  Mathf.Lerp(startValue, targetValue, t / dissolveDuration);
-                
-                foreach (var meshRenderer in meshRenderers)
+
+                foreach (var renderer in meshRenderers)
                 {
-                    meshRenderer.material.SetFloat(shaderDissolveProgressParameter, value);
+                    renderer.sharedMaterial.SetFloat(shaderDissolveProgressParameter, value);
                 }
                 
                 t += Time.deltaTime;

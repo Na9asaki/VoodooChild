@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.Craft.View;
 using VoodooChild._Source.FX.Doll;
 using VoodooChild._Source.ItemView;
 using VoodooChild._Source.PlayerInteractions;
@@ -9,11 +10,12 @@ namespace VoodooChild._Source.Craft.CraftStates
 {
     public class RitualCraftState : CraftState
     {
-        private ObjectProvider _ritualStand;
-        private ObjectProvider _doll;
-        private ObjectProvider _workshop;
-        private CameraHand _cameraHand;
-        private RagdollView _ragdoll;
+        private readonly ObjectProvider _ritualStand;
+        private readonly ObjectProvider _doll;
+        private readonly ObjectProvider _workshop;
+        private readonly CameraHand _cameraHand;
+        private readonly RagdollView _ragdoll;
+        private readonly BuffSelectionEntryView  _view;
         
         public RitualCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider[] trigger,
             ObjectProvider ritualStand, ObjectProvider doll) : base(machine, providers, trigger)
@@ -23,6 +25,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             _ragdoll = _doll.GetComponent<RagdollView>();
             _workshop = Object.FindAnyObjectByType<Workshop>();
             _cameraHand = Object.FindAnyObjectByType<CameraHand>();
+            _view = Object.FindAnyObjectByType<BuffSelectionEntryView>();
         }
 
         public override void Enter()
@@ -31,7 +34,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             {
                 provider.Deactivate();
             }
-            
+            _view.Hide();
             _machine.MoveTo<RitualCraftState>();
             _ritualStand.Activate();
             _cameraHand.PickUp(_doll.transform);

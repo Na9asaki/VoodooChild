@@ -51,17 +51,17 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AlphaModifier: 0.04
-    - _CameraDistanceAlphaBlend: 0.07
-    - _Diffusion: 0
-    - _EdgeFade: 0.08
-    - _FadePower: 76.99
-    - _Height: 7.78
+    - _AlphaModifier: 20
+    - _CameraDistanceAlphaBlend: 1
+    - _Diffusion: 0.01
+    - _EdgeFade: 0
+    - _FadePower: -6.38
+    - _Height: 3.79
     - _ParticlesSpeed: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Width: 0
     m_Colors:
-    - _MainColor: {r: 0.98039216, g: 0.09803918, b: 0.8811176, a: 0}
+    - _MainColor: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
