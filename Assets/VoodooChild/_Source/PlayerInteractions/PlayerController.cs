@@ -70,6 +70,7 @@ namespace VoodooChild._Source.PlayerInteractions
                 SetControllerActive(false);
                 _currentInteractable = playerInteract.EnteredInteractable;
                 _currentInteractable.OnDestroyed += Set;
+                _currentInteractable.OnDeactivated += Set;
                 playerInteract.SetClick();
                 _inputActions.Controlls.Click.started += OnClick;
             }
@@ -78,6 +79,7 @@ namespace VoodooChild._Source.PlayerInteractions
         public void Set()
         {
             _currentInteractable.OnDestroyed -= Set;
+            _currentInteractable.OnDeactivated -= Set;
             _currentInteractable.Cancel();
             _currentInteractable = null;
             SetControllerActive(true);

@@ -15,6 +15,8 @@ namespace VoodooChild._Source.AbstractClasses
         public UnityEvent OnCancelEvent;
         
         public event Action OnDestroyed;
+        public event Action OnDeactivated;
+        public event Action OnActivated;
         public event Action OnInteract;
         public event Action OnCancel;
 
@@ -32,12 +34,14 @@ namespace VoodooChild._Source.AbstractClasses
 
         public virtual void Deactivate()
         {
+            OnDeactivated?.Invoke();
             OnDeactivate?.Invoke();
             _collider.enabled = false;
         }
 
         public virtual void Activate()
         {
+            OnActivated?.Invoke();
             OnActivate.Invoke();
             _collider.enabled = true;
         }

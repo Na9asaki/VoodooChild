@@ -107,7 +107,7 @@ namespace VoodooChild._Source.Craft.Dolls
 
                 foreach (var renderer in meshRenderers)
                 {
-                    renderer.sharedMaterial.SetFloat(shaderDissolveProgressParameter, value);
+                    renderer.material.SetFloat(shaderDissolveProgressParameter, value);
                 }
                 
                 t += Time.deltaTime;

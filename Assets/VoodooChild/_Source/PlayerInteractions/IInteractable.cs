@@ -6,6 +6,8 @@ namespace VoodooChild._Source.PlayerInteractions
     {
         public bool CanControlBlockRequired { get; set; }
         public event Action OnDestroyed;
+        public event Action OnDeactivated;
+        public event Action OnActivated;
         public void Interact();
         public void Cancel();
     }

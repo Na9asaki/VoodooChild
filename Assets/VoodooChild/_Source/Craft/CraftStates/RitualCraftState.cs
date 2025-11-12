@@ -34,17 +34,12 @@ namespace VoodooChild._Source.Craft.CraftStates
             {
                 provider.Deactivate();
             }
+            _workshop.Deactivate();
             _view.Hide();
             _machine.MoveTo<RitualCraftState>();
             _ritualStand.Activate();
             _cameraHand.PickUp(_doll.transform);
             _ragdoll.SetActive(true);
-        }
-
-        public override void Exit()
-        {
-            _workshop.Deactivate();
-            base.Exit();
         }
     }
 }

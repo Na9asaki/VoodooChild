@@ -25,6 +25,12 @@ namespace VoodooChild._Source.PlayerInteractions
             Cursor.visible = false;
         }
 
+        public override void Deactivate()
+        {
+            base.Deactivate();
+            DeactivateShop();
+        }
+
         public override void Interact()
         {
             InteractTriggered();
