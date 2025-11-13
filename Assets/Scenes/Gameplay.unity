@@ -11053,6 +11053,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 456456839}
   m_Mesh: {fileID: 6121590469811200223, guid: 623f3a6ca2dbca841b263ce33e5a73b0, type: 3}
+--- !u!23 &457611742 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -8385768591313978272, guid: c447424b10f5c344da5d8b432c4da531, type: 3}
+  m_PrefabInstance: {fileID: 621754569}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &462983075
 GameObject:
   m_ObjectHideFlags: 0
@@ -15415,6 +15420,7 @@ GameObject:
   - component: {fileID: 779177374}
   - component: {fileID: 779177373}
   - component: {fileID: 779177375}
+  - component: {fileID: 779177376}
   m_Layer: 7
   m_Name: Watch
   m_TagString: Untagged
@@ -15458,6 +15464,18 @@ MonoBehaviour:
       - m_Target: {fileID: 779177375}
         m_TargetAssemblyTypeName: VoodooChild._Source.ItemView.OutlineEffect, Assembly-CSharp
         m_MethodName: Show
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 779177376}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -15530,7 +15548,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2bde09d9d1647699c753c3af76c2b8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  meshRenderer: []
+  meshRenderer:
+  - {fileID: 1510220152}
+  - {fileID: 457611742}
+  - {fileID: 1284395020}
+--- !u!114 &779177376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779177371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1266841166
+      Data2: 1123984416
+      Data3: 2076833203
+      Data4: 1055961912
+    Path: event:/amb/2D/snd_watch_ signal
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &786174405
 GameObject:
   m_ObjectHideFlags: 0
@@ -18327,8 +18379,8 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1002189728}
   m_LocalRotation: {x: 0.41853443, y: -0, z: -0, w: 0.9082009}
-  m_LocalPosition: {x: 0, y: 0, z: 0.78}
-  m_LocalScale: {x: 0.0025933618, y: 0.0025933618, z: 0.0025933618}
+  m_LocalPosition: {x: 0, y: 0, z: 0.628}
+  m_LocalScale: {x: 0.0012409237, y: 0.0012409237, z: 0.0012409237}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 629932785}
@@ -18344,7 +18396,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 49.484, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: -0.26}
+  m_AnchoredPosition: {x: 0, y: -0.39}
   m_SizeDelta: {x: 717.1864, y: 588.2988}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1002189730
@@ -21277,6 +21329,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   body: {fileID: 4993247010017641814}
+--- !u!23 &1284395020 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -6442298374534657108, guid: c447424b10f5c344da5d8b432c4da531, type: 3}
+  m_PrefabInstance: {fileID: 621754569}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1292192942
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24431,6 +24488,11 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!23 &1510220152 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -8876640945237860682, guid: c447424b10f5c344da5d8b432c4da531, type: 3}
+  m_PrefabInstance: {fileID: 621754569}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1511176905
 GameObject:
   m_ObjectHideFlags: 0

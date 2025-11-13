@@ -20,12 +20,12 @@ MonoBehaviour:
   <ReputationModifier>k__BackingField: 3
   <CategoryTargets>k__BackingField:
   - category: 0
-    value: -0.3
+    value: 0.3
   - category: 1
-    value: -0.4
+    value: 0.4
   - category: 2
-    value: -0.2
+    value: 0.2
   - category: 3
-    value: -0.25
+    value: 0.25
   - category: 4
-    value: -0.1
+    value: 0.1
