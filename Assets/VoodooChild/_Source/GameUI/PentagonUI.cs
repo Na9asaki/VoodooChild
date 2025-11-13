@@ -100,12 +100,14 @@ public class PentagonUI : MaskableGraphic
     }
 
     // чтобы видеть изменения в редакторе и при изменении значений
+    #if UNITY_EDITOR
     protected override void OnValidate()
     {
         base.OnValidate();
         if (values == null || values.Length != 5) values = new float[5] { 1, 1, 1, 1, 1 };
         SetVerticesDirty();
     }
+    #endif
 
     void Update()
     {

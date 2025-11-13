@@ -21,7 +21,6 @@ namespace VoodooChild._Source.Craft.Dolls
             Buffs.Clear();
             HeatPoints = 0;
         }
-#if UNITY_EDITOR
         public void View()
         {
             string str = "";
@@ -32,5 +31,4 @@ namespace VoodooChild._Source.Craft.Dolls
             Debug.Log(str);
         }
     }
-#endif
 }

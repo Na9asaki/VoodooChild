@@ -7,7 +7,7 @@ namespace VoodooChild._Source.Craft.View
 {
     public class BuffSelectionEntryView : MonoBehaviour
     {
-        [SerializeField] private ConcreteItemProvider trigger;
+        [SerializeField] private ItemProvider trigger;
         [Header("Fogs")]
         [SerializeField] private float fadeDuration = 0.3f;
         [SerializeField] private Vector2 limitValues;
@@ -19,11 +19,17 @@ namespace VoodooChild._Source.Craft.View
         
         private Renderer[] _renderers;
         private MaterialPropertyBlock _fogProperties;
+        
+        private Vector3 _defaultPosition;
+        private Vector3 _openedPosition;
 
         private void Awake()
         {
             _renderers = GetComponentsInChildren<MeshRenderer>();
-
+            
+            _defaultPosition = drawerRoot.position;
+            _openedPosition = drawerRoot.position + drawerRoot.right * delta;
+            
             _fogProperties = new MaterialPropertyBlock();
             foreach (var renderer in _renderers)
             {
@@ -47,11 +53,9 @@ namespace VoodooChild._Source.Craft.View
             float drawerT = 0;
             
             float fadeTarget = isShow ? limitValues.x : limitValues.y;
-            float moveDirection = isShow ? 1f : -1f;
-            Vector3 endPosition = drawerRoot.position + drawerRoot.right * moveDirection * delta;
+            Vector3 endPosition = isShow ? _openedPosition : _defaultPosition;
             _renderers[0].GetPropertyBlock(_fogProperties);
             float startFadeValue = _fogProperties.GetFloat(shaderParameterName);
-            Debug.Log($"startFadeValue: {startFadeValue}  endFade: {fadeTarget}");
             Vector3 startPosition = drawerRoot.position;
 
             while (fogT < fadeDuration || drawerT < moveDuration)

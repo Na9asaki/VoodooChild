@@ -80,6 +80,16 @@ namespace VoodooChild._Source.Craft.Dolls
             return null;
         }
 
+        public void Repaint(Color color)
+        {
+            foreach (var renderer in meshRenderers)
+            {
+                renderer.GetPropertyBlock(_materialPropertyBlock);
+                _materialPropertyBlock.SetColor("_Color", color);
+                renderer.SetPropertyBlock(_materialPropertyBlock);
+            }
+        }
+
         public void Place(BuffPlacement placement, BuffProvider provider)
         {
             var key = GetFreeTransform(placement, provider);
@@ -123,8 +133,6 @@ namespace VoodooChild._Source.Craft.Dolls
                     _materialPropertyBlock.SetFloat(shaderDissolveProgressParameter, value);
                     renderer.SetPropertyBlock(_materialPropertyBlock);
                 }
-                
-                //_dissolveMaterial.SetFloat(shaderDissolveProgressParameter, value);
                 
                 t += Time.deltaTime;
                 yield return null;
