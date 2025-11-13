@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 031279de24a645b78c41aef1ea49aca6, type: 3}
+  m_Name: Base
+  m_EditorClassIdentifier: 
+  Affects:
+  - {fileID: 11400000, guid: edf71c93dca5b2c4abc8a7227b82541c, type: 2}
+  <HeatPoints>k__BackingField: 5
+  <CategoriesPoints>k__BackingField: []
+  <Name>k__BackingField: "\u041C\u0430\u0440\u043B\u044F"
+  <Description>k__BackingField: "\u041E\u0431\u044B\u0447\u043D\u0430\u044F \u0442\u043A\u0430\u043D\u044C"

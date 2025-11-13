@@ -54,6 +54,7 @@ namespace VoodooChild._Source.Craft.Dolls
         public void SetSnapshot(int coeffitientIndex, float value)
         {
             SnapshotVector[coeffitientIndex].Set(value);
+            Debug.Log($"value: {value} | {(SnapshotVector[coeffitientIndex].Value - CraftPointsConstraints.CategoryMinValues) / (CraftPointsConstraints.CategoryMaxValues - CraftPointsConstraints.CategoryMinValues)}");
             OnValueChanged?.Invoke((BuffCategory)coeffitientIndex, 
                 (SnapshotVector[coeffitientIndex].Value - CraftPointsConstraints.CategoryMinValues) 
                 / (CraftPointsConstraints.CategoryMaxValues - CraftPointsConstraints.CategoryMinValues));

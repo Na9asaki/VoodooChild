@@ -25,6 +25,9 @@ namespace VoodooChild._Source.Craft.Dolls
         
         private Dictionary<BuffPlacement, Dictionary<Transform, BuffProvider>> _buffProviders = 
             new Dictionary<BuffPlacement, Dictionary<Transform, BuffProvider>>();
+        
+        private Material _dissolveMaterial;
+        private MaterialPropertyBlock _materialPropertyBlock;
 
         private void Awake()
         {
@@ -35,6 +38,14 @@ namespace VoodooChild._Source.Craft.Dolls
                     _buffProviders[dollPart.placement] = new Dictionary<Transform, BuffProvider>();
                 }
                 _buffProviders[dollPart.placement][dollPart.mountingPoint] = null;
+                
+                _materialPropertyBlock = new MaterialPropertyBlock();
+                
+                /*_dissolveMaterial = new Material(meshRenderers[0].sharedMaterial);
+                foreach (var renderer in meshRenderers)
+                {
+                    renderer.material = _dissolveMaterial;
+                }*/
             }
         }
 
@@ -99,7 +110,8 @@ namespace VoodooChild._Source.Craft.Dolls
 
         private IEnumerator DissolveRoutine(float targetValue)
         {
-            float startValue = meshRenderers[0].sharedMaterial.GetFloat(shaderDissolveProgressParameter);
+            meshRenderers[0].GetPropertyBlock(_materialPropertyBlock);
+            float startValue = _materialPropertyBlock.GetFloat(shaderDissolveProgressParameter);
             float t = 0;
             while (t < dissolveDuration)
             {
@@ -107,8 +119,12 @@ namespace VoodooChild._Source.Craft.Dolls
 
                 foreach (var renderer in meshRenderers)
                 {
-                    renderer.material.SetFloat(shaderDissolveProgressParameter, value);
+                    renderer.GetPropertyBlock(_materialPropertyBlock);
+                    _materialPropertyBlock.SetFloat(shaderDissolveProgressParameter, value);
+                    renderer.SetPropertyBlock(_materialPropertyBlock);
                 }
+                
+                //_dissolveMaterial.SetFloat(shaderDissolveProgressParameter, value);
                 
                 t += Time.deltaTime;
                 yield return null;

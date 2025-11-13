@@ -14,6 +14,11 @@ namespace VoodooChild._Source.Craft.CraftAffects.MaterialEffects
 
         public override void Implement(DollContext ctx)
         {
+            for (int i = 0; i < ctx.VectorResult.SnapshotVector.Length; i++)
+            {
+                ctx.VectorResult.SetSnapshot(i,
+                    ctx.VectorResult.SnapshotVector[i].Value * multiplier);
+            }
         }
     }
 }

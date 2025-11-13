@@ -16,16 +16,20 @@ namespace VoodooChild._Source.Craft.View
         [SerializeField] private Transform drawerRoot;
         [SerializeField] private float moveDuration = 0.5f;
         [SerializeField] private float delta = 1f;
-        private Material _fogPlanes;
+        
+        private Renderer[] _renderers;
+        private MaterialPropertyBlock _fogProperties;
 
         private void Awake()
         {
-            var planes = GetComponentsInChildren<MeshRenderer>();
-            _fogPlanes = new Material(planes[0].sharedMaterial);
+            _renderers = GetComponentsInChildren<MeshRenderer>();
 
-            foreach (var plane in planes)
+            _fogProperties = new MaterialPropertyBlock();
+            foreach (var renderer in _renderers)
             {
-                plane.material = _fogPlanes;
+                renderer.GetPropertyBlock(_fogProperties);
+                _fogProperties.SetFloat(shaderParameterName, 1);
+                renderer.SetPropertyBlock(_fogProperties);
             }
             
             trigger.OnInteract += Show;
@@ -45,16 +49,22 @@ namespace VoodooChild._Source.Craft.View
             float fadeTarget = isShow ? limitValues.x : limitValues.y;
             float moveDirection = isShow ? 1f : -1f;
             Vector3 endPosition = drawerRoot.position + drawerRoot.right * moveDirection * delta;
-            
-            float startFadeValue = _fogPlanes.GetFloat(shaderParameterName);
+            _renderers[0].GetPropertyBlock(_fogProperties);
+            float startFadeValue = _fogProperties.GetFloat(shaderParameterName);
+            Debug.Log($"startFadeValue: {startFadeValue}  endFade: {fadeTarget}");
             Vector3 startPosition = drawerRoot.position;
 
             while (fogT < fadeDuration || drawerT < moveDuration)
             {
                 fogT += Time.deltaTime;
                 drawerT += Time.deltaTime;
-                
-                _fogPlanes.SetFloat(shaderParameterName, Mathf.Lerp(startFadeValue, fadeTarget, fogT /  fadeDuration));
+
+                foreach (var renderer in _renderers)
+                {
+                    renderer.GetPropertyBlock(_fogProperties);
+                    _fogProperties.SetFloat(shaderParameterName, Mathf.Lerp(startFadeValue, fadeTarget, fogT /  fadeDuration));
+                    renderer.SetPropertyBlock(_fogProperties);
+                }
                 drawerRoot.position = Vector3.Lerp(startPosition, endPosition, drawerT / moveDuration);
                 
                 yield return null;

@@ -78,9 +78,12 @@ namespace VoodooChild._Source.PlayerInteractions
 
         public void Set()
         {
-            _currentInteractable.OnDestroyed -= Set;
-            _currentInteractable.OnDeactivated -= Set;
-            _currentInteractable.Cancel();
+            if (_currentInteractable != null)
+            {
+                _currentInteractable.OnDestroyed -= Set;
+                _currentInteractable.OnDeactivated -= Set;
+                _currentInteractable.Cancel();
+            }
             _currentInteractable = null;
             SetControllerActive(true);
             playerInteract.SetFocus();

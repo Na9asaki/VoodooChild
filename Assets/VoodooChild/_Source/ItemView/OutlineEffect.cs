@@ -1,36 +1,35 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace VoodooChild._Source.ItemView
 {
     public class OutlineEffect : MonoBehaviour
     {
-        [SerializeField] private MeshRenderer[] _meshRenderer;
+        [SerializeField] private MeshRenderer[] meshRenderer;
 
-        private Material[] _material;
+        private MaterialPropertyBlock _materialPropertyBlock;
 
         private void Awake()
         {
-            _material = new  Material[_meshRenderer.Length];
-            for (int i = 0; i < _meshRenderer.Length; i++)
-            {
-                _material[i] = _meshRenderer[i].material;
-            }
+            _materialPropertyBlock = new MaterialPropertyBlock();
         }
 
         public void Show()
         {
-            for (int i = 0; i < _material.Length; i++)
+            for (int i = 0; i < meshRenderer.Length; i++)
             {
-                _material[i].SetFloat("_Fresnel_Multiplier", 1);
+                meshRenderer[i].GetPropertyBlock(_materialPropertyBlock);
+                _materialPropertyBlock.SetFloat("_Fresnel_Multiplier", 1);
+                meshRenderer[i].SetPropertyBlock(_materialPropertyBlock);
             }
         }
 
         public void Hide()
         {
-            for (int i = 0; i < _material.Length; i++)
+            for (int i = 0; i < meshRenderer.Length; i++)
             {
-                _material[i].SetFloat("_Fresnel_Multiplier", 0);
+                meshRenderer[i].GetPropertyBlock(_materialPropertyBlock);
+                _materialPropertyBlock.SetFloat("_Fresnel_Multiplier", 0);
+                meshRenderer[i].SetPropertyBlock(_materialPropertyBlock);
             }
         }
     }
