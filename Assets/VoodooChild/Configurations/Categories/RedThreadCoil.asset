@@ -15,7 +15,7 @@ MonoBehaviour:
   Affects: []
   <HeatPoints>k__BackingField: 0
   <CategoriesPoints>k__BackingField:
-  - Points: 0.2
+  - Points: -0.2
     Category: 1
   <Name>k__BackingField: "\u041A\u0440\u0430\u0441\u043D\u0430\u044F \u043D\u0438\u0442\u044C"
   <Description>k__BackingField: 

@@ -2,6 +2,7 @@
 using VoodooChild._Source.Craft.AbstractClasses;
 using VoodooChild._Source.Craft.Dolls;
 using VoodooChild._Source.Craft.View;
+using VoodooChild._Source.GameUI;
 
 namespace VoodooChild._Source.Craft
 {
@@ -45,6 +46,10 @@ namespace VoodooChild._Source.Craft
                     copy.Place();
                     _dollView.Place(copy.CraftItemSO.Placement, copy);
                     copy.ClickTriggered();
+                }
+                else
+                {
+                    HUD.PopupMessageUI.Show(HUD.TextsUI.SlotNotAvailableText);
                 }
             }
             else

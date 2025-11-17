@@ -16,7 +16,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f14516498c0f3a84cb7577afbbc3a775, type: 2}
   <HeatPoints>k__BackingField: 0
   <CategoriesPoints>k__BackingField:
-  - Points: 0.2
+  - Points: -0.2
     Category: 3
   - Points: -0.1
     Category: 2
