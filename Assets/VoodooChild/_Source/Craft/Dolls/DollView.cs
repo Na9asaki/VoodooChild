@@ -40,12 +40,22 @@ namespace VoodooChild._Source.Craft.Dolls
                 _buffProviders[dollPart.placement][dollPart.mountingPoint] = null;
                 
                 _materialPropertyBlock = new MaterialPropertyBlock();
-                
-                /*_dissolveMaterial = new Material(meshRenderers[0].sharedMaterial);
-                foreach (var renderer in meshRenderers)
-                {
-                    renderer.material = _dissolveMaterial;
-                }*/
+            }
+        }
+
+        public void SetOverlay()
+        {
+            foreach (var view in _views)
+            {
+                view.GetComponentInChildren<Renderer>().gameObject.layer = LayerMask.NameToLayer("BuffOverlay");
+            }
+        }
+
+        public void SetDefault()
+        {
+            foreach (var view in _views)
+            {
+                view.GetComponentInChildren<MeshRenderer>().gameObject.layer = LayerMask.NameToLayer("Default");
             }
         }
 

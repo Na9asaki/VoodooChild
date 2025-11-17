@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
+using VoodooChild._Source.Craft.Dolls;
 using VoodooChild._Source.Craft.View;
 using VoodooChild._Source.FX.Doll;
 using VoodooChild._Source.ItemView;
@@ -41,6 +42,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             _cameraHand.PickUp(_doll.transform);
             _ragdoll.SetActive(true);
             _doll.SetOverlay();
+            _doll.GetComponent<DollView>().SetOverlay();
         }
     }
 }

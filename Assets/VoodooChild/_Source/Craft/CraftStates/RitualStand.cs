@@ -33,6 +33,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             _cameraHand.PickDown(mountingPoint);
             Deactivate();
             _dollView.Hide();
+            _dollView.SetDefault();
             _dollView.GetComponent<Doll>().SetDefault();
             OnRitualCompleted?.Invoke();
         }
