@@ -74,6 +74,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   <CanControlBlockRequired>k__BackingField: 1
+  renderers:
+  - {fileID: 7140935098436702107}
+  - {fileID: 4281234397570986280}
+  - {fileID: 5805325316477915628}
   texts:
   - {fileID: 317949500324248395}
   - {fileID: 5352526717642449815}

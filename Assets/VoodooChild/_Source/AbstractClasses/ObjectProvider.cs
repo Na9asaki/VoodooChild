@@ -1,6 +1,7 @@
 ﻿using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using VoodooChild._Source.ItemView;
 using VoodooChild._Source.PlayerInteractions;
 
@@ -8,36 +9,32 @@ namespace VoodooChild._Source.AbstractClasses
 {
     public abstract class ObjectProvider : AbstractObjectProvider, IFocusable
     {
-        private MeshRenderer[] _renderers;
+        [SerializeField] private Renderer[] renderers;
         private CameraFocus _cameraFocus;
 
         protected override void Awake()
         {
             base.Awake();
             _cameraFocus = FindAnyObjectByType<CameraFocus>();
-            _renderers = GetComponentsInChildren<MeshRenderer>();
         }
 
-        private void SetOverlay(GameObject go)
+        public void SetOverlay()
         {
-            if (go.GetComponent<TMP_Text>())
-                go.layer = LayerMask.NameToLayer("TextOverlay");
-            else 
-                go.layer = LayerMask.NameToLayer("Overlay");
-
-            foreach (Transform tr in go.transform)
+            foreach (var renderer in renderers)
             {
-                SetOverlay(tr.gameObject);
+                if (renderer.GetComponent<TMP_Text>())
+                    renderer.gameObject.layer = LayerMask.NameToLayer("TextOverlay");
+                else 
+                    renderer.gameObject.layer = LayerMask.NameToLayer("Overlay");
             }
+            
         }
 
-        private void SetDefault(GameObject go)
+        public void SetDefault()
         {
-            go.layer = LayerMask.NameToLayer("Default");
-
-            foreach (Transform tr in go.transform)
+            foreach (var renderer in renderers)
             {
-                SetOverlay(tr.gameObject);
+                renderer.gameObject.layer = LayerMask.NameToLayer("Default");
             }
         }
 
@@ -51,20 +48,16 @@ namespace VoodooChild._Source.AbstractClasses
         {
             base.Interact();
             _cameraFocus.Place(transform);
-            foreach (var renderer in _renderers)
-            {
-                SetOverlay(renderer.gameObject);
-            }
+            if (renderers == null) return;
+            SetOverlay();
         }
 
         public override void Cancel()
         {
             base.Cancel();
             _cameraFocus.Remove();
-            foreach (var renderer in _renderers)
-            {
-                SetDefault(renderer.gameObject);
-            }
+            if (renderers == null) return;
+            SetDefault();
         }
         
         public void OnFocusEnter()

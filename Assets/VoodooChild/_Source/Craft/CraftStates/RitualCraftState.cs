@@ -40,6 +40,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             _ritualStand.Activate();
             _cameraHand.PickUp(_doll.transform);
             _ragdoll.SetActive(true);
+            _doll.SetOverlay();
         }
     }
 }

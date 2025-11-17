@@ -51,6 +51,9 @@ MonoBehaviour:
   OnActivate:
     m_PersistentCalls:
       m_Calls: []
+  OnDeactivate:
+    m_PersistentCalls:
+      m_Calls: []
   OnInteractEvent:
     m_PersistentCalls:
       m_Calls:
@@ -69,6 +72,10 @@ MonoBehaviour:
   OnCancelEvent:
     m_PersistentCalls:
       m_Calls: []
+  <CanControlBlockRequired>k__BackingField: 1
+  renderers:
+  - {fileID: 6611044831238320271}
+  - {fileID: 7252105580955605505}
   text: {fileID: 8291540665756509965}
   meshRenderer: {fileID: 6611044831238320271}
 --- !u!65 &1682586149977663667
