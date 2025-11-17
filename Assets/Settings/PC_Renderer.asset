@@ -58,7 +58,7 @@ MonoBehaviour:
   renderInSceneView: 1
   renderPassEvent: 600
   settings:
-    fogDownsampleLevel: 1
+    fogDownsampleLevel: 2
     fogMaterial: {fileID: 2100000, guid: 10d77fea58680bd4497eec1c177490b2, type: 2}
     depthMaterial: {fileID: -876546973899608171, guid: 5979ae1d165bf3b43b744dea5e65b2b7, type: 3}
     compositeMaterial: {fileID: -876546973899608171, guid: 59432b8f83767bd469b7fd33ee404dbe, type: 3}
