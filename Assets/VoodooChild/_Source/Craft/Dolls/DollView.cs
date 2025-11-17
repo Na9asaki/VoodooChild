@@ -72,6 +72,8 @@ namespace VoodooChild._Source.Craft.Dolls
                 yield return null;
             }
             obj.SetParent(target);
+            obj.localPosition = Vector3.zero;
+            obj.localRotation = Quaternion.identity;
         }
 
         private Transform GetFreeTransform(BuffPlacement placement, BuffProvider provider)
