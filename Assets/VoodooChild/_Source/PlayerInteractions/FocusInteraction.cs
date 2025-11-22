@@ -17,9 +17,12 @@ namespace VoodooChild._Source.PlayerInteractions
             if (Physics.Raycast(ray, out RaycastHit hit, Distance, LayerMask))
             {
                 var focusable = hit.collider.GetComponent<IFocusable>();
-                if (Owner == focusable) return;
-                focusable?.OnFocusEnter();
-                Owner = focusable;
+                if (Owner != focusable)
+                {
+                    (Owner as IFocusable)?.OnFocusExit();
+                    focusable?.OnFocusEnter();
+                    Owner = focusable;
+                }
             }
             else
             {

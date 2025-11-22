@@ -38,11 +38,13 @@ namespace VoodooChild._Source.AbstractClasses
 
         public virtual void OnHoverEnter()
         {
+            EnteredTriggered();
             OnHoverEntered?.Invoke();
         }
 
         public virtual void OnHoverExit()
         {
+            ExitedTriggered();
             OnHoverExited?.Invoke();
         }
 
