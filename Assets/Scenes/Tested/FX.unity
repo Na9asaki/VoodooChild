@@ -439,8 +439,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 996672677}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.008890761, y: -0.96101016, z: 0.27467504, w: 0.030563192}
-  m_LocalPosition: {x: 1.1386193, y: 2.071704, z: 1.1668627}
+  m_LocalRotation: {x: -0.012905633, y: -0.9843327, z: 0.08170088, w: -0.15571642}
+  m_LocalPosition: {x: -154.58768, y: 8.52022, z: -144.2612}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -522,7 +522,7 @@ VFXRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1112885271}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0

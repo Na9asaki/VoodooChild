@@ -33,7 +33,7 @@ Material:
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
-  m_LockedProperties: 
+  m_LockedProperties: _FresnelPower
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -52,12 +52,12 @@ Material:
     m_Ints: []
     m_Floats:
     - _AlphaClipping: 0
-    - _ClipThikness: -0.93
+    - _ClipThikness: -0.96
     - _FresnelPower: 1.81
     - _Power: 0.15
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Speed: 5.49
+    - _Speed: 8.86
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
