@@ -42,6 +42,15 @@ namespace VoodooChild._Source.FX.BuffsEffects
             }
         }
 
+        public void Clear()
+        {
+            foreach (var keyValue in _affects)
+            {
+                Destroy(keyValue.Value.gameObject);
+            }
+            _affects.Clear();
+        }
+
         public BuffAffectOther Create() =>  Instantiate(prefab);
     }
 }

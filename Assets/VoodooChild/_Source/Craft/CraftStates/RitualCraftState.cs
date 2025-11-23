@@ -3,6 +3,7 @@ using UnityEngine;
 using VoodooChild._Source.AbstractClasses;
 using VoodooChild._Source.Craft.Dolls;
 using VoodooChild._Source.Craft.View;
+using VoodooChild._Source.FX.BuffsEffects;
 using VoodooChild._Source.FX.Doll;
 using VoodooChild._Source.ItemView;
 using VoodooChild._Source.PlayerInteractions;
@@ -17,6 +18,7 @@ namespace VoodooChild._Source.Craft.CraftStates
         private readonly CameraHand _cameraHand;
         private readonly RagdollView _ragdoll;
         private readonly BuffSelectionEntryView  _view;
+        private readonly BuffFXGenerator _generator;
         
         public RitualCraftState(CraftStateMachine machine, List<ItemProvider> providers, AbstractObjectProvider[] trigger,
             ObjectProvider ritualStand, ObjectProvider doll) : base(machine, providers, trigger)
@@ -26,6 +28,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             _ragdoll = _doll.GetComponent<RagdollView>();
             _workshop = Object.FindAnyObjectByType<Workshop>();
             _cameraHand = Object.FindAnyObjectByType<CameraHand>();
+            _generator = Object.FindAnyObjectByType<BuffFXGenerator>();
             _view = Object.FindAnyObjectByType<BuffSelectionEntryView>();
         }
 
@@ -35,6 +38,7 @@ namespace VoodooChild._Source.Craft.CraftStates
             {
                 provider.Deactivate();
             }
+            _generator.Clear();
             _workshop.Deactivate();
             _view.Hide();
             _machine.MoveTo<RitualCraftState>();

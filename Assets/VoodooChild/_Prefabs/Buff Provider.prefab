@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 7342964443833079073}
   - component: {fileID: 7899569434336515465}
   - component: {fileID: 5640423782745402604}
-  m_Layer: 0
+  - component: {fileID: 7776588175136904253}
+  m_Layer: 7
   m_Name: Buff Provider
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
@@ -62,6 +63,7 @@ MonoBehaviour:
   objectProvider: {fileID: 0}
   <CraftItemSO>k__BackingField: {fileID: 11400000, guid: e8f0d5451ab2b4149816ab6f5fe3667e, type: 2}
   providerView: {fileID: 0}
+  prefab: {fileID: 0}
 --- !u!65 &5640423782745402604
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -83,6 +85,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.07, y: 0.04, z: 0.23309362}
   m_Center: {x: 0.00000015813914, y: 0, z: -0.11345313}
+--- !u!114 &7776588175136904253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1410039515481337489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2bde09d9d1647699c753c3af76c2b8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meshRenderer:
+  - {fileID: 4131538319799237796}
+  canFindRenderersInChildrenAndParent: 0
 --- !u!1 &2479879996229129283
 GameObject:
   m_ObjectHideFlags: 0
