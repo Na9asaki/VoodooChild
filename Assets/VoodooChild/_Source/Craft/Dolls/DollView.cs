@@ -124,6 +124,7 @@ namespace VoodooChild._Source.Craft.Dolls
             {
                 if (buffProvider.Value == provider)
                 {
+                    _views.Remove(provider.gameObject);
                     _buffProviders[(provider.CraftItemSO).Placement][buffProvider.Key] = null;
                     Destroy(provider.gameObject);
                     return;
