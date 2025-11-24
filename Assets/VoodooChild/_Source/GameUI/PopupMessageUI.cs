@@ -1,36 +1,22 @@
-﻿using System.Collections;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 
 namespace VoodooChild._Source.GameUI
 {
-    public class PopupMessageUI : MonoBehaviour
+    public class PopupMessageUI : BasePopup
     {
         [SerializeField] private GameObject popupPanel;
         [SerializeField] private TMP_Text popupText;
-        [SerializeField] private float duration = 1f;
-        
-        private Coroutine _fadeCoroutine;
-
-        private IEnumerator FadeRoutine()
+        private void Awake()
         {
-            yield return new WaitForSeconds(duration);
-            Hide();
-            _fadeCoroutine = null;
+            Initialize(popupPanel.GetComponent<CanvasGroup>());
+            autoHide = true;
         }
-
+        
         public void Show(string message)
         {
-            popupPanel.SetActive(true);
             popupText.text = message;
-            if (_fadeCoroutine != null) StopCoroutine(_fadeCoroutine);
-            _fadeCoroutine = StartCoroutine(FadeRoutine());
+            Fade(1);
         }
-
-        private void Hide()
-        {
-            popupPanel.SetActive(false);
-        }
-
     }
 }

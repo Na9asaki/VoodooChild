@@ -21,7 +21,6 @@ namespace VoodooChild._Source.Tutorials
 
             while (_phrases.Count > 0)
             {
-                Debug.Log(_phrases.Count);
                 StringBuilder sbPhrase = new StringBuilder(_phrases.Dequeue());
                 int symbolIndex = 0;
                 sbTypingPhrase.Clear();
