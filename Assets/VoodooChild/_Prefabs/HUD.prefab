@@ -275,7 +275,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u044B\u0444\u0432\u0444\u044B\u0432\u0444\u044B\u0432\u044B\u0444"
+  m_text: "\u044B\u0444\u0432\u0444\u044B\u0432\u0444\u044B\u0432\u044B\u0444 <sprite=0>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3272366d8cac83a45a4d8c2f16203e2c, type: 2}
   m_sharedMaterial: {fileID: 3306307203853864645, guid: 3272366d8cac83a45a4d8c2f16203e2c, type: 2}
@@ -294,7 +294,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: e186442a3ccafc5459f93526e234615a, type: 2}
+  m_spriteAsset: {fileID: 11400000, guid: 1b4dcdae2a2a9d24d899898a0df0f7c8, type: 2}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
