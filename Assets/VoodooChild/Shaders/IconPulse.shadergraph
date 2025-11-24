@@ -1649,7 +1649,7 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"cdfa01e3a415d9942abdbe9da693ef7f\",\"type\":3}}",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"1111bfc1ce103c248a7b285a9cc865cb\",\"type\":3}}",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -2384,9 +2384,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1250.0,
-            "y": -275.9999694824219,
-            "width": 207.9998779296875,
+            "x": -1504.9998779296875,
+            "y": -282.0000305175781,
+            "width": 208.0,
             "height": 433.0
         }
     },
@@ -2961,10 +2961,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1450.0001220703125,
-            "y": -59.99997329711914,
-            "width": 115.0001220703125,
-            "height": 33.999935150146487
+            "x": -1704.999755859375,
+            "y": -66.00003814697266,
+            "width": 114.9998779296875,
+            "height": 34.0000114440918
         }
     },
     "m_Slots": [

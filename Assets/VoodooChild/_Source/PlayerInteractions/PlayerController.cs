@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using VoodooChild._Source._GameIterations;
+using VoodooChild._Source.GameUI;
 
 namespace VoodooChild._Source.PlayerInteractions
 {
@@ -67,6 +68,7 @@ namespace VoodooChild._Source.PlayerInteractions
             playerInteract.EnteredInteractable.Interact();
             if (playerInteract.EnteredInteractable.CanControlBlockRequired)
             {
+                HUD.InteractionUI.Hide();
                 SetControllerActive(false);
                 _currentInteractable = playerInteract.EnteredInteractable;
                 _currentInteractable.OnDestroyed += Set;
