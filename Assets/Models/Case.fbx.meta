@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Case
+    second: {fileID: 2100000, guid: e61c911a1676249438aa178e80359843, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: No Name
     second: {fileID: 2100000, guid: d3de0842cb4a7be4da719208d19c794d, type: 2}
   materials:
