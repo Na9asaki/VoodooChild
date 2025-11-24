@@ -9,7 +9,6 @@ namespace VoodooChild._Source.Craft
     public class BuffProvider : CraftItemProvider<BuffCraftSo, BuffAffectScriptableObject>
     {
         [SerializeField] private BuffProviderView providerView;
-        [SerializeField] private BuffProvider prefab;
         public bool IsPlaced { get; private set; }
 
         private Doll _doll;
@@ -43,9 +42,8 @@ namespace VoodooChild._Source.Craft
             {
                 if (_dollView.CanPlace(this))
                 {
-                    var copy = Instantiate(prefab);
+                    var copy = Instantiate(this);
                     copy.Place();
-                    copy.Activate();
                     _dollView.Place(copy.CraftItemSO.Placement, copy);
                     copy.ClickTriggered();
                 }

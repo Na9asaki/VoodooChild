@@ -47,7 +47,6 @@ namespace VoodooChild._Source.Craft.Dolls
         {
             foreach (var view in _views)
             {
-                Debug.Log(view.name);
                 view.GetComponentInChildren<Renderer>().gameObject.layer = LayerMask.NameToLayer("BuffOverlay");
             }
         }
@@ -124,7 +123,6 @@ namespace VoodooChild._Source.Craft.Dolls
             {
                 if (buffProvider.Value == provider)
                 {
-                    _views.Remove(provider.gameObject);
                     _buffProviders[(provider.CraftItemSO).Placement][buffProvider.Key] = null;
                     Destroy(provider.gameObject);
                     return;
@@ -174,7 +172,6 @@ namespace VoodooChild._Source.Craft.Dolls
             {
                 Destroy(obj);
             }
-            _views.Clear();
         }
 
         private void OnEnable()

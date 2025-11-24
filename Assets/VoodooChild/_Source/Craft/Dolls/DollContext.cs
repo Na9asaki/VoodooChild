@@ -23,6 +23,12 @@ namespace VoodooChild._Source.Craft.Dolls
         }
         public void View()
         {
+            string str = "";
+            foreach (var value in VectorResult.SnapshotVector)
+            {
+                str += value.Value + " ";
+            }
+            Debug.Log(str);
         }
     }
 }

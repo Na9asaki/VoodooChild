@@ -19,8 +19,6 @@ namespace VoodooChild._Source.AbstractClasses
         public event Action OnActivated;
         public event Action OnInteract;
         public event Action OnCancel;
-        public event Action OnEntered;
-        public event Action OnExited;
 
         [field: SerializeField] public bool CanControlBlockRequired { get; set; } = true;
 
@@ -46,16 +44,6 @@ namespace VoodooChild._Source.AbstractClasses
             OnActivated?.Invoke();
             OnActivate.Invoke();
             _collider.enabled = true;
-        }
-
-        protected void EnteredTriggered()
-        {
-            OnEntered?.Invoke();
-        }
-
-        protected void ExitedTriggered()
-        {
-            OnExited?.Invoke();
         }
 
         protected void InteractTriggered()

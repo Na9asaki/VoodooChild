@@ -185,19 +185,19 @@ VisualEffect:
   m_PropertySheet:
     m_Float:
       m_Array:
-      - m_Value: 0.13
+      - m_Value: 0.02
         m_Name: Thikness
         m_Overridden: 1
-      - m_Value: 0.1
+      - m_Value: 1
         m_Name: Speed
         m_Overridden: 1
-      - m_Value: -0.03
+      - m_Value: 0.17
         m_Name: NoisePower
         m_Overridden: 1
-      - m_Value: 0.42
+      - m_Value: 0.8
         m_Name: Roughness
         m_Overridden: 1
-      - m_Value: 0.67
+      - m_Value: 0.1
         m_Name: Frequence
         m_Overridden: 1
     m_Vector2f:
@@ -218,7 +218,7 @@ VisualEffect:
         m_Overridden: 1
     m_Vector4f:
       m_Array:
-      - m_Value: {x: 21.53523, y: 0, z: 10.945728, w: 1}
+      - m_Value: {x: 21.53523, y: 0, z: 12.731688, w: 1}
         m_Name: Emmision
         m_Overridden: 1
     m_Uint:
@@ -228,60 +228,7 @@ VisualEffect:
     m_Matrix4x4f:
       m_Array: []
     m_AnimationCurve:
-      m_Array:
-      - m_Value:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 0
-            inSlope: 0.7408098
-            outSlope: 0.7408098
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0.13961034
-          - serializedVersion: 3
-            time: 0.26069802
-            value: 0.08578968
-            inSlope: -0.0072460854
-            outSlope: -0.0072460854
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.11393282
-          - serializedVersion: 3
-            time: 0.47117296
-            value: 0.030904518
-            inSlope: -0.0016241049
-            outSlope: -0.0016241049
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.060712878
-          - serializedVersion: 3
-            time: 0.70717746
-            value: 0.08774605
-            inSlope: -0.0046689175
-            outSlope: -0.0046689175
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 0.99957275
-            value: 0.0017738342
-            inSlope: -0.20929761
-            outSlope: -0.20929761
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0.41159728
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 0
-          m_RotationOrder: 4
-        m_Name: ThiknessCurve
-        m_Overridden: 1
+      m_Array: []
     m_Gradient:
       m_Array: []
     m_NamedObject:
