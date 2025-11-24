@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using VoodooChild._Source.Craft;
@@ -11,7 +12,7 @@ using VoodooChild._Source.Craft.StaticClasses;
 
 namespace VoodooChild._Source.GameUI
 {
-    public class BuffPopup : MonoBehaviour
+    public class BuffPopup : BasePopup
     {
         [Serializable]
         public struct CategorySpriteLink
@@ -38,7 +39,9 @@ namespace VoodooChild._Source.GameUI
             _sprites = categorySpriteLinks.ToDictionary(x => x.Category, y => y.spriteNumber);
             _stringBuilder = new StringBuilder(popupTemplate);
             _temporaryStringBuilder = new StringBuilder();
-
+            
+            Initialize(content.GetComponent<CanvasGroup>());
+            
             _craftItemProviders = FindObjectsByType<CraftItemProviderBase>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
                 .Where(x => x is IDescribableProvider).ToArray();
             foreach (var craft in _craftItemProviders)
@@ -55,7 +58,7 @@ namespace VoodooChild._Source.GameUI
             }
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
             for (int i = 0; i < _craftItemProviders.Length; i++)
             {
@@ -65,12 +68,12 @@ namespace VoodooChild._Source.GameUI
                 _craftItemProviders[i].OnHoverExited -= Hide;
             }
             _craftActions.Clear();
+            base.OnDestroy();
         }
 
         private void Show(IDescribable describable)
         {
-            content.SetActive(true);
-
+            Fade(1);
             var vectorBuilder = new StringBuilder();
 
             for (int i = 0; i < describable.Points.Length; i++)
