@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
-using VoodooChild._Source.GameUI;
 
 namespace VoodooChild._Source.PlayerInteractions
 {
