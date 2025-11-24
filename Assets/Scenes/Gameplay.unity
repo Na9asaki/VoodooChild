@@ -9376,7 +9376,7 @@ MonoBehaviour:
   - {fileID: 777240488}
   - {fileID: 1005817519}
   - {fileID: 143312866}
-  canFindRenderersInChildrenAndParent: 1
+  canFindRenderersInChildrenAndParent: 0
 --- !u!1 &272528891
 GameObject:
   m_ObjectHideFlags: 0
@@ -21396,7 +21396,7 @@ MonoBehaviour:
   - {fileID: 1918112263}
   - {fileID: 39787844}
   - {fileID: 1650470973}
-  canFindRenderersInChildrenAndParent: 1
+  canFindRenderersInChildrenAndParent: 0
 --- !u!1 &1337649160
 GameObject:
   m_ObjectHideFlags: 0
