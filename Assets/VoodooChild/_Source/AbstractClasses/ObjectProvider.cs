@@ -1,7 +1,5 @@
-﻿using System;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 using VoodooChild._Source.ItemView;
 using VoodooChild._Source.PlayerInteractions;
 
@@ -62,12 +60,12 @@ namespace VoodooChild._Source.AbstractClasses
         
         public void OnFocusEnter()
         {
-            
+            EnteredTriggered();
         }
 
         public void OnFocusExit()
         {
-            
+            ExitedTriggered();
         }
     }
 }

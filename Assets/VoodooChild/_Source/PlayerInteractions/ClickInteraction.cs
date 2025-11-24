@@ -19,9 +19,12 @@ namespace VoodooChild._Source.PlayerInteractions
             if (Physics.Raycast(ray, out RaycastHit hit, Distance, LayerMask))
             {
                 var clickable = hit.collider.GetComponent<IClickable>();
-                if (Owner == clickable) return;
-                clickable?.OnHoverEnter();
-                Owner = clickable;
+                if (Owner != clickable)
+                {
+                    (Owner as IClickable)?.OnHoverExit();
+                    clickable?.OnHoverEnter();
+                    Owner = clickable;
+                }
             }
             else
             {

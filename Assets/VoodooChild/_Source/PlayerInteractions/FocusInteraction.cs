@@ -19,9 +19,12 @@ namespace VoodooChild._Source.PlayerInteractions
             {
                 HUD.InteractionUI.Show();
                 var focusable = hit.collider.GetComponent<IFocusable>();
-                if (Owner == focusable) return;
-                focusable?.OnFocusEnter();
-                Owner = focusable;
+                if (Owner != focusable)
+                {
+                    (Owner as IFocusable)?.OnFocusExit();
+                    focusable?.OnFocusEnter();
+                    Owner = focusable;
+                }
             }
             else
             {
