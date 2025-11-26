@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Collections;
 using System.Text;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -11,9 +12,11 @@ namespace VoodooChild._Source.Tutorials
         [SerializeField] private TMP_Text subtitle;
         [SerializeField] private float timeToNextSymbol;
         [SerializeField] private float durationToNextPhrase;
+        [SerializeField] private float showingDuration = 0.8f;
 
         private Coroutine _typing;
-        private Queue<string> _phrases =  new Queue<string>();
+        private readonly Queue<string> _phrases =  new();
+        private bool _isActive;
         
         private IEnumerator TypingRoutine()
         {
@@ -35,9 +38,8 @@ namespace VoodooChild._Source.Tutorials
             }
             Hide();
         }
-        
-        
-        public void Show(string phrase)
+
+        private void OnBoxShowed(string phrase)
         {
             _phrases.Enqueue(phrase);
             if (_typing == null)
@@ -45,15 +47,38 @@ namespace VoodooChild._Source.Tutorials
                 _typing = StartCoroutine(TypingRoutine());
             }
         }
-
-        public void Hide()
+        private void Hide()
         {
             if (_typing != null)
             {
                 subtitle.text = string.Empty;
                 StopCoroutine(_typing);
                 _typing = null;
+                transform
+                    .DOScaleX(0, showingDuration)
+                    .From(1)
+                    .Play();
+                _isActive = false;
             }
+        }
+        
+        public void Show(string phrase)
+        {
+            if (_isActive)
+            {
+                OnBoxShowed(phrase);
+                return;
+            }
+
+            transform
+                .DOScaleX(1, showingDuration)
+                .From(0)
+                .OnComplete(() =>
+                {
+                    OnBoxShowed(phrase);
+                })
+                .Play();
+            _isActive = true;
         }
     }
 }

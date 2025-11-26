@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using UnityEngine;
+using VoodooChild._Source.GameUI;
 using VoodooChild._Source.Orders;
 
 namespace VoodooChild._Source._GameIterations
@@ -9,7 +10,6 @@ namespace VoodooChild._Source._GameIterations
     {
         [SerializeField] private OrderSystem orderSystem;
         [SerializeField] private NewsPaper newsPaper;
-        [SerializeField] private Animator blackScreen;
         [SerializeField] private float blackScreenDelay = 1f;
 
         public static event Action OnDayReseted;
@@ -33,7 +33,7 @@ namespace VoodooChild._Source._GameIterations
         
         public void ResetDay()
         {
-            blackScreen.SetTrigger("Activate");
+            HUD.BlinkingScreen.Blink();
             StartCoroutine(ResetDayRoutine());
         }
     }
