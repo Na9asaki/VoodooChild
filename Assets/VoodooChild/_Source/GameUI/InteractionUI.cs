@@ -8,6 +8,7 @@ namespace VoodooChild._Source.GameUI
         [SerializeField] private GameObject interactionPanel;
 
         private bool _isShowing = false;
+        private bool _isLocked = false;
 
         private void Awake()
         {
@@ -25,8 +26,19 @@ namespace VoodooChild._Source.GameUI
 
         public void Hide()
         {
+            if (_isLocked) return;
             _isShowing = false;
             interactionPanel.SetActive(false);
+        }
+
+        public void Lock()
+        {
+            _isLocked = true;
+        }
+
+        public void Unlock()
+        {
+            _isLocked = false;
         }
     }
 }

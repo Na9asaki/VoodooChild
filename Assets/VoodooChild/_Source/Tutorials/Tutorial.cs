@@ -1,168 +1,44 @@
-﻿using UnityEngine;
-using UnityEngine.Events;
-using VoodooChild._Source._GameIterations;
-using VoodooChild._Source.AbstractClasses;
-using VoodooChild._Source.Craft;
-using VoodooChild._Source.Orders;
-using VoodooChild._Source.PlayerInteractions;
+﻿using System;
+using System.Collections.Generic;
+using Unity.Cinemachine;
+using UnityEngine;
+using UnityEngine.Playables;
+using VoodooChild._Source.Craft.StaticClasses;
+using VoodooChild._Source.Tutorials.TutorialsStateMachine;
 
 namespace VoodooChild._Source.Tutorials
 {
     public class Tutorial : MonoBehaviour
     {
-        [SerializeField] private Subtitles subtitles;
-        [SerializeField] private string[] phrases;
-        [SerializeField] private PlayerController player;
-
-        [SerializeField] private GameObject[] negativeBuffs;
-        [SerializeField] private ObjectProvider order;
-        [SerializeField] private ObjectProvider workshop;
-        [SerializeField] private BuffProvider[] buffs;
-        [SerializeField] private ObjectProvider doll;
-        [SerializeField] private ObjectProvider importantOrder;
-        [SerializeField] private ObjectProvider watch;
-        [SerializeField] private ObjectProvider paper;
+        [SerializeField] private List<TutorialStateProviders> stateProviders;
+        [SerializeField] private CinemachineCamera tutorialCamera;
+        [SerializeField] private PlayableDirector tutorialDirector;
         
-        [SerializeField] private OrderSystem orderSystem;
-
-        private int _currentBuff = 0;
+        private TutorialStateMachine _stateMachine;
         
-        public UnityEvent OnOrdersCompleted;
-        public UnityEvent OnTutorialCompleted;
-        public UnityEvent OnNewsPaperShowed;
+        public static CinemachineCamera TutorialCamera { get; private set; }
+        public static PlayableDirector TutorialDirector { get; private set; }
 
-        private void Subscribe()
+        private void Awake()
         {
-            order.OnInteract += ActivateOrder;
-            workshop.OnInteract += ActivateWorkshop;
-            BuffProvider.OnClickEvent += ActivateBuff;
-            OrderResult.OnComplete += ActivateDoll;
-            importantOrder.OnInteract += ActivateImportantOrder;
-            watch.OnInteract += ActivateWatch;
-            paper.OnInteract += ActivateNewsPaper;
-        }
-
-        private void Unsubscribe()
-        {
-            order.OnInteract -= ActivateOrder;
-            workshop.OnInteract -= ActivateWorkshop;
-            BuffProvider.OnClickEvent -= ActivateBuff;
-            OrderResult.OnComplete -= ActivateDoll;
-            importantOrder.OnInteract -= ActivateImportantOrder;
-            watch.OnInteract -= ActivateWatch;
-            paper.OnInteract -= ActivateNewsPaper;
-        }
-
-        public void Complete()
-        {
-            Destroy(order.gameObject);
-            Destroy(importantOrder.gameObject);
-            Destroy(paper.gameObject);
+            TutorialCamera = TutorialCamera;
+            TutorialDirector = tutorialDirector;
+            
+            _stateMachine = new TutorialStateMachine(stateProviders);
+            _stateMachine.OnComplete += Complete;
         }
 
         public void Launch()
         {
-            PlayerPrefs.SetInt("Tutorial", 1);
-            PlayerPrefs.Save();
-            
-            Subscribe();
-            orderSystem.GiveTestOrder();
-            foreach (var negativeBuff in negativeBuffs)
-            {
-                negativeBuff.SetActive(false);
-            }
-
-            foreach (var buff in buffs)
-            {
-                buff.Deactivate();
-            }
-            order.Activate();
-            workshop.Deactivate();
-            doll.Deactivate();
-            importantOrder.gameObject.SetActive(false);
-            watch.Deactivate();
-            paper.Deactivate();
-            Next(0);
+            tutorialCamera.enabled = true;
+            _stateMachine.MoveNext();
         }
 
-        public void ActivateOrder()
+        private void Complete()
         {
-            order.Deactivate();
-            workshop.Activate();
-            Next(1);
-        }
-
-        public void ActivateWorkshop()
-        {
-            player.enabled = false;
-            foreach (var buff in buffs)
-            {
-                buff.Activate();
-            }
-            Next(2);
-        }
-
-        public void ActivateBuff(CraftItemProviderBase buffProvider = null)
-        {
-            _currentBuff++;
-            if (_currentBuff >= buffs.Length)
-            {
-                foreach (var buff in buffs)
-                {
-                    buff.Deactivate();
-                }
-                player.enabled = true;
-                workshop.Deactivate();
-                doll.Activate();
-                Next(3);
-            }
-        }
-
-        public void ActivateDoll()
-        {
-            doll.Deactivate();
-            OnOrdersCompleted?.Invoke();
-            paper.gameObject.SetActive(true);
-            paper.Activate();
-            Next(4);
-        }
-
-        public void ActivateNewsPaper()
-        {
-            paper.Deactivate();
-            importantOrder.gameObject.SetActive(true);
-            OnNewsPaperShowed?.Invoke();
-            Next(5);
-        }
-
-        public void ActivateImportantOrder()
-        {
-            importantOrder.Deactivate();
-            watch.Activate();
-            Next(6);
-        }
-
-        public void ActivateWatch()
-        {
-            OnTutorialCompleted?.Invoke();
-            foreach (var negativeBuff in negativeBuffs)
-            {
-                negativeBuff.SetActive(true);
-            }
-            Destroy(order.gameObject);
-            workshop.Deactivate();
-            doll.Deactivate();
-            Destroy(importantOrder.gameObject);
-            Destroy(paper.gameObject);
-            watch.Activate();
-            Next(7);
-            Next(8);
-            Unsubscribe();
-        }
-
-        public void Next(int index)
-        {
-            subtitles.Show(phrases[index]);
+            _stateMachine.OnComplete -= Complete;
+            RuntimeFlagsStorage.StoreInt(RuntimeFlagsStorage.TutorialCompletedKey, RuntimeFlagsStorage.TutorialCompletedValue);
+            SceneLoader.RestartCurrent();
         }
     }
 }

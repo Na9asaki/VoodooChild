@@ -1,4 +1,5 @@
-﻿using StarterAssets;
+﻿using System;
+using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -18,6 +19,8 @@ namespace VoodooChild._Source.PlayerInteractions
         
         private InputActions _inputActions;
         private IInteractable _currentInteractable;
+
+        public event Action OnInteracted; 
 
         private void Awake()
         {
@@ -64,6 +67,7 @@ namespace VoodooChild._Source.PlayerInteractions
 
         public void Get()
         {
+            OnInteracted?.Invoke();
             if (playerInteract.EnteredInteractable is IClickable || playerInteract.EnteredInteractable == null) return;
             playerInteract.EnteredInteractable.Interact();
             if (playerInteract.EnteredInteractable.CanControlBlockRequired)
@@ -92,7 +96,7 @@ namespace VoodooChild._Source.PlayerInteractions
             _inputActions.Controlls.Click.started -= OnClick;
         }
 
-        private void SetControllerActive(bool active)
+        public void SetControllerActive(bool active)
         {
             playerInput.enabled = active;
             starterAssets.move = Vector2.zero;

@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using VoodooChild._Source.Craft.StaticClasses;
 using VoodooChild._Source.Orders;
 using VoodooChild._Source.Tutorials;
 
@@ -14,8 +15,17 @@ namespace VoodooChild._Source._GameIterations
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             
-            tutorial.Complete();
-            orderSystem.GiveOrder();
+            if (RuntimeFlagsStorage.GetIntBy(RuntimeFlagsStorage.TutorialCompletedKey) == RuntimeFlagsStorage.TutorialCompletedValue)
+            {
+                orderSystem.GiveOrder();
+            }
+            else
+            {
+                orderSystem.PlayTest();
+                orderSystem.GiveOrder();
+                tutorial.Launch();
+            }
+            
         }
     }
 }

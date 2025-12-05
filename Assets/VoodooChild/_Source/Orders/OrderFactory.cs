@@ -8,7 +8,7 @@ namespace VoodooChild._Source.Orders
     public class OrderFactory : MonoBehaviour
     {
         [SerializeField] private List<OrderSO> orders;
-        [SerializeField] private OrderSO testOrder;
+        [SerializeField] private List<OrderSO> testOrder;
         [SerializeField] private OrderProvider orderProviderPrefab;
         [SerializeField] private Transform spawnPoint;
         [SerializeField] private Animator spawnPointAnimator;
@@ -18,6 +18,7 @@ namespace VoodooChild._Source.Orders
         
         private List<OrderSO> _orders;
         private int _currentOrder;
+        private int _currentTestOrder;
 
         private OrderProvider _previousOrderList;
         
@@ -33,7 +34,7 @@ namespace VoodooChild._Source.Orders
 
         public Order MakeTest()
         {
-            var orderSo = testOrder;
+            var orderSo = testOrder[_currentTestOrder++];
             var order = new Order(orderSo);
             return order;
         }

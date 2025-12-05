@@ -23,6 +23,8 @@ namespace VoodooChild._Source.Craft.Dolls
         
         private List<GameObject> _views = new List<GameObject>();
         
+        public IReadOnlyList<GameObject> Views => _views;
+        
         private Dictionary<BuffPlacement, Dictionary<Transform, BuffProvider>> _buffProviders = 
             new Dictionary<BuffPlacement, Dictionary<Transform, BuffProvider>>();
         

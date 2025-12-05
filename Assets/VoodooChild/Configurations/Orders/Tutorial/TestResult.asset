@@ -14,3 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Description>k__BackingField: "\u0421\u043F\u0430\u0441\u0438\u0431\u043E! \u0412\u0437\u044F\u043B\u0438)"
   <KarmaModifier>k__BackingField: 0
+  <ReputationModifier>k__BackingField: 0
+  <CategoryTargets>k__BackingField:
+  - category: 0
+    value: 0
+  - category: 1
+    value: 0
+  - category: 2
+    value: 0
+  - category: 3
+    value: 0
+  - category: 4
+    value: 0

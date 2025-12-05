@@ -26,10 +26,16 @@ namespace VoodooChild._Source.Orders
         private int _currentOrderInDay = 0;
         private Order _testOrder;
 
-        public void GiveTestOrder()
+        private bool _tutorialState = false;
+
+        public void PlayTest()
         {
-            _testOrder = factory.MakeTest();
-            Current = _testOrder;
+            _tutorialState = true;
+        }
+
+        public void StopTest()
+        {
+            _tutorialState = false;
         }
         
         public void GiveOrder()
@@ -37,7 +43,10 @@ namespace VoodooChild._Source.Orders
             if (Current == null)
             {
                 OnOrderGived?.Invoke();
-                Current = factory.Make();
+                if (_tutorialState)
+                    Current = factory.MakeTest();
+                else
+                    Current = factory.Make();
                 if (Current != null)
                 {
                     workshop.Activate();
