@@ -15,6 +15,8 @@ namespace VoodooChild._Source._GameIterations
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             
+            RuntimeFlagsStorage.StoreInt(RuntimeFlagsStorage.TutorialCompletedKey, RuntimeFlagsStorage.TutorialCompletedValue);
+            
             if (RuntimeFlagsStorage.GetIntBy(RuntimeFlagsStorage.TutorialCompletedKey) == RuntimeFlagsStorage.TutorialCompletedValue)
             {
                 orderSystem.GiveOrder();

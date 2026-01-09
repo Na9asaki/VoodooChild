@@ -21,7 +21,7 @@ namespace VoodooChild._Source.Tutorials
 
         private void Awake()
         {
-            TutorialCamera = TutorialCamera;
+            TutorialCamera = tutorialCamera;
             TutorialDirector = tutorialDirector;
             
             _stateMachine = new TutorialStateMachine(stateProviders);

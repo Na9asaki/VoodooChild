@@ -27,10 +27,11 @@ namespace VoodooChild._Source.Tutorials.TutorialsStateMachine.States
 
         private async UniTask WaitCinematicAsync(CancellationToken token)
         {
-            Tutorial.TutorialDirector.Play();
+            //Tutorial.TutorialDirector.Play();
             await UniTask.WaitUntil(() => Tutorial.TutorialDirector.state != PlayState.Playing, cancellationToken: token);
             HUD.InteractionUI.Unlock();
             HUD.InteractionUI.Hide();
+            _playerController.SetControllerActive(true);
             base.Exit();
         }
 
@@ -38,10 +39,12 @@ namespace VoodooChild._Source.Tutorials.TutorialsStateMachine.States
         {
             base.Enter();
             
+            _playerController.SetControllerActive(false);
+            
             HUD.InteractionUI.Lock();
             HUD.InteractionUI.Show();
             
-            Tutorial.TutorialCamera.enabled = true;
+            //Tutorial.TutorialCamera.enabled = true;
         }
 
         public async override void Exit()
